@@ -12,31 +12,22 @@ El objetivo se refiere a los **parsers generados**, no a convertir el paquete ge
 - El código central de generación ya produce el objeto parser y, si la gramática incluye un lexer, lo incorpora al parser como código generado. Esto permite añadir un envoltorio ESM sin depender necesariamente de un archivo de lexer generado por separado.
 - `createParser()` enlaza los métodos de generación existentes a la instancia del parser. Un método ESM nuevo deberá exponerse también allí para que la API programática sea coherente.
 - [`lib/cli.js`](../lib/cli.js) ofrece `commonjs` como formato predeterminado y no anuncia `es6`/`esm`.
-- `jison-lex` ya admite `es6` y `esm`, y exporta el lexer y una función `lex`; sus generadores en `../jison-lex/index.js` son una referencia útil para la CLI y el formato de salida.
+- `jison-lex` ya admite `es6` y `esm`, y exporta el lexer y una función `lex`; sus generadores en [`jison-lex/index.js`](../../jison-lex/index.js) son una referencia útil para la CLI y el formato de salida.
 - Las pruebas de generación de parsers están en [`tests/parser/generator.js`](../tests/parser/generator.js). Muchas ejecutan la salida con `eval()`, lo que no permite probar archivos que contienen `export` o `import`.
 
 ## Propuesta de diseño
 
-### 1. Definir la API ESM generada
+### 1. API ESM mínima adoptada
 
-Como mínimo, conviene ofrecer exportaciones con nombre equivalentes a la API CommonJS actual:
+La API del generador añadirá:
 
-- `parser`: instancia del parser generado.
-- `Parser`: constructor de instancias independientes.
-- `parse`: función de conveniencia que delega en `parser.parse()`.
+- `generateESModule()`: método que genera el parser como módulo ESM.
+- La opción `moduleType: 'es6'` o `moduleType: 'esm'` en `generate()`.
+- La aceptación de esos formatos en la CLI.
 
-Se puede añadir `default` apuntando a `parser` para permitir `import parser from ...`, pero es una decisión de API que debe documentarse y probarse. Hemos  decidido que el parser ESM generado NO debe conservar la capacidad de ejecutarse directamente desde Node que ofrece la salida CommonJS mediante `main`. 
+El formato predeterminado seguirá siendo CommonJS. El parser ESM generado no conservará la ejecución directa desde Node que ofrece la salida CommonJS mediante `main`.
 
-#### **Sobre la API del generador:**
-
-- `generateESM()`: función que genera un parser en formato ESM.
-- Permitir `generate({ moduleType: 'es6' })` o `generate({ moduleType: 'esm' })`
-- Aceptar esos formatos en la CLI. 
-- El formato predeterminado seguiría siendo CommonJS.
-
-#### **Sobre la API del archivo generado:** 
-
-Exportar solo `parser`. Ese objeto ya ofrece `.parse()`, `.Parser` y, si existe, `.lexer`; no hace falta duplicar esas propiedades como exportaciones separadas ni añadir `default` o `main`.
+La API del archivo generado exportará únicamente `parser`. Ese objeto ya ofrece `.parse()`, `.Parser` y, si existe, `.lexer`; no hace falta duplicar esas propiedades como exportaciones separadas ni añadir `default` o `main`.
 
 Uso: 
 
@@ -69,11 +60,10 @@ Se recomienda no cambiar la extensión automática actual de salida (`.js`). Par
 
 ## Plan de implementación
 
-1. Acordar la forma de las exportaciones ESM, incluida la decisión sobre `default` y ejecución directa con Node.
-2. Implementar `generateESModule()` y conectarlo a `generate()` y `createParser()`.
-3. Añadir `es6`/`esm` a la CLI, manteniendo `commonjs` como predeterminado.
-4. Documentar la generación e importación de un parser ESM.
-5. Añadir pruebas que carguen la salida como ESM real, además de conservar las pruebas existentes de CommonJS, AMD e IIFE.
+1. Implementar `generateESModule()` y conectarlo a `generate()` y `createParser()`.
+2. Añadir `es6`/`esm` a la CLI, manteniendo `commonjs` como predeterminado.
+3. Documentar la generación e importación de un parser ESM.
+4. Añadir pruebas que carguen la salida como ESM real, además de conservar las pruebas existentes de CommonJS, AMD e IIFE.
 
 ## Pruebas y criterios de aceptación
 
