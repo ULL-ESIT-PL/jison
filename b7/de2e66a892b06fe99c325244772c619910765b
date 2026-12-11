@@ -1,0 +1,15 @@
+docs/es6-goal.md
+  h_a580421f60d2d7 28,30-46
+  h_a580421f60d2d7 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b7de2e66a892b06fe99c325244772c619910765b",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
