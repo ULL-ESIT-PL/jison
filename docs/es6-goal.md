@@ -25,7 +25,25 @@ Como mínimo, conviene ofrecer exportaciones con nombre equivalentes a la API Co
 - `Parser`: constructor de instancias independientes.
 - `parse`: función de conveniencia que delega en `parser.parse()`.
 
-Se puede añadir `default` apuntando a `parser` para permitir `import parser from ...`, pero es una decisión de API que debe documentarse y probarse. También hay que decidir si el parser ESM generado debe conservar la capacidad de ejecutarse directamente desde Node que ofrece la salida CommonJS mediante `main`. Esa capacidad no debería darse por sentada al trasladar literalmente el envoltorio CommonJS.
+Se puede añadir `default` apuntando a `parser` para permitir `import parser from ...`, pero es una decisión de API que debe documentarse y probarse. Hemos  decidido que el parser ESM generado NO debe conservar la capacidad de ejecutarse directamente desde Node que ofrece la salida CommonJS mediante `main`. 
+
+#### **Sobre la API del generador:**
+
+- `generateESM()`: función que genera un parser en formato ESM.
+- Permitir `generate({ moduleType: 'es6' })` o `generate({ moduleType: 'esm' })`
+- Aceptar esos formatos en la CLI. 
+- El formato predeterminado seguiría siendo CommonJS.
+
+#### **Sobre la API del archivo generado:** 
+
+Exportar solo `parser`. Ese objeto ya ofrece `.parse()`, `.Parser` y, si existe, `.lexer`; no hace falta duplicar esas propiedades como exportaciones separadas ni añadir `default` o `main`.
+
+Uso: 
+
+```js
+import { parser } from './myparser.mjs';
+const result = parser.parse(input);
+```
 
 ### 2. Reutilizar la generación existente
 
