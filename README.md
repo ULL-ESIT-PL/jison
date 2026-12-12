@@ -156,7 +156,7 @@ top-level ESM `import` declarations.
 
 ## More Documentation
 
-For more information on creating grammars and using the generated parsers, read the [documentation](https://ull-esit-pl.github.io/jison/docs/).
+gerhobbelt has a documentation site for Jison at [https://gerhobbelt.github.io/jison/docs/](https://gerhobbelt.github.io/jison/docs/). Be aware that the documented API  refers to gerhobbelt's fork of Jison, which is not the same as this fork. The documentation is still useful, but some details differ.
 
 ## How to contribute
 
