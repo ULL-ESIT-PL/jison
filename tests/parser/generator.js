@@ -92,6 +92,27 @@ exports["test module generator"] = function () {
     assert.ok(parser.parse(input));
 };
 
+exports["test ES module generator"] = function () {
+    var grammar = {
+        lex: {
+            rules: [
+                ["x", "return 'x';"]
+            ]
+        },
+        bnf: {
+            "A": ["A x", ""]
+        }
+    };
+    var gen = new Jison.Generator(grammar);
+    var parserSource = gen.generateESModule();
+
+    assert.ok(parserSource.indexOf("export { parser };") !== -1);
+    assert.ok(parserSource.indexOf("parser.lexer = lexer;") !== -1);
+    assert.ok(gen.generate({moduleType: "es6"}).indexOf("export { parser };") !== -1);
+    assert.ok(gen.generate({moduleType: "esm"}).indexOf("export { parser };") !== -1);
+    assert.equal(typeof new Jison.Parser(grammar).generateESModule, "function");
+};
+
 exports["test module generator with module name"] = function () {
     var lexData = {
         rules: [
@@ -343,7 +364,7 @@ exports["test module include with each generator type"] = function () {
 
     var gen = new Jison.Parser(grammar);
     gen.lexer = new Lexer(lexData);
-    ['generateModule', 'generateAMDModule', 'generateCommonJSModule']
+    ['generateModule', 'generateAMDModule', 'generateCommonJSModule', 'generateESModule']
     .map(function(type) {
       var source = gen[type]();
       assert.ok(/TEST_VAR/.test(source), type + " supports module include");
