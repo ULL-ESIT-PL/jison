@@ -158,6 +158,12 @@ top-level ESM `import` declarations.
 
 [Ger Hobbelt](https://github.com/gerhobbelt) has a documentation site for Jison at [https://gerhobbelt.github.io/jison/docs/](https://gerhobbelt.github.io/jison/docs/). Be aware that the documented API  refers to [gerhobbelt's fork of Jison](https://github.com/GerHobbelt/jison), which is not the same as this fork. The documentation is still useful, but some details differ.
 
+See also the [Jison Wiki](https://github.com/zaach/jison/wiki) at https://github.com/zaach/jison/wiki 
+
+## Deviations From Flex Bison
+
+See [Deviations From Flex Bison](https://github.com/zaach/jison/wiki/Deviations-From-Flex-Bison#lex-patterns) for a list of differences between zaach/Jison and the original Flex/Bison tools.
+
 ## How to contribute
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
