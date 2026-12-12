@@ -6,7 +6,9 @@ Actualizar `@ull-esit-pl/jison` para que genere parsers como módulos ES6/ESM, d
 
 El objetivo se refiere a los **parsers generados**, no a convertir el paquete generador `jison` a ESM. El paquete puede seguir publicándose y cargándose como CommonJS.
 
-## Estado actual
+## Punto de partida
+
+Antes de implementar el soporte ESM, el estado era el siguiente:
 
 - En [`lib/jison.js`](/lib/jison.js), `generate()` selecciona entre los formatos `js` (IIFE), `amd` y, por defecto, CommonJS. No hay un generador ESM de parser.
 - El código central de generación ya produce el objeto parser y, si la gramática incluye un lexer, lo incorpora al parser como código generado. Esto permite añadir un envoltorio ESM sin depender necesariamente de un archivo de lexer generado por separado.
@@ -62,7 +64,7 @@ Se recomienda no cambiar la extensión automática actual de salida (`.js`). Par
 
 1. Implementar `generateESModule()` y conectarlo a `generate()` y `createParser()`.
 2. Añadir `es6`/`esm` a la CLI, manteniendo `commonjs` como predeterminado.
-3. Documentar la generación e importación de un parser ESM.
+3. Documentar la generación e importación de un parser ESM en el [README](../../README.md).
 4. Añadir pruebas que carguen la salida como ESM real, además de conservar las pruebas existentes de CommonJS, AMD e IIFE.
 
 ## Pruebas y criterios de aceptación

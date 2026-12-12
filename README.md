@@ -104,6 +104,56 @@ parser.parse("adfe34bc e82a");
 parser.parse("adfe34bc zxg");
 ```
 
+## Generating an ES module parser
+
+The generated parser can also be an ES module. From the `examples` directory:
+
+```sh
+node ../lib/cli.js calculator.jison -m es6 -o calculator.mjs
+```
+
+With Jison installed, you can use `jison` in place of `node ../lib/cli.js`.
+`esm` is an alias for `es6`. CommonJS remains the default. The `-o` option
+explicitly gives the output an `.mjs` extension; otherwise the CLI uses
+`.js`. In Node.js, use `.mjs` or a `.js` file in a package configured with
+`"type": "module"`.
+
+Create a module alongside `calculator.mjs`:
+
+```javascript
+// use-calculator.mjs
+import { parser } from './calculator.mjs';
+
+parser.parse('2 + 3'); // The calculator grammar prints 5 and returns 5.
+```
+
+Run it with `node use-calculator.mjs`. The generated module exports only
+`parser`: its `parse()` method parses input, `parser.Parser` constructs another
+parser instance, and `parser.lexer` provides the lexer when the grammar
+includes one. It has no default export or CommonJS-style `main` for direct
+execution; import it from an application instead.
+
+To generate the same module programmatically from CommonJS, run the following
+in the `examples` directory:
+
+```javascript
+// generate-calculator.cjs
+const fs = require('fs');
+const { Parser } = require('../lib/jison');
+// With Jison installed: require('@ull-esit-pl/jison')
+
+const grammar = fs.readFileSync('calculator.jison', 'utf8');
+const parser = new Parser(grammar);
+const source = parser.generateESModule();
+// Alternatively: parser.generate({ moduleType: 'es6' }); // or 'esm'
+
+fs.writeFileSync('calculator.mjs', source);
+```
+
+The generator package itself remains CommonJS. Grammar `moduleInclude` code
+retains its existing scope inside the generated parser; it is not a place for
+top-level ESM `import` declarations.
+
 ## More Documentation
 
 For more information on creating grammars and using the generated parsers, read the [documentation](https://ull-esit-pl.github.io/jison/docs/).
