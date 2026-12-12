@@ -221,5 +221,5 @@ Special thanks to Jarred Ligatti, Manuel E. Bermúdez
 > IN THE SOFTWARE.
 
 
-  [1]: https://www.gnu.org/software/bison/manual/bison.html
+  [1]: https://www.gnu.org/software/bison/manual/bison.html#Language-and-Grammar
 
