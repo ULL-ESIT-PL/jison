@@ -160,7 +160,7 @@ See also the [Jison Wiki](https://github.com/zaach/jison/wiki) at https://github
 
 ## Deviations From Flex Bison
 
-See [Deviations From Flex Bison](https://github.com/zaach/jison/wiki/Deviations-From-Flex-Bison#lex-patterns) for a list of differences between zaach/Jison and the original Flex/Bison tools. Most of the differences also apply to this fork.
+See [Deviations From Flex Bison](https://github.com/zaach/jison/wiki/Deviations-From-Flex-Bison#lex-patterns) for a list of differences between zaach/Jison and the original Flex/[Bison](https://www.gnu.org/software/bison/manual/bison.html) tools. Most of the differences also apply to this fork.
 
 ## How to contribute
 
