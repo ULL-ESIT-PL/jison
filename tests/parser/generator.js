@@ -7,6 +7,18 @@ var os = require('os');
 var path = require('path');
 var execFileSync = require('child_process').execFileSync;
 
+function runESModuleTest(source, script, args) {
+    var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-esm-'));
+    var file = path.join(dir, 'parser.mjs');
+    try {
+        fs.writeFileSync(file, source);
+        execFileSync(process.execPath, ['--input-type=module', '-e', script, file].concat(args || []));
+    } finally {
+        if (fs.existsSync(file)) fs.unlinkSync(file);
+        fs.rmdirSync(dir);
+    }
+}
+
 exports["test amd module generator"] = function() {
     var lexData = {
         rules: [
@@ -95,24 +107,52 @@ exports["test module generator"] = function () {
 };
 
 exports["test ES module generator"] = function () {
+    var grammar = fs.readFileSync(path.resolve(__dirname, '../../examples/precedence.jison'), 'utf8');
+    var gen = new Jison.Generator(grammar);
+    var parser = new Jison.Parser(grammar);
+    var script = [
+        "import assert from 'node:assert/strict';",
+        "import { pathToFileURL } from 'node:url';",
+        "const module = await import(pathToFileURL(process.argv[1]));",
+        "assert.deepEqual(Object.keys(module), ['parser']);",
+        "const parser = module.parser;",
+        "assert.deepEqual(parser.parse('1 + 2 * 3 + 4'), [[1, '+', [2, '*', 3]], '+', 4]);",
+        "assert.deepEqual(parser.parse('1 * 2 + 3'), [[1, '*', 2], '+', 3]);",
+        "assert.throws(() => parser.parse('1 + * 2'));",
+        "const another = new parser.Parser();",
+        "assert.notEqual(another.yy, parser.yy);",
+        "assert.deepEqual(another.parse('6 * 7'), [6, '*', 7]);"
+    ].join('\n');
+
+    [
+        gen.generateESModule(),
+        gen.generate({moduleType: 'es6', moduleName: 'customName'}),
+        gen.generate({moduleType: 'esm'}),
+        parser.generateESModule(),
+        parser.generate({moduleType: 'esm'})
+    ].forEach(function (source) {
+        runESModuleTest(source, script);
+    });
+};
+
+exports["test ES module without embedded lexer and with module include"] = function () {
     var grammar = {
-        lex: {
-            rules: [
-                ["x", "return 'x';"]
-            ]
-        },
-        bnf: {
-            "A": ["A x", ""]
-        }
+        bnf: { "A": [["x", "return twice($1);"]] },
+        moduleInclude: "function twice(value) { return value + value; }"
     };
     var gen = new Jison.Generator(grammar);
-    var parserSource = gen.generateESModule();
+    var script = [
+        "import assert from 'node:assert/strict';",
+        "import { createRequire } from 'node:module';",
+        "import { pathToFileURL } from 'node:url';",
+        "const { parser } = await import(pathToFileURL(process.argv[1]));",
+        "assert.equal(parser.lexer, undefined);",
+        "const Lexer = createRequire(import.meta.url)(process.argv[2]);",
+        "parser.lexer = new Lexer({ rules: [['x', \"return 'x';\"]] });",
+        "assert.equal(parser.parse('x'), 'xx');"
+    ].join('\n');
 
-    assert.ok(parserSource.indexOf("export { parser };") !== -1);
-    assert.ok(parserSource.indexOf("parser.lexer = lexer;") !== -1);
-    assert.ok(gen.generate({moduleType: "es6"}).indexOf("export { parser };") !== -1);
-    assert.ok(gen.generate({moduleType: "esm"}).indexOf("export { parser };") !== -1);
-    assert.equal(typeof new Jison.Parser(grammar).generateESModule, "function");
+    runESModuleTest(gen.generateESModule(), script, [require.resolve('@ull-esit-pl/jison-lex')]);
 };
 
 exports["test CLI module formats"] = function () {
