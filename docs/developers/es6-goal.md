@@ -8,10 +8,10 @@ El objetivo se refiere a los **parsers generados**, no a convertir el paquete ge
 
 ## Estado actual
 
-- En [`lib/jison.js`](../lib/jison.js), `generate()` selecciona entre los formatos `js` (IIFE), `amd` y, por defecto, CommonJS. No hay un generador ESM de parser.
+- En [`lib/jison.js`](/lib/jison.js), `generate()` selecciona entre los formatos `js` (IIFE), `amd` y, por defecto, CommonJS. No hay un generador ESM de parser.
 - El código central de generación ya produce el objeto parser y, si la gramática incluye un lexer, lo incorpora al parser como código generado. Esto permite añadir un envoltorio ESM sin depender necesariamente de un archivo de lexer generado por separado.
 - `createParser()` enlaza los métodos de generación existentes a la instancia del parser. Un método ESM nuevo deberá exponerse también allí para que la API programática sea coherente.
-- [`lib/cli.js`](../lib/cli.js) ofrece `commonjs` como formato predeterminado y no anuncia `es6`/`esm`.
+- [`lib/cli.js`](/lib/cli.js) ofrece `commonjs` como formato predeterminado y no anuncia `es6`/`esm`.
 - `jison-lex` ya admite `es6` y `esm`, y exporta el lexer y una función `lex`; sus generadores en [`jison-lex/index.js`](../../jison-lex/index.js) son una referencia útil para la CLI y el formato de salida.
 - Las pruebas de generación de parsers están en [`tests/parser/generator.js`](../tests/parser/generator.js). Muchas ejecutan la salida con `eval()`, lo que no permite probar archivos que contienen `export` o `import`.
 
