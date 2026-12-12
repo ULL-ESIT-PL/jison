@@ -109,11 +109,11 @@ parser.parse("adfe34bc zxg");
 The generated parser can also be an ES module. From the `examples` directory:
 
 ```sh
-node ../lib/cli.js calculator.jison -m es6 -o calculator.mjs
+npx jison calculator.jison -m es6 -o calculator.mjs
 ```
 
-With Jison installed, you can use `jison` in place of `node ../lib/cli.js`.
-`esm` is an alias for `es6`. CommonJS remains the default. The `-o` option
+The option `esm` is an alias for `es6`. 
+CommonJS is the default option. The `-o` option
 explicitly gives the output an `.mjs` extension; otherwise the CLI uses
 `.js`. In Node.js, use `.mjs` or a `.js` file in a package configured with
 `"type": "module"`.
