@@ -13,7 +13,7 @@ El objetivo se refiere a los **parsers generados**, no a convertir el paquete ge
 - `createParser()` enlaza los métodos de generación existentes a la instancia del parser. Un método ESM nuevo deberá exponerse también allí para que la API programática sea coherente.
 - [`lib/cli.js`](/lib/cli.js) ofrece `commonjs` como formato predeterminado y no anuncia `es6`/`esm`.
 - [jison-lex](https://github.com/ULL-ESIT-PL/jison-lex#es6-modules-support) ya admite `es6` y `esm`, y exporta el lexer y una función `lex`; sus generadores en [`jison-lex/index.js`](https://github.com/ULL-ESIT-PL/jison-lex/blob/master/index.js) son una referencia útil para la CLI y el formato de salida.
-- Las pruebas de generación de parsers están en [`tests/parser/generator.js`](../tests/parser/generator.js). Muchas ejecutan la salida con `eval()`, lo que no permite probar archivos que contienen `export` o `import`.
+- Las pruebas de generación de parsers están en [`tests/parser/generator.js`](/tests/parser/generator.js). Muchas ejecutan la salida con `eval()`, lo que no permite probar archivos que contienen `export` o `import`.
 
 ## Propuesta de diseño
 
