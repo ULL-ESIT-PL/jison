@@ -1,7 +1,5 @@
 # Jison
 
-* [issues](https://github.com/ULL-ESIT-PL/jison/issues)
-
 ## An API for creating parsers in JavaScript
 
 Jison generates bottom-up parsers in JavaScript. Its API is similar to Bison's, hence the name. It supports many of Bison's major features, plus some of its own. If you are new to parser generators such as Bison, and Context-free Grammars in general, a [good introduction][1] is found in the Bison manual. If you already know Bison, Jison should be easy to pickup.
