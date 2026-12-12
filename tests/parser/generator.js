@@ -3,7 +3,9 @@ var Jison = require("../setup").Jison,
     assert = require("assert");
 
 var fs = require('fs');
+var os = require('os');
 var path = require('path');
+var execFileSync = require('child_process').execFileSync;
 
 exports["test amd module generator"] = function() {
     var lexData = {
@@ -111,6 +113,35 @@ exports["test ES module generator"] = function () {
     assert.ok(gen.generate({moduleType: "es6"}).indexOf("export { parser };") !== -1);
     assert.ok(gen.generate({moduleType: "esm"}).indexOf("export { parser };") !== -1);
     assert.equal(typeof new Jison.Parser(grammar).generateESModule, "function");
+};
+
+exports["test CLI module formats"] = function () {
+    var cli = path.resolve(__dirname, '../../lib/cli.js');
+    var grammar = path.resolve(__dirname, '../../examples/calculator.jison');
+    var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-cli-'));
+    var files = [];
+
+    try {
+        [
+            {name: 'es6', args: ['-m', 'es6'], extension: '.mjs'},
+            {name: 'esm', args: ['--module-type', 'esm'], extension: '.mjs'},
+            {name: 'parserDefault', args: [], extension: '.cjs'}
+        ].forEach(function (format) {
+            var file = path.join(dir, format.name + format.extension);
+            files.push(file);
+            execFileSync(process.execPath, [cli, grammar, '-o', file].concat(format.args));
+
+            var script = format.extension === '.mjs'
+                ? 'import(process.argv[1]).then(function (m) { if (Object.keys(m).join() !== "parser" || m.parser.parse("2+3") !== 5) throw Error("ES module failed"); });'
+                : 'if (require(process.argv[1]).parse("2+3") !== 5) throw Error("parse failed");';
+            execFileSync(process.execPath, ['-e', script, file]);
+        });
+    } finally {
+        files.forEach(function (file) {
+            if (fs.existsSync(file)) fs.unlinkSync(file);
+        });
+        fs.rmdirSync(dir);
+    }
 };
 
 exports["test module generator with module name"] = function () {
