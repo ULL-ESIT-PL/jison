@@ -1,0 +1,27 @@
+docs/developers/es6-goal.md
+  s_5e66d7ca9aa558::t_1fb627095ea0c7 9-11,67
+README.md
+  s_5e66d7ca9aa558::t_1fb627095ea0c7 107-111,113-114,116-141,144-156
+  s_5e66d7ca9aa558::t_b67c986e27a3bf 112,115,142-143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c2a41f686a9f1ab2b90abad8d8bcdfb4f7f712f1",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  },
+  "sessions": {
+    "s_5e66d7ca9aa558": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "ef3f0c6a-9e44-4a61-9dd6-4511f97a3025",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
