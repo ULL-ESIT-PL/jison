@@ -2,7 +2,7 @@
 
 Run the commands below from this directory after installing Jison's
 dependencies. `node ../lib/cli.js` uses the generator in this checkout; if
-Jison is installed on your PATH, you can use `jison` instead.
+Jison is installed on your `PATH`, you can use `jison` instead.
 
 ## Generating and using a parser
 
