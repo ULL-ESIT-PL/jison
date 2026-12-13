@@ -46,7 +46,7 @@ node -e "console.log(JSON.stringify(require('./classy-parser.cjs').parse('main {
 | [`basic_lex.jison`](basic_lex.jison) | Addition of natural numbers with an embedded lexer. Generate it as above and try `1 + 2`; successful recognition returns `true`. |
 | [`basic2.jison`](basic2.jison) | Minimal nullable grammar for zero or more `x` tokens, without a lexer. Supply a lexer before parsing. |
 | [`basic2_lex.jison`](basic2_lex.jison) | The nullable grammar with an embedded lexer. Try an empty string or `x x`. |
-| [`calculator.jison`](calculator.jison) | Calculator with precedence, arithmetic operators and functions such as factorial. Generate it with either command above and try `2 + 3 * 4`. |
+| [`calculator.jison`](calculator.jison) | Calculator with precedence, arithmetic operators and functions such as factorial. Generate it with the option `-m es6` and try the program [use-calculator.mjs](use-calculator.mjs) with `2 + 3 * 4`. |
 | [`calculator.json`](calculator.json) | Calculator grammar expressed in JSON5, including comments. Generate it with `node ../lib/cli.js calculator.json -o calculator-json.cjs` and call `parse('2 + 3')`; it returns `5`. |
 | [`precedence.jison`](precedence.jison) | Natural-number expressions that return an array AST, demonstrating precedence and associativity. See the first example above. |
 | [`lambdacalc.jison`](lambdacalc.jison) | Lambda calculus expressions, using `^` or `λ` for abstraction. Generate it and parse `^x.x` to obtain `["LambdaExpr","x",["VarExpr","x"]]`. |
