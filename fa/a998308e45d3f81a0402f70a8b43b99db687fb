@@ -1,0 +1,17 @@
+examples/use-calculator.mjs
+  h_a580421f60d2d7 6-7
+.gitignore
+  h_a580421f60d2d7 10
+  h_a580421f60d2d7 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "faa998308e45d3f81a0402f70a8b43b99db687fb",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
