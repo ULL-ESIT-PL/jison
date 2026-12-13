@@ -7,3 +7,4 @@ node_modules
 *.bak
 *~
 web/content/assets/js/jison.js
+examples/calculator.mjs

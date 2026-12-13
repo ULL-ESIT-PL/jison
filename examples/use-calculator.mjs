@@ -3,4 +3,5 @@
 
 import { parser } from './calculator.mjs';
 
-parser.parse('2 + 3 * 4'); // The calculator grammar prints 14 and returns 14.
+const input = process.argv[2] || '2 + 3 * 4';
+parser.parse(input); // The calculator grammar prints 14 and returns 14.
