@@ -70,7 +70,7 @@ exports["test Right associative rule"] = function () {
     assert.deepEqual(r, expectedAST);
 };
 
-exports["test Multiple precedence operators"] = function () {
+exports["test Multiple precedence operators x*x+x"] = function () {
     var lexData = {
         rules: [
            ["x", "return 'x';"],
@@ -103,7 +103,7 @@ exports["test Multiple precedence operators"] = function () {
     assert.deepEqual(r, expectedAST);
 };
 
-exports["test Multiple precedence operators"] = function () {
+exports["test Multiple precedence operators x+x*x"] = function () {
     var lexData = {
         rules: [
            ["x", "return 'x';"],
