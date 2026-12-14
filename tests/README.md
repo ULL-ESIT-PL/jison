@@ -26,6 +26,19 @@ v24.24.0**. Con `nvm`, si Node 24 está instalado, se puede seleccionar con
 configuración del registro de paquetes del [README principal](../README.md)
 y ejecuta `npm install` desde la raíz del proyecto.
 
+## Integración continua
+
+La acción de [pruebas](../.github/workflows/test.yml) ejecuta `npm ci` y
+`npm test` en cada push y pull request, con las versiones mínimas compatibles
+de Node 20, 22 y 24 y las versiones más recientes de esas ramas. Comprueba
+Jison con la versión publicada de `@ull-esit-pl/jison-lex`, no con una copia
+local ni con la suite propia de ese paquete.
+
+El lockfile descarga `jison-lex` desde GitHub Packages. La acción usa
+`GITHUB_TOKEN` con permiso `packages: read`; el paquete debe permitir el
+acceso al repositorio de Jison. Si la instalación devuelve un error de acceso,
+revisa los permisos del paquete y del token en GitHub.
+
 ## ¿Qué se ejecuta realmente?
 
 [`all-tests.js`](all-tests.js) carga
@@ -50,16 +63,13 @@ descubre automáticamente todos los archivos del proyecto. En particular:
 - [`setup.js`](setup.js) proporciona imports compartidos; no es una suite.
 - Las suites de otros paquetes, como `jison-lex`, se ejecutan por separado en
   sus propios proyectos.
-- En [`precedence.js`](parser/precedence.js) hay dos asignaciones a
-  `exports["test Multiple precedence operators"]`: la segunda sobrescribe a
-  la primera, por lo que **solo se ejecuta la segunda**. Las pruebas
-  comentadas tampoco se ejecutan.
+- Las pruebas comentadas, por ejemplo en [`precedence.js`](parser/precedence.js),
+  no se ejecutan.
 
 El ejecutor es la dependencia de desarrollo `test`. Recorre las propiedades
 exportadas cuyos nombres comienzan por `test`, incluyendo grupos anidados.
-En una ejecución comprobada con Node v24.24.0 se obtuvieron **99 pruebas
-pasadas, 0 fallidas y 0 errores**; el número puede cambiar al modificar la
-suite.
+El resumen indica cuántas pruebas han pasado o fallado; el número puede
+cambiar al modificar la suite.
 
 ## Ejecutar un grupo o una prueba
 
