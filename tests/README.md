@@ -69,7 +69,12 @@ Desde la raíz de `jison`, para ejecutar solo el grupo de generación:
 node -e 'require("test").run(require("./tests/parser/generator"))'
 ```
 
-Sustituye `generator` por otro archivo de la tabla para ejecutar ese grupo.
+Sustituye `generator` por otro archivo de la tabla para ejecutar ese grupo. Por ejemplo:
+
+```sh 
+node -e 'require("test").run(require("./tests/parser/lalr"))'
+```
+
 Ejecutar directamente `node tests/parser/generator.js` **no** lanza sus
 pruebas: ese archivo exporta las funciones, pero no invoca el ejecutor.
 Para ejecutar todos los grupos del parser directamente, también funciona:

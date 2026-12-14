@@ -517,11 +517,11 @@ The following example demonstrates a scanner that looks for upper and lower case
                 // Try to keep lexing because we aren't interested
                 // in newlines.
                 return this.lex();
-            } else if (/[a-z]/.test(c)) {
+            } else if (/[a-z]/.c)) {
                 return "LOWER_CASE";
-            } else if (/[A-Z]/.test(c)) {
+            } else if (/[A-Z]/.c)) {
                 return "UPPER_CASE";
-            } else if (/\s/.test(c)) {
+            } else if (/\s/.c)) {
                 // Try to keep lexing because we aren't interested
                 // in whitespace.
                 return this.lex();
