@@ -1,0 +1,23 @@
+tests/README.md
+  h_a580421f60d2d7 72-77
+docs/README.md
+  h_a580421f60d2d7 520,522,524
+package.json
+  h_a580421f60d2d7 29,35,40,45,51
+  h_a580421f60d2d7 49
+CONTRIBUTING.md
+  h_a580421f60d2d7 3-4
+package-lock.json
+  h_a580421f60d2d7 12,25,28,32-34,51,128-131,133-134,137,140-143,145,148-152,154-158,160,163,166-169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7fbcbb094229518b28448083270258337dfefb2a",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
