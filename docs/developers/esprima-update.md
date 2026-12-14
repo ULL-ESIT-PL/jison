@@ -110,8 +110,21 @@ dependencias; no demuestra todavía la compatibilidad con Espree ni Node 24.
 Se sustituyó la dependencia directa Esprima por Espree 11.2.0 y se
 actualizó Escodegen a 2.1.0, junto con el rango de Node y el lockfile. Las
 97 pruebas pasan con Node 24.24.0. Esprima 4.0.1 permanece como dependencia
-transitiva de Escodegen. La validación detallada del AST y el tratamiento
-explícito de errores corresponden a los pasos siguientes.
+transitiva de Escodegen.
+
+### Resultado del paso 4
+
+Se fijaron `ecmaVersion: 5` y `sourceType: 'script'` para analizar el código
+interno del parser, que actualmente utiliza sintaxis ECMAScript 5. Esta
+elección no restringe por sí misma la sintaxis de las acciones semánticas,
+que no pasan por estas transformaciones.
+
+La prueba del AST comprueba que JSONSelect encuentra las etiquetas esperadas,
+que los nodos utilizados por las transformaciones conservan la estructura
+necesaria y que Escodegen produce código que Espree puede volver a analizar.
+La prueba funcional existente ejercita ambas transformaciones por separado,
+juntas y sin aplicar. Con Node 24.24.0, la suite completa pasa con 98 pruebas.
+El tratamiento de los fallos silenciosos sigue pendiente en el paso 5.
 
 ## Pruebas y criterios de aceptación
 

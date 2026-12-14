@@ -144,6 +144,35 @@ exports["test generated parser token stack and error recovery transformations"] 
     });
 };
 
+exports["test parser AST compatibility with espree and escodegen"] = function () {
+    var espree = require('espree');
+    var escodegen = require('escodegen');
+    var JSONSelect = require('JSONSelect');
+    var parser = new Jison.Generator({ bnf: { "S": ["x", "error"] } }).createParser();
+    var options = { ecmaVersion: 5, sourceType: 'script' };
+    var ast = espree.parse(String(parser.parse), options);
+
+    function findLabel(tree, name) {
+        return JSONSelect.match(':has(:root > .label > .name:val("' + name + '"))', tree);
+    }
+
+    var tokenStack = findLabel(ast, '_token_stack');
+    var errorHandler = findLabel(ast, '_handle_error');
+    assert.equal(tokenStack.length, 1);
+    assert.equal(tokenStack[0].body.type, 'VariableDeclaration');
+    assert.equal(tokenStack[0].body.declarations[0].id.name, 'lex');
+    assert.equal(errorHandler.length, 1);
+    var body = errorHandler[0].body.consequent.body;
+    var reduced = body[3].consequent.body;
+    var properties = reduced[4].expression.arguments[1].properties;
+    assert.equal(body[1].type, 'VariableDeclaration');
+    assert.equal(properties[properties.length - 1].key.name, 'recoverable');
+
+    var roundTrip = espree.parse(escodegen.generate(ast), options);
+    assert.equal(findLabel(roundTrip, '_token_stack').length, 1);
+    assert.equal(findLabel(roundTrip, '_handle_error').length, 1);
+};
+
 exports["test ES module generator"] = function () {
     var grammar = fs.readFileSync(path.resolve(__dirname, '../../examples/precedence.jison'), 'utf8');
     var gen = new Jison.Generator(grammar);
