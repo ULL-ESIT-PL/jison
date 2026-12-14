@@ -1,0 +1,14 @@
+docs/developers/esprima-update.md
+  h_a580421f60d2d7 130,133-155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dcc95163bf20d56eaaec86e02c97cf6d3e3f6dd9",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
