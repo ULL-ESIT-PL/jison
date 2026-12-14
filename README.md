@@ -182,7 +182,7 @@ The original version of Jison can be found at https://github.com/zaach/jison. It
 Other versions exist, such as the one found at https://github.com/AlaSQL/jisons,
 which is distributed as an npm package under the name
 https://www.npmjs.com/package/jisons. Its only and final release is over 7 years old. 
-For these reasons, this fork has been created to keep Jison updated to the latest JS standards and features.
+This fork has been created as an effort to keep Jison updated to the latest JS standards and features.
 
 ## How to contribute
 
