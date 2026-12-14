@@ -18,6 +18,8 @@ semánticas de las gramáticas de Jison o Jison Lex.
 
 ## Situación actual
 
+Antes de la migración, la situación era la siguiente:
+
 En [`lib/jison.js`](../../lib/jison.js):
 
 - `addTokenStack()` analiza con Esprima el código de `parser.parse` y el de
@@ -38,8 +40,8 @@ separado si se demuestra que es necesario.
 
 ## Compatibilidad de Node
 
-Jison declara actualmente `node >=16.0.0`. Según los metadatos de npm
-consultados al preparar este plan:
+Antes de la migración, Jison declaraba `node >=16.0.0`. Según los metadatos
+de npm consultados al preparar este plan:
 
 | Dependencia | Versión | Node declarado |
 | --- | --- | --- |
@@ -102,6 +104,14 @@ pasa con 97 pruebas.
 También se comprobó que la prueba detecta por separado fallos simulados de
 las dos transformaciones. Esta verificación es anterior al cambio de
 dependencias; no demuestra todavía la compatibilidad con Espree ni Node 24.
+
+### Resultado del paso 3
+
+Se sustituyó la dependencia directa Esprima por Espree 11.2.0 y se
+actualizó Escodegen a 2.1.0, junto con el rango de Node y el lockfile. Las
+97 pruebas pasan con Node 24.24.0. Esprima 4.0.1 permanece como dependencia
+transitiva de Escodegen. La validación detallada del AST y el tratamiento
+explícito de errores corresponden a los pasos siguientes.
 
 ## Pruebas y criterios de aceptación
 

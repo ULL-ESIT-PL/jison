@@ -8,6 +8,9 @@ Briefly, Jison takes a JSON encoded grammar or Bison style grammar and outputs a
 
 ## Installation
 
+Jison requires Node.js `^20.19.0`, `^22.13.0`, or `>=24`. Node.js 24 is a
+supported choice.
+
 The easiest way to install Jison is via [npm](https://docs.npmjs.com/):
 
 ```

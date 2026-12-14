@@ -20,8 +20,8 @@ node tests/all-tests.js
 node all-tests.js
 ```
 
-La suite se ha comprobado con Node.js **v23.10.0**. Con `nvm`, si esa versión
-está instalada, se puede seleccionar con `nvm use 23.10`. Para instalar las
+La suite se ha comprobado con Node.js **v24.24.0**. Con `nvm`, si Node 24
+está instalado, se puede seleccionar con `nvm use 24`. Para instalar las
 dependencias, sigue las instrucciones de configuración del registro de
 paquetes del [README principal](../README.md) y ejecuta `npm install` desde
 la raíz del proyecto.
@@ -57,7 +57,7 @@ descubre automáticamente todos los archivos del proyecto. En particular:
 
 El ejecutor es la dependencia de desarrollo `test`. Recorre las propiedades
 exportadas cuyos nombres comienzan por `test`, incluyendo grupos anidados.
-En una ejecución comprobada con Node v23.10.0 se obtuvieron **96 pruebas
+En una ejecución comprobada con Node v24.24.0 se obtuvieron **97 pruebas
 pasadas, 0 fallidas y 0 errores**; el número puede cambiar al modificar la
 suite.
 
