@@ -6,6 +6,7 @@ var fs = require('fs');
 var os = require('os');
 var path = require('path');
 var execFileSync = require('child_process').execFileSync;
+var vm = require('vm');
 
 function runESModuleTest(source, script, args) {
     var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-esm-'));
@@ -104,6 +105,43 @@ exports["test module generator"] = function () {
     eval(parserSource);
 
     assert.ok(parser.parse(input));
+};
+
+exports["test generated parser token stack and error recovery transformations"] = function () {
+    [false, true].forEach(function (recovery) {
+        [false, true].forEach(function (tokenStack) {
+            var grammar = {
+                options: { 'token-stack': tokenStack },
+                lex: {
+                    rules: [
+                        ["a", tokenStack ? "return ['b', 'a'];" : "return 'a';"],
+                        ["b", "return 'b';"],
+                        ["c", "return 'c';"],
+                        [".", "return 'INVALID';"]
+                    ]
+                },
+                bnf: {
+                    "S": recovery
+                        ? [["a b c", "return 'ok';"], ["a error c", "return 'recovered';"]]
+                        : [["a b c", "return 'ok';"]]
+                }
+            };
+            var source = new Jison.Generator(grammar).generateCommonJSModule();
+            var output = {};
+            vm.runInNewContext(source, { exports: output, require: require });
+
+            assert.equal(/function\s+locateNearestErrorRecoveryRule\s*\(/.test(source), recovery,
+                "recovery code should only be included when needed");
+            assert.equal(output.parse(tokenStack ? 'ac' : 'abc'), 'ok');
+            if (recovery) {
+                assert.equal(output.parse(tokenStack ? 'axc' : 'abxc'), 'recovered');
+            } else {
+                assert.throws(function () {
+                    output.parse(tokenStack ? 'axc' : 'abxc');
+                }, /Parse error/);
+            }
+        });
+    });
 };
 
 exports["test ES module generator"] = function () {

@@ -89,6 +89,20 @@ implementarla; `engines` no sustituye a las pruebas.
    `npm ls espree esprima escodegen`; una Esprima transitiva no implica
    necesariamente que Jison siga dependiendo directamente de ella.
 
+### Resultado de los pasos 1 y 2
+
+Con Node 23.10.0 y las dependencias originales (Esprima 1.1.1 y Escodegen
+1.3.3), la línea base fue de 96 pruebas correctas. Se añadió una prueba
+de los parsers CommonJS generados que combina pila de tokens activada o
+desactivada con gramáticas con y sin recuperación de errores. Comprueba el
+resultado del análisis, la recuperación o el error correspondiente, y que
+el código de recuperación se omite cuando no se necesita. La suite ampliada
+pasa con 97 pruebas.
+
+También se comprobó que la prueba detecta por separado fallos simulados de
+las dos transformaciones. Esta verificación es anterior al cambio de
+dependencias; no demuestra todavía la compatibilidad con Espree ni Node 24.
+
 ## Pruebas y criterios de aceptación
 
 - `npm test` pasa con las versiones declaradas como compatibles que se
