@@ -1,0 +1,116 @@
+# Plan: migrar de Esprima a Espree y actualizar Escodegen
+
+## Objetivo y alcance
+
+Sustituir la dependencia directa `esprima` por `espree` en Jison, actualizar
+Escodegen y conservar el comportamiento de los parsers generados. Cambiar
+también el nombre de la variable y las referencias pertinentes de
+`esprima` a `espree`.
+
+Espree **no es simplemente una nueva versión de Esprima**: comenzó como
+una bifurcación y ahora se basa en Acorn. Ofrece una API y un AST similares
+a los de Esprima, pero la compatibilidad debe verificarse. Véase la
+[documentación de Espree](https://github.com/eslint/js/tree/main/packages/espree).
+
+Esta tarea afecta al código interno del generador Jison. No convierte el
+paquete a ESM ni cambia por sí sola el tratamiento de las acciones
+semánticas de las gramáticas de Jison o Jison Lex.
+
+## Situación actual
+
+En [`lib/jison.js`](../../lib/jison.js):
+
+- `addTokenStack()` analiza con Esprima el código de `parser.parse` y el de
+  `tokenStackLex`, localiza `_token_stack` con JSONSelect, sustituye ese
+  fragmento y vuelve a generar código con Escodegen.
+- `removeErrorRecovery()` analiza la misma función, localiza `_handle_error`
+  y simplifica el código de recuperación cuando la gramática no lo necesita.
+- Ambos métodos capturan errores y devuelven silenciosamente el código
+  original. Esto puede ocultar un fallo de la transformación; en particular,
+  una pila de tokens solicitada podría no llegar a activarse.
+- Las acciones semánticas se construyen y transforman principalmente como
+  texto en `buildProductions()`, no mediante Esprima. Jison Lex tampoco usa
+  estas dependencias directamente.
+
+`JSONSelect` interviene en las dos transformaciones, pero sustituirlo no es
+un requisito de esta migración. Debe mantenerse compatible o tratarse por
+separado si se demuestra que es necesario.
+
+## Compatibilidad de Node
+
+Jison declara actualmente `node >=16.0.0`. Según los metadatos de npm
+consultados al preparar este plan:
+
+| Dependencia | Versión | Node declarado |
+| --- | --- | --- |
+| Espree | 9.6.1 | `^12.22.0 || ^14.17.0 || >=16.0.0` |
+| Espree | 10.4.0 | `^18.18.0 || ^20.9.0 || >=21.1.0` |
+| Espree | 11.2.0 | `^20.19.0 || ^22.13.0 || >=24` |
+| Escodegen | 2.1.0 | `>=6.0` |
+
+**Decisión:** priorizar la actualización de Jison y evaluar Espree `^11.2.0`
+y Escodegen `^2.1.0`, sin mantener el soporte para Node 16. Actualizar el
+campo `engines.node` de Jison para que no declare como soportadas versiones
+excluidas por Espree. Por ejemplo, con Espree 11.2.0, su rango declarado
+es `^20.19.0 || ^22.13.0 || >=24`, no simplemente `>=20.19.0`.
+
+Esto también deja fuera Node 23.10, que se había usado para las pruebas
+anteriores: habrá que seleccionar una versión compatible, como Node 24, para
+continuar la migración. Confirmar las versiones y los requisitos de npm al
+implementarla; `engines` no sustituye a las pruebas.
+
+## Plan de implementación
+
+1. **Establecer una línea base.** Ejecutar `npm test` con las dependencias
+   actuales. Identificar las pruebas de pila de tokens, recuperación de
+   errores y formatos generados, incluyendo ESM.
+2. **Proteger las transformaciones.** Añadir pruebas focalizadas que fallen
+   si no se aplica `addTokenStack()` o si se altera incorrectamente
+   `removeErrorRecovery()`. Comprobar tanto gramáticas con y sin recuperación
+   como el funcionamiento real de los tokens apilados.
+3. **Cambiar las dependencias y nombres.** Sustituir `esprima` por `espree`
+   en `package.json`, actualizar `escodegen`, `engines.node` y el lockfile,
+   y cambiar `require('esprima')` y sus llamadas por `espree`. Mantener
+   CommonJS.
+4. **Validar la transformación del AST.** Elegir explícitamente opciones de
+   análisis compatibles con el código interno (`sourceType` y
+   `ecmaVersion`) y comprobar la estructura que esperan JSONSelect y
+   Escodegen. Verificar las dos transformaciones por separado y juntas;
+   no asumir que dos AST similares son idénticos.
+5. **Hacer visibles los fallos de transformación.** Eliminar el fallo
+   silencioso o informar explícitamente de él según el comportamiento
+   decidido para cada caso. Un fallo al activar `token-stack` no debe
+   presentarse como éxito. Si se conserva un fallback para la simplificación
+   opcional de recuperación, debe ser explícito y estar probado.
+6. **Ejecutar pruebas y documentar.** Probar con Node 24 y, cuando estén
+   disponibles, con las demás líneas de Node declaradas como compatibles,
+   incluidos sus límites mínimos. Documentar el cambio de soporte de Node
+   y revisar la dependencia instalada con
+   `npm ls espree esprima escodegen`; una Esprima transitiva no implica
+   necesariamente que Jison siga dependiendo directamente de ella.
+
+## Pruebas y criterios de aceptación
+
+- `npm test` pasa con las versiones declaradas como compatibles que se
+  hayan podido probar; registrar explícitamente cualquier versión no probada.
+- La opción `token-stack` funciona al ejecutar el parser, también con varios
+  tokens devueltos por el lexer, y los errores de transformación se detectan.
+- Los parsers con y sin recuperación conservan su comportamiento, incluida
+  la gestión de errores y la simplificación prevista.
+- Los parsers CommonJS, AMD, IIFE y ESM siguen generándose y funcionando;
+  las pruebas ESM deben importar un módulo real.
+- Las acciones semánticas y localizaciones existentes no presentan
+  regresiones. No prometer nuevas formas de sintaxis en acciones sin una
+  tarea y pruebas específicas.
+- Espree y Escodegen procesan correctamente el AST real del parser interno;
+  no se debe confiar solo en que la salida sea sintácticamente válida.
+- Jison deja de declarar y utilizar `esprima` como dependencia directa y el
+  lockfile queda sincronizado.
+
+## Fuera de alcance
+
+Actualizar JSON5 o JSONSelect sin necesidad demostrada, modificar
+`jison-lex`, modernizar todas las acciones semánticas o cambiar el formato
+de los módulos generados. La migración del ejecutor de pruebas a `node:test`
+es una tarea independiente.
+
