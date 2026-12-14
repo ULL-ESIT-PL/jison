@@ -1,0 +1,25 @@
+tests/README.md
+  s_5e66d7ca9aa558::t_485bf7fb5ec8f7 60
+docs/developers/esprima-update.md
+  s_5e66d7ca9aa558::t_485bf7fb5ec8f7 113-127
+lib/jison.js
+  s_5e66d7ca9aa558::t_a3f5a6a0a5a1a7 13,1098-1099,1131
+tests/parser/generator.js
+  s_5e66d7ca9aa558::t_a3f5a6a0a5a1a7 147-175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "558a15c59191907281fe3aa8874dd90f35506be9",
+  "prompts": {},
+  "sessions": {
+    "s_5e66d7ca9aa558": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "ef3f0c6a-9e44-4a61-9dd6-4511f97a3025",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
