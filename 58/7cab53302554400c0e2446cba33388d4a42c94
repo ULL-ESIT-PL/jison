@@ -1,0 +1,26 @@
+README.md
+  s_5e66d7ca9aa558::t_14aaf05d9e6818 11-13
+tests/README.md
+  s_5e66d7ca9aa558::t_14aaf05d9e6818 23-24,60
+docs/developers/esprima-update.md
+  s_5e66d7ca9aa558::t_14aaf05d9e6818 21-22,43-44,108-114
+  s_5e66d7ca9aa558::t_9643481b2d4229 115
+package-lock.json
+  s_5e66d7ca9aa558::t_8a440321053e21 15-16,28,46-53,55-64,92-95,97-99,106,109-138,142-145,151,155-158,160,164-167,199-202,205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "587cab53302554400c0e2446cba33388d4a42c94",
+  "prompts": {},
+  "sessions": {
+    "s_5e66d7ca9aa558": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "ef3f0c6a-9e44-4a61-9dd6-4511f97a3025",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
