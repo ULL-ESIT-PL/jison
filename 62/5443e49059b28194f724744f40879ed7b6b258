@@ -1,0 +1,26 @@
+docs/developers/esrima-update.md
+  s_5e66d7ca9aa558::t_37ddc757337693 51-55,57-61,72-74,85-88
+  s_5e66d7ca9aa558::t_b7604430e672ec 1-50,56,62-71,75-84,89-115
+  h_a580421f60d2d7 116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "625443e49059b28194f724744f40879ed7b6b258",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  },
+  "sessions": {
+    "s_5e66d7ca9aa558": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "ef3f0c6a-9e44-4a61-9dd6-4511f97a3025",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
