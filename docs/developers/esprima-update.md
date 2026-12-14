@@ -161,6 +161,28 @@ Las pruebas simulan fallos de Espree, JSONSelect y Escodegen, así como una
 estructura AST inesperada, y comprueban tanto la generación de código como
 la creación del parser. Con Node 24.24.0, la suite completa pasa con 99 pruebas.
 
+### Resultado del paso 6
+
+Se ejecutó `npm test` con las dependencias instaladas en los límites mínimos
+de las líneas de Node declaradas y con la versión de Node 24 ya utilizada:
+
+| Node.js | Resultado |
+| --- | --- |
+| 20.19.0 | 99 pruebas pasadas, 0 fallidas, 0 errores |
+| 22.13.0 | 99 pruebas pasadas, 0 fallidas, 0 errores |
+| 24.0.0 | 99 pruebas pasadas, 0 fallidas, 0 errores |
+| 24.24.0 | 99 pruebas pasadas, 0 fallidas, 0 errores |
+
+No se han probado todas las versiones comprendidas en el rango declarado.
+La comprobación utilizó las dependencias ya instaladas, no instalaciones
+limpias independientes para cada versión de Node.
+
+`npm ls espree esprima escodegen` muestra Espree 11.2.0 y Escodegen 2.1.0
+como dependencias directas, con Esprima 4.0.1 como dependencia transitiva
+de Escodegen. El [README principal](../../README.md) documenta el rango de
+Node y los errores de transformación; la [guía de pruebas](../../tests/README.md)
+recoge los comandos y las versiones comprobadas.
+
 ## Pruebas y criterios de aceptación
 
 - `npm test` pasa con las versiones declaradas como compatibles que se

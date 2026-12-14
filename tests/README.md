@@ -20,11 +20,11 @@ node tests/all-tests.js
 node all-tests.js
 ```
 
-La suite se ha comprobado con Node.js **v24.24.0**. Con `nvm`, si Node 24
-está instalado, se puede seleccionar con `nvm use 24`. Para instalar las
-dependencias, sigue las instrucciones de configuración del registro de
-paquetes del [README principal](../README.md) y ejecuta `npm install` desde
-la raíz del proyecto.
+La suite se ha comprobado con Node.js **v20.19.0, v22.13.0, v24.0.0 y
+v24.24.0**. Con `nvm`, si Node 24 está instalado, se puede seleccionar con
+`nvm use 24`. Para instalar las dependencias, sigue las instrucciones de
+configuración del registro de paquetes del [README principal](../README.md)
+y ejecuta `npm install` desde la raíz del proyecto.
 
 ## ¿Qué se ejecuta realmente?
 
