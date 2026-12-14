@@ -57,7 +57,7 @@ descubre automáticamente todos los archivos del proyecto. En particular:
 
 El ejecutor es la dependencia de desarrollo `test`. Recorre las propiedades
 exportadas cuyos nombres comienzan por `test`, incluyendo grupos anidados.
-En una ejecución comprobada con Node v24.24.0 se obtuvieron **98 pruebas
+En una ejecución comprobada con Node v24.24.0 se obtuvieron **99 pruebas
 pasadas, 0 fallidas y 0 errores**; el número puede cambiar al modificar la
 suite.
 

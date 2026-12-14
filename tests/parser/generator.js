@@ -144,6 +144,57 @@ exports["test generated parser token stack and error recovery transformations"] 
     });
 };
 
+exports["test transformation failures are reported"] = function () {
+    var espree = require('espree');
+    var escodegen = require('escodegen');
+    var JSONSelect = require('JSONSelect');
+    var match = JSONSelect.match;
+    var failure = new Error('simulated transformation failure');
+
+    [
+        { name: 'error recovery', grammar: { bnf: { "S": ["x"] } } },
+        { name: 'token stack', grammar: { bnf: { "S": ["x", "error"] }, options: { 'token-stack': true } } }
+    ].forEach(function (transformation) {
+        [
+            { object: espree, method: 'parse', replacement: function () { throw failure; }, cause: failure },
+            { object: escodegen, method: 'generate', replacement: function () { throw failure; }, cause: failure },
+            { object: JSONSelect, method: 'match', replacement: function () { return []; } },
+            {
+                object: JSONSelect,
+                method: 'match',
+                replacement: function () {
+                    var labeled = match.apply(JSONSelect, arguments);
+                    if (transformation.name === 'token stack') {
+                        labeled[0].body.type = 'ExpressionStatement';
+                    } else {
+                        var properties = labeled[0].body.consequent.body[3].consequent.body[4].expression.arguments[1].properties;
+                        properties[properties.length - 1].key.name = 'unexpected';
+                    }
+                    return labeled;
+                },
+                causeMessage: transformation.name === 'token stack' ? 'variable declaration' : 'recoverable'
+            }
+        ].forEach(function (fault) {
+            var generator = new Jison.Generator(transformation.grammar);
+            var original = fault.object[fault.method];
+            try {
+                fault.object[fault.method] = fault.replacement;
+                [function () { generator.generate(); }, function () { generator.createParser(); }].forEach(function (generate) {
+                    assert.throws(generate, function (error) {
+                        assert.ok(error.message.indexOf(transformation.name) !== -1, error.message);
+                        assert.ok(error.cause instanceof Error);
+                        if (fault.cause) assert.strictEqual(error.cause, fault.cause);
+                        if (fault.causeMessage) assert.ok(error.cause.message.indexOf(fault.causeMessage) !== -1);
+                        return true;
+                    });
+                });
+            } finally {
+                fault.object[fault.method] = original;
+            }
+        });
+    });
+};
+
 exports["test parser AST compatibility with espree and escodegen"] = function () {
     var espree = require('espree');
     var escodegen = require('escodegen');

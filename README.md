@@ -111,6 +111,11 @@ parser.parse("adfe34bc e82a");
 parser.parse("adfe34bc zxg");
 ```
 
+If an internal parser-code transformation fails, parser creation or source
+generation throws an error identifying the transformation. The original
+error is available as `error.cause`; Jison does not silently generate a
+parser without the requested transformation.
+
 ## Generating an ES module parser
 
 The generated parser can also be an ES module. From the `examples` directory:

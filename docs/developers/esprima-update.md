@@ -124,7 +124,19 @@ que los nodos utilizados por las transformaciones conservan la estructura
 necesaria y que Escodegen produce código que Espree puede volver a analizar.
 La prueba funcional existente ejercita ambas transformaciones por separado,
 juntas y sin aplicar. Con Node 24.24.0, la suite completa pasa con 98 pruebas.
-El tratamiento de los fallos silenciosos sigue pendiente en el paso 5.
+
+### Resultado del paso 5
+
+Las dos transformaciones dejan de devolver silenciosamente el código sin
+transformar si ocurre un error. En su lugar, lanzan una excepción que
+identifica la transformación y conserva el error original en `cause`.
+También se comprueba que las etiquetas sean únicas y que los nodos esenciales
+tengan la estructura esperada antes de modificarlos. Esto se aplica tanto
+a la pila de tokens como a la simplificación opcional de recuperación.
+
+Las pruebas simulan fallos de Espree, JSONSelect y Escodegen, así como una
+estructura AST inesperada, y comprueban tanto la generación de código como
+la creación del parser. Con Node 24.24.0, la suite completa pasa con 99 pruebas.
 
 ## Pruebas y criterios de aceptación
 
