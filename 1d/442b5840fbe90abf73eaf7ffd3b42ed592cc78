@@ -1,0 +1,14 @@
+CONTRIBUTING.md
+  h_a580421f60d2d7 3-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1d442b5840fbe90abf73eaf7ffd3b42ed592cc78",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
