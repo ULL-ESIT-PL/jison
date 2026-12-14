@@ -127,9 +127,32 @@ juntas y sin aplicar. Con Node 24.24.0, la suite completa pasa con 98 pruebas.
 
 ### Resultado del paso 5
 
-Las dos transformaciones dejan de devolver silenciosamente el código sin
+Las dos transformaciones `addTokenStack` y `removeErrorRecovery` dejan de devolver silenciosamente el código sin
 transformar si ocurre un error. En su lugar, lanzan una excepción que
 identifica la transformación y conserva el error original en `cause`.
+
+```js 
+function addTokenStack (fn) {
+    var parseFn = fn;
+    try {
+        var ast = espree.parse(parseFn, parserParseOptions);
+        var stackAst = espree.parse(String(tokenStackLex), parserParseOptions).body[0];
+        stackAst.id.name = 'lex';
+
+        var labeled = JSONSelect.match(':has(:root > .label > .name:val("_token_stack"))', ast);
+        if (labeled.length !== 1 || labeled[0].body.type !== 'VariableDeclaration') {
+            throw new Error('Expected one _token_stack label containing a variable declaration');
+        }
+
+        labeled[0].body = stackAst;
+
+        return escodegen.generate(ast).replace(/_token_stack:\s?/,"").replace(/\\\\n/g,"\\n");
+    } catch (e) {
+        throw new Error('Failed to apply token stack transformation', { cause: e });
+    }
+}
+```
+
 También se comprueba que las etiquetas sean únicas y que los nodos esenciales
 tengan la estructura esperada antes de modificarlos. Esto se aplica tanto
 a la pila de tokens como a la simplificación opcional de recuperación.
