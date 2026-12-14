@@ -1,0 +1,14 @@
+tests/parser/precedence.js
+  h_a580421f60d2d7 73,106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7f745d0bbd859b7f3a55c16389eb60e9d83b8398",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
