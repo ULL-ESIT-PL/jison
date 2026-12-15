@@ -1,0 +1,24 @@
+package.json
+  s_5e66d7ca9aa558::t_b0ba38b951bb0f 35
+docs/developers/ts-support.md
+  s_5e66d7ca9aa558::t_6e15e99c317ffb 41-42,87-130
+  s_5e66d7ca9aa558::t_61dcc4dd548586 131
+package-lock.json
+  s_5e66d7ca9aa558::t_3bae982b2e5397 12,32-34,43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "951fba32401ed57deb1017ecccc9301fe0f2e96c",
+  "prompts": {},
+  "sessions": {
+    "s_5e66d7ca9aa558": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "ef3f0c6a-9e44-4a61-9dd6-4511f97a3025",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
