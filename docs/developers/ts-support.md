@@ -38,8 +38,9 @@ tipos para AMD e IIFE queda fuera de la primera versión.
   desde GitHub Packages. Conviene registrar una nueva línea base antes de
   comenzar, sin dar por inmutable el número de pruebas.
 - [`package.json`](../../package.json) declara `@ull-esit-pl/jison-lex`
-  `^0.3.14`. Ese rango **no incluye 0.4.0**, que aporta soporte TypeScript.
-  No se debe asumir que la versión instalada ya contiene esos tipos.
+  `^0.3.14`. Ese rango **no incluye 0.4.1**, que aporta soporte TypeScript y
+  está publicada en GitHub Packages. Se ha decidido actualizar la dependencia
+  antes de implementar los tipos de Jison.
 
 ## Aprendizajes de jison-lex
 
@@ -54,7 +55,7 @@ referencia útil, no una especificación idéntica para Jison:
   texto de las declaraciones.
 - No prometer inferencia del resultado de `parse` o de los valores de `yy` a
   partir de acciones JavaScript. Priorizar tipos conservadores.
-- Estudiar la interoperabilidad con `jison-lex` 0.4.0, pero no importar sin
+- Estudiar la interoperabilidad con `jison-lex` 0.4.1, pero no importar sin
   más su `LexerCore`: un lexer externo puede implementar solo el contrato
   mínimo que Jison necesita y los parsers generados pueden ser autónomos.
 
@@ -62,6 +63,13 @@ referencia útil, no una especificación idéntica para Jison:
 
 - Ejecutar `npm test` con las dependencias actuales y registrar el resultado,
   versiones de Node y origen de `jison-lex`; comprobar la CI existente.
+- Actualizar `@ull-esit-pl/jison-lex` a `^0.4.1` en el manifiesto y el
+  lockfile. Revisar los cambios entre 0.3.x y 0.4.x y ejecutar de nuevo las
+  pruebas de integración, incluida la generación y ejecución de parsers con
+  lexer incorporado y externo.
+- Comprobar `npm ci` con la versión publicada en GitHub Packages y confirmar
+  que la CI pasa con la dependencia actualizada. Registrar los resultados
+  antes y después; distinguir las comprobaciones locales de la CI remota.
 - Inventariar y probar las formas de uso de `Parser`, `Generator`, sus
   opciones y los generadores LR. Revisar la interfaz y el alcance real de LL
   antes de prometer sus métodos de generación.
@@ -95,10 +103,9 @@ referencia útil, no una especificación idéntica para Jison:
 - Añadir metadatos de tipos en el paquete sin romper `require`, la CLI ni
   subrutas actualmente utilizadas. Comprobar `npm pack` y una instalación del
   tarball, incluida la presencia de todos los archivos de declaraciones.
-- Evaluar separadamente una actualización de `jison-lex` de 0.3.x a 0.4.x:
-  revisar cambios, pruebas de integración, CI y publicación. No convertirla
-  en requisito salvo que el diseño realmente lo necesite; si se necesita,
-  actualizar explícitamente manifiesto y lockfile.
+- Partir de `jison-lex` `^0.4.1`, una vez validada la actualización de la
+  fase 1. Reutilizar sus tipos cuando el contrato coincida, manteniendo la
+  compatibilidad estructural con lexers externos de otras implementaciones.
 
 ## Fase 3. Declaraciones opcionales de parsers generados
 
@@ -171,8 +178,8 @@ evitar presentar una generación parcial como éxito.
   lexers incorporado y externo cuando corresponda, y comprobarlos también
   desde un proyecto consumidor independiente.
 - Revisar versión, compatibilidad y notas de publicación. La mezcla de la
-  rama, la publicación de Jison y cualquier actualización de `jison-lex`
-  son decisiones separadas; no se consideran realizadas por este plan.
+  rama y la publicación de Jison son decisiones separadas; no se consideran
+  realizadas por este plan.
 
 ## Criterios de aceptación
 
