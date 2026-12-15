@@ -38,9 +38,8 @@ tipos para AMD e IIFE queda fuera de la primera versión.
   desde GitHub Packages. Conviene registrar una nueva línea base antes de
   comenzar, sin dar por inmutable el número de pruebas.
 - [`package.json`](../../package.json) declara `@ull-esit-pl/jison-lex`
-  `^0.3.14`. Ese rango **no incluye 0.4.1**, que aporta soporte TypeScript y
-  está publicada en GitHub Packages. Se ha decidido actualizar la dependencia
-  antes de implementar los tipos de Jison.
+  `^0.4.1`, versión con soporte TypeScript publicada en GitHub Packages.
+  La actualización y su validación se detallan en la fase 1.
 
 ## Aprendizajes de jison-lex
 
@@ -84,6 +83,51 @@ referencia útil, no una especificación idéntica para Jison:
 - Proponer TypeScript **5.0** como mínimo, como en `jison-lex`, y comprobar
   tanto ese mínimo como una versión actual con `NodeNext` y `bundler`.
   Confirmar esta compatibilidad con pruebas antes de declararla soportada.
+
+### Resultado: actualización y línea base
+
+- Antes de actualizar, `npm test` con `jison-lex` 0.3.14 pasó **100 pruebas**
+  en cada una de estas versiones: Node 20.19.0, 22.13.0, 24.0.0 y 24.24.0.
+  La CI de la rama estaba en verde antes de estos cambios.
+- Se han comparado los paquetes **publicados** 0.3.14 y 0.4.1. En `index.js`,
+  la versión nueva añade `generateTypes` y reorganiza la construcción de los
+  módulos generados mediante una función compartida. También añade archivos
+  de tipos y metadatos `exports`/`types`; sus requisitos de Node coinciden
+  ahora con los declarados por Jison. La comparación no demuestra por sí sola
+  que todos los usos sean compatibles.
+- [`package.json`](../../package.json) y
+  [`package-lock.json`](../../package-lock.json) usan ahora `^0.4.1` y fijan
+  0.4.1 desde GitHub Packages en el lockfile. Tras la actualización, las
+  mismas **100 pruebas** pasan en cada una de las cuatro versiones de Node.
+  Incluyen parsers generados con lexer incorporado y externo.
+- Con Node 24.24.0 se ejecutó además `npm ci` en una copia aislada, usando la
+  configuración de registro del proyecto, y pasaron las 100 pruebas con la
+  dependencia 0.4.1 instalada. La CI de **estos cambios** queda pendiente
+  hasta publicarlos en la rama; no se ha verificado todavía en GitHub.
+
+### Resultado: contrato observado para las declaraciones
+
+| Aspecto | Comportamiento que deberá reflejarse |
+| --- | --- |
+| Paquete | `require` devuelve el objeto Jison, que también se expone como `Jison`, con `Parser`, `Generator`, constructores de generadores, `version` y `print`. |
+| Gramática y opciones | Se aceptan gramáticas como objetos o texto; entre sus campos están `bnf`, `tokens`, `operators`, `lex`, `parseParams`, `actionInclude`, `moduleInclude` y `options`. Las opciones explícitas pueden complementar o sobreescribir las de la gramática. Hay que tipar las formas admitidas sin confundirlas con la gramática léxica. |
+| Generadores | `Generator` selecciona `lr0`, `slr`, `lalr`, `lr` o `ll`; para LR existen `generate`, `createParser` y métodos de generación por formato. En LL se construyen tablas, pero `generate` no existe y `createParser()` lanza `Calling abstract method.`; no se debe presentar LL como generador de parsers funcional. |
+| Parser de la API | `new Jison.Parser(grammar, options)` crea un parser mediante el generador. El resultado de `createParser()` añade los métodos `generate*` para regenerar código y puede recibir un lexer externo en `parser.lexer`. |
+| Parsers generados | CommonJS exporta `parser`, `Parser`, `parse` y `main`; ESM exporta `parser`, cuyo campo `Parser` permite crear otra instancia. Los objetos generados no deben confundirse con el parser de la API que añade métodos de generación. |
+| Lexer | Puede proceder de `grammar.lex` o asignarse después. La prueba de lexer mínimo usa `setInput` y `lex` sin propiedades de localización; el parser admite que no exista `yylloc` ni `showPosition`. No debe exigirse que todo lexer externo implemente la API completa de `jison-lex`. |
+| Resultado | Una acción puede devolver valores arbitrarios, incluidos `null` o números. Sin retorno explícito, la aceptación devuelve `true`; `YYACCEPT` y `YYABORT` devuelven `true` y `false`. El tipo predeterminado de `parse` debe ser conservador. |
+| Contexto y parámetros | `parser.yy` proporciona el contexto inicial; `parse` copia sus propiedades a un contexto compartido con lexer y acciones, y añade `yy.parser` y `yy.lexer`. `parseParams` permite argumentos adicionales cuyo significado depende de la gramática. |
+| Localizaciones y errores | El parser usa la localización del lexer cuando existe. `parser.yy.parseError` puede reemplazar el tratamiento de errores; el hash sintáctico incluye, entre otros, `text`, `token`, `line`, `loc`, `expected` y `recoverable`. Las acciones y errores personalizados pueden cambiar el resultado o lanzar excepciones. |
+| Código incluido | `actionInclude` y `moduleInclude` permiten incorporar código del usuario; sus propiedades, exports y tipos no pueden inferirse de forma general. |
+
+Los casos existentes en [`api.js`](../../tests/parser/api.js),
+[`actions.js`](../../tests/parser/actions.js),
+[`generator.js`](../../tests/parser/generator.js),
+[`errorlab.js`](../../tests/parser/errorlab.js) y
+[`precedence.js`](../../tests/parser/precedence.js) sirven de ejemplos para
+las fases posteriores. La propuesta sigue siendo TypeScript 5.0 como mínimo,
+con pruebas en `NodeNext` y `bundler`; aún no se han instalado ni probado
+declaraciones de Jison, por lo que esa compatibilidad queda por verificar.
 
 ## Fase 2. Declaraciones de la API de Jison
 

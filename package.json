@@ -32,7 +32,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@ull-esit-pl/jison-lex": "^0.3.14",
+    "@ull-esit-pl/jison-lex": "^0.4.1",
     "commander": "^11.1.0",
     "ebnf-parser": "0.1.10",
     "escodegen": "^2.1.0",
