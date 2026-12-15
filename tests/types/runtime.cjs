@@ -1,0 +1,40 @@
+const assert = require("node:assert/strict");
+const execFileSync = require("node:child_process").execFileSync;
+const Jison = require("@ull-esit-pl/jison");
+const Lexer = require("@ull-esit-pl/jison-lex");
+
+const grammar = {
+    lex: { rules: [["x", "return 'x';"]] },
+    bnf: { S: [["x", "return yy.prefix + suffix;"]] },
+    parseParams: ["suffix"]
+};
+const parser = new Jison.Parser(grammar);
+parser.yy.prefix = "a";
+assert.equal(parser.parse("x", "b"), "ab");
+assert.equal(typeof parser.generate(), "string");
+assert.equal(typeof new parser.Parser().generate, "undefined");
+assert.equal(Jison, require("@ull-esit-pl/jison/lib/jison"));
+assert.equal(Jison.Jison, Jison);
+assert.equal(
+    execFileSync(process.execPath, [require.resolve("@ull-esit-pl/jison/lib/cli.js"), "--version"], { encoding: "utf8" }).trim(),
+    Jison.version
+);
+
+const external = Jison.Parser({ bnf: { S: [["x", "return 42;"]] } });
+external.lexer = {
+    setInput() { this.tokens = ["x"]; },
+    lex() { return this.tokens.shift(); }
+};
+assert.equal(external.parse("x"), 42);
+external.lexer = new Lexer({ rules: [["x", "return 'x';"]] });
+assert.equal(external.parse("x"), 42);
+
+const ll = Jison.Generator({ bnf: { S: ["x"] } }, { type: "ll" });
+assert.equal(typeof ll.generate, "undefined");
+assert.throws(() => ll.createParser(), /Calling abstract method/);
+
+import("@ull-esit-pl/jison").then(module => {
+    assert.equal(module.default, Jison);
+    assert.equal(typeof module.default.Parser, "function");
+    assert.equal(module.Parser, undefined);
+});

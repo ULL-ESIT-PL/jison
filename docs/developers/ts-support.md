@@ -102,8 +102,8 @@ referencia útil, no una especificación idéntica para Jison:
   Incluyen parsers generados con lexer incorporado y externo.
 - Con Node 24.24.0 se ejecutó además `npm ci` en una copia aislada, usando la
   configuración de registro del proyecto, y pasaron las 100 pruebas con la
-  dependencia 0.4.1 instalada. La CI de **estos cambios** queda pendiente
-  hasta publicarlos en la rama; no se ha verificado todavía en GitHub.
+  dependencia 0.4.1 instalada. El usuario ha confirmado que la CI de Jison
+  con estos cambios, así como la de `jison-lex`, está en verde.
 
 ### Resultado: contrato observado para las declaraciones
 
@@ -125,9 +125,9 @@ Los casos existentes en [`api.js`](../../tests/parser/api.js),
 [`generator.js`](../../tests/parser/generator.js),
 [`errorlab.js`](../../tests/parser/errorlab.js) y
 [`precedence.js`](../../tests/parser/precedence.js) sirven de ejemplos para
-las fases posteriores. La propuesta sigue siendo TypeScript 5.0 como mínimo,
-con pruebas en `NodeNext` y `bundler`; aún no se han instalado ni probado
-declaraciones de Jison, por lo que esa compatibilidad queda por verificar.
+las fases posteriores. Al terminar la fase 1, TypeScript 5.0 era una
+propuesta provisional; las pruebas realizadas después se recogen en el
+resultado de la fase 2.
 
 ## Fase 2. Declaraciones de la API de Jison
 
@@ -150,6 +150,29 @@ declaraciones de Jison, por lo que esa compatibilidad queda por verificar.
 - Partir de `jison-lex` `^0.4.1`, una vez validada la actualización de la
   fase 1. Reutilizar sus tipos cuando el contrato coincida, manteniendo la
   compatibilidad estructural con lexers externos de otras implementaciones.
+
+### Avance de la fase 2
+
+- [`lib/jison.d.ts`](../../lib/jison.d.ts) describe la API CommonJS y el
+  paquete la anuncia mediante `types`, sin añadir `exports` ni alterar la CLI
+  o las subrutas. Se reutilizan tipos de gramática y lexer de `jison-lex` en
+  los campos compatibles; el lexer externo solo requiere `setInput` y `lex`.
+- `parse` devuelve `unknown` por defecto. Los parámetros genéricos permiten
+  declarar el resultado de las acciones, `yy` y los argumentos adicionales;
+  son responsabilidad del consumidor y el resultado incluye `boolean` por
+  los caminos de aceptación y aborto. LL se distingue de los generadores LR
+  cuando se conoce el tipo, y no declara métodos de generación inexistentes.
+- El import ESM de Node debe usar el **default**: `Parser` y `Generator` no
+  son exports nombrados detectados por Node, aunque TypeScript pueda aceptar
+  esa sintaxis. CommonJS usa `require` o `import = require`.
+- `npm run test:types` empaqueta e instala el tarball, verifica su contenido,
+  compila consumidores NodeNext y bundler con TypeScript 5.0.4 y 7.0.2, y
+  comprueba imports, lexers, API y CLI en ejecución. Esta prueba pasa con
+  Node 20.19.0, 22.13.0 y 24.24.0; con Node 24.24.0 también pasa la suite
+  existente de 100 pruebas. Las pruebas de tipos aún no están integradas en
+  `npm test` ni en CI; eso corresponde a la fase 4.
+- El trabajo queda en pausa para revisar estas declaraciones y decidir si
+  se considera terminada la fase 2 antes de empezar la generación de tipos.
 
 ## Fase 3. Declaraciones opcionales de parsers generados
 

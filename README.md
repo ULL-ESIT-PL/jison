@@ -116,6 +116,44 @@ generation throws an error identifying the transformation. The original
 error is available as `error.cause`; Jison does not silently generate a
 parser without the requested transformation.
 
+## TypeScript API
+
+The package includes declarations for its CommonJS generator API. They have
+been tested with TypeScript 5.0.4 and 7.0.2. Use a package version containing
+these declarations; older published versions may not include them.
+
+In a CommonJS TypeScript file (`.cts`), use:
+
+```typescript
+import Jison = require("@ull-esit-pl/jison");
+```
+
+In an ESM TypeScript file (`.mts`), use the default import:
+
+```typescript
+import Jison from "@ull-esit-pl/jison";
+
+const parser = new Jison.Parser<string, { prefix: string }, [suffix: string]>({
+    lex: { rules: [["x", "return 'x';"]] },
+    bnf: { S: [["x", "return yy.prefix + suffix;"]] },
+    parseParams: ["suffix"]
+});
+parser.yy.prefix = "hello";
+const result: string | boolean = parser.parse("x", "!");
+```
+
+The package itself remains CommonJS. Node does not expose `Parser` and
+`Generator` as named ESM exports; use `Jison.Parser` and `Jison.Generator`
+through the default import, even if TypeScript accepts a named import.
+The first parser type parameter describes a semantic-action result, the
+second describes `yy`, and the third is the tuple of extra `parse` arguments.
+These are assertions by the caller: Jison does not infer or check types
+inside action strings. By default, `parse` returns `unknown`; even with an
+explicit result type, acceptance and `YYABORT` can return booleans. A lexer
+can be supplied in the grammar or assigned to `parser.lexer`; an external
+lexer only needs the structural interface, not a `jison-lex` instance.
+These declarations cover the package API, not generated parser files.
+
 ## Generating an ES module parser
 
 The generated parser can also be an ES module. From the `examples` directory:
