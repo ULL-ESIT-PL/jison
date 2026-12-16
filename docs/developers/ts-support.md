@@ -174,7 +174,7 @@ resultado de la fase 2.
 - El trabajo queda en pausa para revisar estas declaraciones y decidir si
   se considera terminada la fase 2 antes de empezar la generación de tipos.
 
-### Discrepancias en las declaraciones
+#### Discrepancias en las declaraciones
 
 Corregir o resolver estos puntos antes de dar por terminada la fase 2:
 
