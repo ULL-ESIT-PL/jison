@@ -239,6 +239,36 @@ paquetes sin `type`, sin confundir la extensión con el formato seleccionado.
 Considerar explícitamente posibles fallos de escritura de ambos archivos y
 evitar presentar una generación parcial como éxito.
 
+### Pausa del Miércoles 16/12/2026 a las 11:05
+
+
+### Resultado de la fase 3
+
+- Los generadores LR y los parsers creados por la API ofrecen
+  `generateTypes(moduleType?)`. La opción explícita tiene prioridad; sin
+  ella se usa `options.moduleType`, o CommonJS por defecto. Los métodos
+  específicos como `generateESModule()` no cambian esa opción: hay que
+  pasar el formato correspondiente a `generateTypes`. Se rechazan AMD e IIFE.
+- La CLI admite `--types` con `-o`, también con stdin y un lexer externo
+  mediante `- lexer.l`. El formato sigue las opciones efectivas de la
+  gramática y la CLI; el nombre del archivo no lo selecciona. Se validan el
+  formato, el nombre del módulo y la extensión antes de escribir.
+- `.mjs` y `.cjs` producen `.d.mts` y `.d.cts`. Para `.js`, se usa el
+  `type` del `package.json` más cercano; si falta el campo o el paquete, se
+  exige CommonJS, de acuerdo con la resolución de declaraciones NodeNext.
+  Los fallos de escritura se notifican y advierten de resultados parciales;
+  no se promete revertir archivos existentes.
+- Las declaraciones son autónomas. Exportan el tipo genérico `Parser` para
+  personalizar mediante una afirmación explícita resultado, `yy` y
+  parámetros; por defecto `parse` devuelve `unknown`. ESM solo exporta
+  `parser` en ejecución y CommonJS exporta también `Parser`, `parse` y
+  `main`. No se infieren acciones, `moduleInclude` ni un `moduleMain`
+  personalizado.
+- Se han añadido pruebas de generación, CLI, validación de extensiones y
+  errores de escritura, además de consumidores autónomos CommonJS y ESM
+  que comprueban tipos y ejecución. La integración de estas pruebas en CI
+  sigue pendiente en la fase 4.
+
 ## Fase 4. Pruebas de consumidores y CI
 
 - Añadir TypeScript solo como dependencia de desarrollo cuando se implementen

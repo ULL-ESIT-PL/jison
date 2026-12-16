@@ -231,6 +231,72 @@ The generator package itself remains CommonJS. Grammar `moduleInclude` code
 retains its existing scope inside the generated parser; it is not a place for
 top-level ESM `import` declarations.
 
+## TypeScript declarations for generated parsers
+
+Use `--types` with `-o` to generate a standalone declaration alongside a
+CommonJS or ESM parser:
+
+```sh
+npx jison grammar.jison -m esm -o parser.mjs --types
+# Produces parser.mjs and parser.d.mts
+npx jison grammar.jison -m commonjs -o parser.cjs --types
+# Produces parser.cjs and parser.d.cts
+```
+
+`.js` produces `.d.ts` and is validated against the nearest `package.json`:
+ESM requires `"type": "module"`; CommonJS requires `"type": "commonjs"` or
+no `type`. With no package scope, `.js` is treated as CommonJS for this
+validation. This also keeps NodeNext's interpretation of the declaration
+aligned with the selected format. The filename never selects the format.
+The existing grammar option `moduleType`, when present, takes precedence over
+the CLI `-m` option. AMD and IIFE output do not support declarations.
+
+Grammar input may come from stdin; `-` allows an external lexer file:
+
+```sh
+npx jison - lexer.l -m commonjs -o parser.cjs --types < grammar.jison
+```
+
+Without a lexer file, omit `- lexer.l`. Use `--json` for JSON grammar input
+on stdin. Output paths and module names are validated before writing. If a
+write fails, the command reports the failure and warns that either output may
+be incomplete; it does not roll back overwritten files.
+
+The programmatic API also provides `generateTypes()` on LR generators and
+parsers created by the API:
+
+```javascript
+const { Generator } = require('@ull-esit-pl/jison');
+const generator = new Generator(grammar);
+const javascript = generator.generateESModule();
+const typescript = generator.generateTypes('esm');
+```
+
+Without an argument, `generateTypes()` uses the generator's `moduleType`
+option, or CommonJS if none was specified. Pass `commonjs`, `es6`, or `esm`
+explicitly when pairing it with a format-specific generation method such as
+`generateESModule()`. It returns a string and does not change `generate()`.
+
+Declarations export a generic `Parser` *type*. For example, an ESM consumer
+can explicitly assert the types appropriate to its grammar:
+
+```typescript
+import { parser, type Parser } from './parser.mjs';
+
+const typed = parser as Parser<string, { prefix: string }, [suffix: string]>;
+typed.yy.prefix = 'hello';
+const result: string | boolean = typed.parse('x', '!');
+```
+
+The default result is `unknown`; acceptance and `YYABORT` may return booleans.
+The generic parameters describe the action result, `yy`, and extra `parse`
+arguments. They are assertions by the consumer, not inferred or checked from
+the grammar. The generated `parser.lexer` may be undefined and accepts a
+structural external lexer. ESM exports only `parser` at runtime; CommonJS
+exports `parser`, `Parser`, `parse`, and `main`. The default CommonJS `main`
+takes an argument array containing the input filename; it is not `parse`.
+Custom `moduleMain` and exports added by `moduleInclude` cannot be inferred.
+
 ## More Documentation
 
 [Ger Hobbelt](https://github.com/gerhobbelt) has a documentation site for Jison at [https://gerhobbelt.github.io/jison/docs/](https://gerhobbelt.github.io/jison/docs/). Be aware that the documented API  refers to [gerhobbelt's fork of Jison](https://github.com/GerHobbelt/jison), which is not the same as this fork. The documentation is still useful, but some details differ.

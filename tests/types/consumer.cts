@@ -62,6 +62,9 @@ const optionalLexer: Jison.Lexer = {
 };
 parser.lexer = optionalLexer;
 const source: string = parser.generate({ moduleType: "esm" });
+const declaration: string = parser.generateTypes("esm");
+// @ts-expect-error declarations do not support AMD
+parser.generateTypes("amd");
 const another = new parser.Parser();
 another.parse("x", "b");
 // @ts-expect-error Parser instances created by parser.Parser have no generation methods
@@ -74,6 +77,7 @@ const invalid: string = unknownParser.parse("x");
 
 const generator = new Jison.Generator({ bnf: { S: ["x"] } });
 const generated: string = generator.generate();
+const generatedDeclaration: string = generator.generateTypes();
 const generatedParser = generator.createParser();
 const lrTable: Jison.LRTable = generator.table;
 const lrNullable: boolean = generator.nullable(["S"]);
@@ -109,5 +113,6 @@ new Jison.Generator(grammar, { type: "lalr" }).generate();
 
 const subpathParser = new Subpath.Parser(grammar);
 const self: typeof Jison = Jison.Jison;
-void [ruleGrammar, result, unchecked, source, unknownResult, invalid, generated, generatedParser,
-    lrTable, lrNullable, llTable, llNullable, strictLexer, subpathParser, self];
+void [ruleGrammar, result, unchecked, source, declaration, unknownResult, invalid, generated,
+    generatedDeclaration, generatedParser, lrTable, lrNullable, llTable, llNullable, strictLexer,
+    subpathParser, self];

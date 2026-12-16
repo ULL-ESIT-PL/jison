@@ -11,6 +11,7 @@ if (!npm) {
 }
 
 var dir = fs.mkdtempSync(path.join(os.tmpdir(), "jison-types-"));
+var standalone = fs.mkdtempSync(path.join(os.tmpdir(), "jison-generated-types-"));
 
 try {
     var pack = JSON.parse(execFileSync(process.execPath, [
@@ -33,6 +34,48 @@ try {
         fs.copyFileSync(path.join(__dirname, file), path.join(dir, file));
     });
 
+    var packageDir = path.join(dir, "node_modules", "@ull-esit-pl", "jison");
+    var cli = path.join(packageDir, "lib", "cli.js");
+    var grammar = {
+        lex: { rules: [["x", "return 'x';"]] },
+        bnf: { S: [["x", "return yy.prefix + (suffix || '!');"]] },
+        parseParams: ["suffix"]
+    };
+    var grammarFile = path.join(standalone, "grammar.json");
+    fs.writeFileSync(grammarFile, JSON.stringify(grammar));
+    fs.writeFileSync(path.join(standalone, "input.txt"), "x");
+    ["commonjs", "esm"].forEach(function(format) {
+        fs.mkdirSync(path.join(standalone, format));
+        fs.writeFileSync(path.join(standalone, format, "package.json"),
+            JSON.stringify({ type: format === "esm" ? "module" : "commonjs" }));
+    });
+    [
+        ["commonjs", "typed-cjs.cjs"],
+        ["esm", "typed-esm.mjs"],
+        ["commonjs", "commonjs/parser.js"],
+        ["esm", "esm/parser.js"]
+    ].forEach(function(test) {
+        execFileSync(process.execPath, [
+            cli, grammarFile, "-m", test[0], "-o", path.join(standalone, test[1]), "--types"
+        ], { stdio: "inherit" });
+    });
+    var Jison = require(path.join(packageDir, "lib", "jison.js"));
+    var external = new Jison.Generator({ bnf: { S: [["x", "return 42;"]] } });
+    fs.writeFileSync(path.join(standalone, "external.mjs"), external.generateESModule());
+    fs.writeFileSync(path.join(standalone, "external.d.mts"), external.generateTypes("esm"));
+    ["generated.cts", "generated.mts", "generated-bundler.ts", "generated-runtime.cjs"]
+        .forEach(function(file) {
+            fs.copyFileSync(path.join(__dirname, file), path.join(standalone, file));
+        });
+    fs.writeFileSync(path.join(standalone, "tsconfig.node.json"), JSON.stringify({
+        compilerOptions: { strict: true, noEmit: true, module: "NodeNext", moduleResolution: "NodeNext" },
+        files: ["generated.cts", "generated.mts"]
+    }));
+    fs.writeFileSync(path.join(standalone, "tsconfig.bundler.json"), JSON.stringify({
+        compilerOptions: { strict: true, noEmit: true, module: "ESNext", moduleResolution: "bundler" },
+        files: ["generated-bundler.ts"]
+    }));
+
     ["typescript-min", "typescript"].forEach(function(compiler) {
         ["tsconfig.node.json", "tsconfig.bundler.json"].forEach(function(config) {
             console.log("Checking " + compiler + " with " + config);
@@ -40,11 +83,20 @@ try {
                 path.join(root, "node_modules", compiler, "bin", "tsc"),
                 "--project", path.join(dir, config)
             ], { stdio: "inherit" });
+            console.log("Checking standalone parsers with " + compiler + " and " + config);
+            execFileSync(process.execPath, [
+                path.join(root, "node_modules", compiler, "bin", "tsc"),
+                "--project", path.join(standalone, config)
+            ], { stdio: "inherit" });
         });
     });
     execFileSync(process.execPath, [path.join(dir, "runtime.cjs")], {
         cwd: dir, stdio: "inherit"
     });
+    execFileSync(process.execPath, [path.join(standalone, "generated-runtime.cjs")], {
+        cwd: standalone, stdio: "inherit"
+    });
 } finally {
     fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(standalone, { recursive: true, force: true });
 }

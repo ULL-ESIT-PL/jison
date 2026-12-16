@@ -6,6 +6,7 @@ var fs = require('fs');
 var os = require('os');
 var path = require('path');
 var execFileSync = require('child_process').execFileSync;
+var spawnSync = require('child_process').spawnSync;
 var vm = require('vm');
 
 function runESModuleTest(source, script, args) {
@@ -251,6 +252,118 @@ exports["test ES module generator"] = function () {
     ].forEach(function (source) {
         runESModuleTest(source, script);
     });
+};
+
+exports["test parser type declaration generation"] = function () {
+    var grammar = { bnf: { S: ["x"] }, options: { moduleType: "esm" } };
+    var generator = new Jison.Generator(grammar);
+    var parser = generator.createParser();
+    [generator, parser].forEach(function (value) {
+        assert.ok(value.generateTypes().includes("export declare const parser: Parser;"));
+        assert.ok(!value.generateTypes().includes("export declare function main"));
+        assert.ok(value.generateTypes("commonjs").includes("export declare function main"));
+        assert.ok(!value.generateTypes("es6").includes("export declare function main"));
+        assert.throws(function () { value.generateTypes("amd"); }, /commonjs, es6, or esm/);
+        assert.throws(function () { value.generateTypes("js"); }, /commonjs, es6, or esm/);
+    });
+    assert.ok(new Jison.Generator({ bnf: { S: ["x"] } }).generateTypes()
+        .includes("export declare function main"));
+    var externalLexer = { setInput: function () {}, lex: function () {} };
+    generator.lexer = externalLexer;
+    parser.generateTypes();
+    assert.strictEqual(generator.lexer, externalLexer);
+    var amd = new Jison.Generator({ bnf: { S: ["x"] }, options: { moduleType: "amd" } });
+    assert.throws(function () { amd.generateTypes(); }, /commonjs, es6, or esm/);
+    assert.ok(amd.generateTypes("commonjs").includes("export declare function main"));
+};
+
+exports["test CLI parser type declarations"] = function () {
+    var cli = path.resolve(__dirname, '../../lib/cli.js');
+    var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-cli-types-'));
+    var grammar = JSON.stringify({
+        lex: { rules: [["x", "return 'x';"]] },
+        bnf: { S: [["x", "return 'ok';"]] }
+    });
+    var grammarFile = path.join(dir, 'grammar.json');
+    var lexicalFile = path.join(dir, 'lexer.l');
+    var esmDir = path.join(dir, 'esm');
+
+    function run(args, input) {
+        var result = spawnSync(process.execPath, [cli].concat(args), {
+            cwd: dir, input: input, encoding: 'utf8'
+        });
+        if (result.error) throw result.error;
+        return result;
+    }
+
+    function succeeds(args, input) {
+        var result = run(args, input);
+        assert.strictEqual(result.status, 0, result.stderr);
+        return result;
+    }
+
+    function fails(args, message, input) {
+        var result = run(args, input);
+        assert.notStrictEqual(result.status, 0, result.stdout);
+        assert.match(result.stderr, message);
+    }
+
+    try {
+        fs.writeFileSync(grammarFile, grammar);
+        fs.writeFileSync(lexicalFile, "%%\nx return 'x';\n");
+        fs.mkdirSync(esmDir);
+        fs.writeFileSync(path.join(esmDir, 'package.json'), '{"type":"module"}');
+        fs.mkdirSync(path.join(esmDir, 'nested'));
+        [
+            ['common.cjs', 'commonjs', 'common.d.cts'],
+            ['module.mjs', 'esm', 'module.d.mts'],
+            ['common.js', 'commonjs', 'common.d.ts'],
+            ['esm/nested/module.js', 'es6', 'esm/nested/module.d.ts']
+        ].forEach(function (test) {
+            succeeds([grammarFile, '-m', test[1], '-o', test[0], '--types']);
+            assert.ok(fs.existsSync(path.join(dir, test[0])));
+            assert.ok(fs.existsSync(path.join(dir, test[2])));
+        });
+        var external = JSON.stringify({ bnf: { S: [["x", "return 'ok';"]] } });
+        succeeds(['-', lexicalFile, '--json', '-o', 'stdin.cjs', '--types'], external);
+        assert.equal(require(path.join(dir, 'stdin.cjs')).parse('x'), 'ok');
+        assert.ok(fs.existsSync(path.join(dir, 'stdin.d.cts')));
+        var stdout = succeeds(['--json'], grammar);
+        assert.ok(stdout.stdout.includes('exports.parser'));
+
+        var selected = JSON.stringify({
+            options: { moduleType: 'esm' },
+            lex: { rules: [["x", "return 'x';"]] },
+            bnf: { S: ["x"] }
+        });
+        succeeds(['--json', '-m', 'commonjs', '-o', 'selected.mjs', '--types'], selected);
+        assert.ok(!fs.readFileSync(path.join(dir, 'selected.d.mts'), 'utf8').includes('function main'));
+
+        fails([grammarFile, '--types'], /requires an output file/);
+        fails(['--json', '--types'], /requires an output file/, grammar);
+        fs.writeFileSync(path.join(dir, 'existing.cjs'), 'unchanged');
+        fails([grammarFile, '-m', 'amd', '-o', 'existing.cjs', '--types'], /commonjs, es6, or esm/);
+        assert.equal(fs.readFileSync(path.join(dir, 'existing.cjs'), 'utf8'), 'unchanged');
+        fails([grammarFile, '-m', 'esm', '-o', 'wrong.cjs', '--types'], /interpreted as commonjs/);
+        fails([grammarFile, '-m', 'commonjs', '-o', 'wrong.mjs', '--types'], /interpreted as esm/);
+        fails([grammarFile, '-m', 'esm', '-o', 'wrong.js', '--types'], /interpreted as commonjs/);
+        fails([grammarFile, '-m', 'commonjs', '-o', 'esm/wrong.js', '--types'], /interpreted as esm/);
+        fails([grammarFile, '-o', 'wrong.txt', '--types'], /ending in .js, .mjs, or .cjs/);
+        fails([grammarFile, '-o', '123.cjs', '--types'], /Invalid module name/);
+        assert.ok(!fs.existsSync(path.join(dir, 'wrong.cjs')));
+        assert.ok(!fs.existsSync(path.join(dir, 'wrong.d.cts')));
+        assert.ok(!fs.existsSync(path.join(dir, '123.cjs')));
+
+        fs.mkdirSync(path.join(dir, 'bad-package'));
+        fs.writeFileSync(path.join(dir, 'bad-package', 'package.json'), '{');
+        fails([grammarFile, '-o', 'bad-package/parser.js', '--types'], /SyntaxError/);
+        assert.ok(!fs.existsSync(path.join(dir, 'bad-package', 'parser.js')));
+
+        fs.mkdirSync(path.join(dir, 'blocked.d.cts'));
+        fails([grammarFile, '-o', 'blocked.cjs', '--types'], /one or both outputs may be incomplete/);
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
 };
 
 exports["test ES module without embedded lexer and with module include"] = function () {

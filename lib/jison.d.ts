@@ -5,6 +5,7 @@ declare namespace Jison {
     type LRType = "lr0" | "slr" | "lalr" | "lr";
     type ParserType = LRType | "ll";
     type ModuleType = "commonjs" | "amd" | "js" | "es6" | "esm";
+    type DeclarationModuleType = "commonjs" | "es6" | "esm";
 
     interface Options {
         type?: ParserType;
@@ -106,6 +107,7 @@ declare namespace Jison {
         generateAMDModule(options?: Options): string;
         generateCommonJSModule(options?: Options): string;
         generateESModule(): string;
+        generateTypes(moduleType?: DeclarationModuleType): string;
     }
 
     interface GeneratorBase {
@@ -134,6 +136,7 @@ declare namespace Jison {
         generateAMDModule(options?: Options): string;
         generateCommonJSModule(options?: Options): string;
         generateESModule(): string;
+        generateTypes(moduleType?: DeclarationModuleType): string;
     }
 
     interface LLGenerator extends GeneratorBase {

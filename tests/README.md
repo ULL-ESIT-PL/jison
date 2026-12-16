@@ -17,9 +17,11 @@ npm run test:types
 
 Este comando empaqueta e instala Jison en un directorio temporal, compila
 consumidores CommonJS y ESM con TypeScript 5.0.4 y la versión instalada de
-TypeScript 7, y comprueba la API y la CLI en ejecución. La instalación
-requiere acceso a GitHub Packages para resolver `jison-lex`. Esta prueba aún
-no forma parte de `npm test` ni de la CI.
+TypeScript 7, y comprueba la API y la CLI en ejecución. También genera parsers
+y declaraciones en otro directorio sin dependencias de Jison, y los compila
+y ejecuta como consumidor independiente. La instalación requiere acceso a
+GitHub Packages para resolver `jison-lex`. Esta prueba aún no forma parte de
+`npm test` ni de la CI.
 
 `npm test` ejecuta `node tests/all-tests.js`, según el script `test` de
 [`package.json`](../package.json). También se puede ejecutar directamente:
