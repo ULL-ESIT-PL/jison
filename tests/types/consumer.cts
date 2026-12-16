@@ -21,16 +21,39 @@ parser.parse("x");
 // @ts-expect-error the declared extra parameter is a string
 parser.parse("x", 1);
 parser.yy.parseError = (_message, hash) => {
-    const recoverable: boolean = hash.recoverable;
+    const recoverable: boolean | undefined = hash.recoverable;
     const line: number | undefined = hash.line;
+    // @ts-expect-error lexical errors have no expected tokens
+    hash.expected.join(", ");
+    if (hash.token !== null) {
+        const expected: string[] = hash.expected;
+        const syntactic: Jison.SyntaxErrorHash = hash;
+        void [expected, syntactic];
+    } else {
+        const lexical: Jison.LexicalErrorHash = hash;
+        void lexical;
+    }
     void [recoverable, line];
 };
 parser.lexer = {
-    setInput(_input) {},
+    setInput(_input, yy) {
+        if (yy) {
+            // @ts-expect-error parser.yy may not have initialized prefix
+            yy.prefix.toUpperCase();
+            yy.prefix?.toUpperCase();
+        }
+    },
     lex() { return undefined; }
 };
-parser.lexer = new RegExpLexer<string, { prefix: string }>({ rules: [["x", "return 'x';"]] });
+parser.lexer = new RegExpLexer<string, Partial<{ prefix: string }>>({ rules: [["x", "return 'x';"]] });
 parser.lexer = new RegExpLexer({ rules: [["x", "return 'x';"]] });
+// @ts-expect-error the parser may pass an incomplete yy to the lexer
+parser.lexer = new RegExpLexer<string, { prefix: string }>({ rules: [["x", "return 'x';"]] });
+const strictLexer: Jison.Lexer<string, { prefix: string }> = {
+    // @ts-expect-error a lexer must accept partially initialized yy
+    setInput(_input: string, yy?: { prefix: string }) { void yy; },
+    lex() { return "x"; }
+};
 const optionalLexer: Jison.Lexer = {
     setInput() {},
     lex() { return "x"; },
@@ -52,8 +75,12 @@ const invalid: string = unknownParser.parse("x");
 const generator = new Jison.Generator({ bnf: { S: ["x"] } });
 const generated: string = generator.generate();
 const generatedParser = generator.createParser();
+const lrTable: Jison.LRTable = generator.table;
+const lrNullable: boolean = generator.nullable(["S"]);
 const ll = Jison.Generator({ bnf: { S: ["x"] } }, { type: "ll" });
 const llFromGrammar = new Jison.Generator({ bnf: { S: ["x"] }, options: { type: "ll" } });
+const llTable: Jison.LLTable = ll.table;
+const llNullable: boolean = ll.nullable("S");
 // @ts-expect-error LL generators do not implement generate
 ll.generate();
 // @ts-expect-error LL also remains LL when selected through grammar options
@@ -65,6 +92,22 @@ const lr = new Jison.Generator(
 lr.generate();
 const direct = new Jison.LR0Generator({ bnf: { S: ["x"] } });
 direct.generate();
+const inferredGrammar = {
+    lex: { rules: [["x", "return 'x';"]] },
+    bnf: { S: [["x", "return $1;"]] }
+} satisfies Jison.Grammar;
+new Jison.Parser(inferredGrammar);
+new Jison.Generator(inferredGrammar).generate();
+
+const unknownGenerator = new Jison.Generator(grammar);
+// @ts-expect-error an explicitly typed Grammar can select LL at runtime
+unknownGenerator.generate();
+if ("generate" in unknownGenerator) {
+    unknownGenerator.generate();
+}
+new Jison.Generator(grammar, { type: "lalr" }).generate();
+
 const subpathParser = new Subpath.Parser(grammar);
 const self: typeof Jison = Jison.Jison;
-void [ruleGrammar, result, unchecked, source, unknownResult, invalid, generated, generatedParser, subpathParser, self];
+void [ruleGrammar, result, unchecked, source, unknownResult, invalid, generated, generatedParser,
+    lrTable, lrNullable, llTable, llNullable, strictLexer, subpathParser, self];

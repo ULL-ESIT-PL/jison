@@ -154,6 +154,33 @@ can be supplied in the grammar or assigned to `parser.lexer`; an external
 lexer only needs the structural interface, not a `jison-lex` instance.
 These declarations cover the package API, not generated parser files.
 
+`parser.yy` may be only partially initialized when the parser passes a copy
+to the lexer. A custom lexer's `setInput` must accept that partial context.
+For a typed `jison-lex` instance, use a partial context as well, for example
+`new RegExpLexer<string, Partial<{ prefix: string }>>(lexGrammar)`.
+The caller must initialize any properties required by its lexer or actions.
+In `parser.yy.parseError`, a `null` token identifies a built-in lexical
+error, which has no `expected` or `recoverable` fields. Syntactic errors
+provide `expected`, but `recoverable` may be absent.
+
+For a grammar stored in a variable, `satisfies` provides contextual typing
+for production and lexer-rule tuples without widening its options:
+
+```typescript
+const grammar = {
+    lex: { rules: [["x", "return 'x';"]] },
+    bnf: { S: [["x", "return $1;"]] }
+} satisfies Jison.Grammar;
+const generator = new Jison.Generator(grammar);
+const source = generator.generate();
+```
+
+An unannotated variable can infer these tuples as `string[][]`. If a variable
+is instead annotated as `Jison.Grammar`, its options may select LL, which
+does not implement `generate()`. Check `"generate" in generator` before
+calling it, or pass an explicit LR option such as `{ type: "lalr" }` when
+that override is intended.
+
 ## Generating an ES module parser
 
 The generated parser can also be an ES module. From the `examples` directory:

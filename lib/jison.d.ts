@@ -40,14 +40,25 @@ declare namespace Jison {
         options?: Options;
     }
 
-    interface ParseErrorHash {
+    interface SyntaxErrorHash {
         text: string | undefined;
         token: string | number;
         line: number | undefined;
         loc: Location | undefined;
         expected: string[];
-        recoverable: boolean;
+        recoverable?: boolean;
     }
+
+    interface LexicalErrorHash {
+        text: string;
+        token: null;
+        line: number;
+        loc?: undefined;
+        expected?: undefined;
+        recoverable?: undefined;
+    }
+
+    type ParseErrorHash = SyntaxErrorHash | LexicalErrorHash;
 
     interface Lexer<Token = unknown, YY extends object = Record<string, unknown>>
         extends Partial<Pick<RegExpLexer.Lexer<Token, YY>,
@@ -55,7 +66,7 @@ declare namespace Jison {
             "done" | "conditionStack" | "next" | "input" | "unput" | "more" |
             "reject" | "less" | "pastInput" | "upcomingInput" | "begin" |
             "pushState" | "popState" | "topState" | "stateStackSize" | "parseError">> {
-        setInput(input: string, yy?: YY): unknown;
+        setInput: (input: string, yy?: Partial<YY>) => unknown;
         lex(): Token | number | false | null | undefined;
         yy?: Partial<YY>;
         yytext?: string;
@@ -104,13 +115,18 @@ declare namespace Jison {
         symbols_: Record<string, number>;
         terminals_: Record<number, string>;
         yy: Record<string, unknown>;
+        nullable(symbol: string | string[]): boolean;
     }
+
+    type LRTable = Array<Record<number, number | number[] | number[][] | undefined>>;
+    type LLTable = Record<string, Record<string, number[]>>;
 
     interface LRGenerator<
         Result = unknown,
         YY extends object = Record<string, unknown>,
         Params extends unknown[] = unknown[]
     > extends GeneratorBase {
+        table: LRTable;
         lexer: Lexer<unknown, YY> | undefined;
         createParser(): Parser<Result, YY, Params>;
         generate(options?: Options): string;
@@ -121,6 +137,7 @@ declare namespace Jison {
     }
 
     interface LLGenerator extends GeneratorBase {
+        table: LLTable;
         createParser(): never;
     }
 

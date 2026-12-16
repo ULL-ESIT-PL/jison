@@ -171,30 +171,32 @@ resultado de la fase 2.
   Node 20.19.0, 22.13.0 y 24.24.0; con Node 24.24.0 también pasa la suite
   existente de 100 pruebas. Las pruebas de tipos aún no están integradas en
   `npm test` ni en CI; eso corresponde a la fase 4.
-- El trabajo queda en pausa para revisar estas declaraciones y decidir si
-  se considera terminada la fase 2 antes de empezar la generación de tipos.
+- La revisión detectó las discrepancias descritas a continuación; se han
+  ajustado las declaraciones y ampliado las pruebas de consumidor.
 
 #### Discrepancias en las declaraciones
 
-Corregir o resolver estos puntos antes de dar por terminada la fase 2:
+Resultado de la revisión:
 
-- **Errores léxicos:** reflejar en el tipo del hash que el lexer puede llamar
-  al mismo `parseError` con `token: null` y sin `expected` ni `recoverable`.
-  Probar los manejadores con errores léxicos y sintácticos.
-- **Contexto del lexer:** ajustar el contrato de `setInput` para que refleje
-  que el parser le pasa una copia de `yy`, cuyas propiedades de usuario
-  pueden no estar inicializadas. Comprobar la compatibilidad con un lexer
-  externo mínimo y con `jison-lex`.
-- **Gramáticas y generadores:** estudiar el rechazo de gramáticas válidas
-  definidas primero en una variable, cuyos arrays TypeScript no infiere
-  como tuplas. Revisar también el uso de `generate()` cuando la gramática
-  está anotada como `Jison.Grammar`: la unión LR/LL lo impide aunque la
-  gramática concreta utilice LALR. Mantener el tratamiento seguro de LL
-  cuando el tipo de generador sea realmente desconocido; documentar
-  cualquier anotación necesaria y probar ambos casos.
-- **API del generador:** declarar `table` y `nullable` conforme a su
-  comportamiento real y a las variantes LR y LL que los implementen.
-  Añadir pruebas de consumidor basadas en los usos existentes.
+- **Errores léxicos:** `ParseErrorHash` distingue los hashes léxicos de los
+  sintácticos mediante `token`. El léxico tiene `token: null` y no incluye
+  `expected` ni `recoverable`; el sintáctico incluye `expected`, pero puede
+  omitir `recoverable` cuando no hay reglas de recuperación. Se prueban las
+  dos clases y los parsers con y sin recuperación.
+- **Contexto del lexer:** `setInput` acepta `Partial<YY>` y se comprueba
+  que no se asignen lexers que requieran un contexto completo. Un lexer de
+  `jison-lex` con contexto explícito puede usar `Partial<YY>`; también se
+  prueban un lexer mínimo y uno de `jison-lex` sin contexto explícito.
+- **Gramáticas y generadores:** se documenta y prueba
+  `satisfies Jison.Grammar`, que tipa las tuplas conservando las opciones concretas.
+  Una variable sin anotación puede seguir infiriendo `string[][]`: no se
+  han ampliado las tuplas a arrays arbitrarios que también admitirían reglas
+  inválidas. Una variable anotada como `Jison.Grammar` puede contener LL;
+  se conserva la unión segura y se prueban la guarda `"generate" in ...` y
+  la selección explícita de LR cuando se desea sobrescribir las opciones.
+- **API del generador:** `nullable` está declarado para LR y LL, y `table`
+  refleja la forma específica de cada uno. Se comprueban en tipos y en
+  ejecución.
 
 Las pruebas de tipos siguen pendientes de integración en CI, prevista para
 la fase 4; una ejecución verde de la CI actual no las valida.
