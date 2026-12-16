@@ -174,6 +174,31 @@ resultado de la fase 2.
 - El trabajo queda en pausa para revisar estas declaraciones y decidir si
   se considera terminada la fase 2 antes de empezar la generación de tipos.
 
+### Discrepancias en las declaraciones
+
+Corregir o resolver estos puntos antes de dar por terminada la fase 2:
+
+- **Errores léxicos:** reflejar en el tipo del hash que el lexer puede llamar
+  al mismo `parseError` con `token: null` y sin `expected` ni `recoverable`.
+  Probar los manejadores con errores léxicos y sintácticos.
+- **Contexto del lexer:** ajustar el contrato de `setInput` para que refleje
+  que el parser le pasa una copia de `yy`, cuyas propiedades de usuario
+  pueden no estar inicializadas. Comprobar la compatibilidad con un lexer
+  externo mínimo y con `jison-lex`.
+- **Gramáticas y generadores:** estudiar el rechazo de gramáticas válidas
+  definidas primero en una variable, cuyos arrays TypeScript no infiere
+  como tuplas. Revisar también el uso de `generate()` cuando la gramática
+  está anotada como `Jison.Grammar`: la unión LR/LL lo impide aunque la
+  gramática concreta utilice LALR. Mantener el tratamiento seguro de LL
+  cuando el tipo de generador sea realmente desconocido; documentar
+  cualquier anotación necesaria y probar ambos casos.
+- **API del generador:** declarar `table` y `nullable` conforme a su
+  comportamiento real y a las variantes LR y LL que los implementen.
+  Añadir pruebas de consumidor basadas en los usos existentes.
+
+Las pruebas de tipos siguen pendientes de integración en CI, prevista para
+la fase 4; una ejecución verde de la CI actual no las valida.
+
 ## Fase 3. Declaraciones opcionales de parsers generados
 
 - Propuesta inicial: `--types` independiente de `-m`, como en `jison-lex`.
