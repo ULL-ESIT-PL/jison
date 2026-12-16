@@ -1,0 +1,15 @@
+docs/developers/ts-support.md
+  h_a580421f60d2d7 174,194-195
+  h_a580421f60d2d7 175-193
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eae00e296de9e4f163246306fd1b48c364ae6b1f",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
