@@ -171,7 +171,7 @@ resultado de la fase 2.
   Node 20.19.0, 22.13.0 y 24.24.0; con Node 24.24.0 también pasa la suite
   existente de 100 pruebas. Las pruebas de tipos aún no están integradas en
   `npm test` ni en CI; eso corresponde a la fase 4.
-- La revisión detectó las discrepancias descritas a continuación; 
+- La revisión detectó las discrepancias descritas a continuación:
 
     - **Errores léxicos:** `ParseErrorHash` distingue los hashes léxicos de los
       sintácticos mediante `token`. El léxico tiene `token: null` y no incluye
