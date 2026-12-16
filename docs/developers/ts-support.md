@@ -192,7 +192,7 @@ resultado de la fase 2.
     - **API del generador:** `nullable` está declarado para LR y LL, y `table`
       refleja la forma específica de cada uno. Se comprueban en tipos y en
       ejecución. 
-  - se han ajustado las declaraciones y ampliado las pruebas de consumidor.
+  - se han ajustado las declaraciones y ampliado las pruebas de consumidor. Las gramáticas en variables siguen necesitando `satisfies Jison.Grammar`; está documentado. Pasan las 100 pruebas existentes y las de tipos en Node 20, 22 y 24. CI pendiente de push
 
 Las pruebas de tipos siguen pendientes de integración en CI, prevista para
 la fase 4; una ejecución verde de la CI actual no las valida.
