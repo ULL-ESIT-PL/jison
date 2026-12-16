@@ -241,8 +241,26 @@ evitar presentar una generación parcial como éxito.
 
 ### Pausa del Miércoles 16/12/2026 a las 11:05
 
+La fase 3 queda implementada provisionalmente y pendiente de revisión antes
+de darla por terminada. Los detalles de la implementación están en el
+apartado siguiente.
 
-### Resultado de la fase 3
+- Con Node 24.24.0, `npm test` pasa **102 pruebas** y `npm run test:types`
+  pasa con TypeScript 5.0.4 y 7.0.2, tanto en NodeNext como en bundler.
+  Esta última prueba también pasa con Node 20.19.0 y 22.13.0 e incluye
+  parsers generados en un directorio independiente.
+- **Importante:** el commit `27a351e` no incluye todavía
+  [`lib/parser-types.js`](../../lib/parser-types.js) ni los cuatro archivos
+  nuevos de consumidores `generated*` en [`tests/types/`](../../tests/types/).
+  Deben añadirse al siguiente commit junto con esta actualización del plan:
+  sin `lib/parser-types.js`, una copia limpia de ese commit no puede cargar
+  la API de Jison. Las pruebas anteriores se ejecutaron con todos esos
+  archivos presentes localmente.
+- Al retomar, revisar la implementación y sus límites, confirmar que todos
+  los archivos nuevos estén incluidos y verificar la CI del commit completo.
+  La integración de `test:types` en CI corresponde a la fase 4.
+
+### Avance de la fase 3
 
 - Los generadores LR y los parsers creados por la API ofrecen
   `generateTypes(moduleType?)`. La opción explícita tiene prioridad; sin
