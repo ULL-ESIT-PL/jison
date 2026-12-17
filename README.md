@@ -262,6 +262,13 @@ on stdin. Output paths and module names are validated before writing. If a
 write fails, the command reports the failure and warns that either output may
 be incomplete; it does not roll back overwritten files.
 
+For CommonJS output with `--types`, the CLI uses `parser` as the internal
+module identifier regardless of the output filename. This prevents filenames
+such as `exports.cjs` or `Object.cjs` from shadowing runtime variables.
+Custom actions, `moduleInclude`, and `moduleMain` must not depend on the
+former filename-derived identifier. Generation without `--types` and the
+programmatic API are unchanged.
+
 The programmatic API also provides `generateTypes()` on LR generators and
 parsers created by the API:
 

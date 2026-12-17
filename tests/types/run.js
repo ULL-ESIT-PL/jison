@@ -51,6 +51,8 @@ try {
     });
     [
         ["commonjs", "typed-cjs.cjs"],
+        ["commonjs", "exports.cjs"],
+        ["commonjs", "Object.cjs"],
         ["esm", "typed-esm.mjs"],
         ["commonjs", "commonjs/parser.js"],
         ["esm", "esm/parser.js"]

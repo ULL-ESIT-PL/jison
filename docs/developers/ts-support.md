@@ -287,6 +287,23 @@ apartado siguiente.
   que comprueban tipos y ejecución. La integración de estas pruebas en CI
   sigue pendiente en la fase 4.
 
+### Retomando el jueves 17/12/2026 a las 11:45
+
+Se hace una revisión y se detectan dos puntos antes de dar por terminada la fase 3:
+
+1. La [CLI](../../lib/cli.js) acepta nombres como `exports.cjs` u `Object.cjs`, pero generan parsers CommonJS que fallan.
+2. Los tipos del lexer rechazan algunos lexers externos válidos si sus `options` no incluyen `ranges`. También afecta a la API de Jison.
+
+No he modificado archivos. `test:types` aún no se ejecuta en CI.
+
+**Actualización del punto 1:** la CLI usa el identificador interno `parser`
+al generar CommonJS con `--types`, independientemente del nombre del
+archivo. Se prueban las exportaciones, `parse`, `main`, la ejecución
+directa y los nombres que colisionaban con variables globales. La salida
+sin `--types` y la API programática conservan su comportamiento. El código
+de las acciones, `moduleInclude` y `moduleMain` no debe depender del
+identificador derivado del archivo. El punto 2 permanece pendiente.
+
 ## Fase 4. Pruebas de consumidores y CI
 
 - Añadir TypeScript solo como dependencia de desarrollo cuando se implementen

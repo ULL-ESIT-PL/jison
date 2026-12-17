@@ -9,6 +9,13 @@ assert.equal(commonjs.parse("x", "?"), "a?");
 assert.equal(commonjs.main(["jison", path.join(__dirname, "input.txt")]), "a!");
 assert.equal(new commonjs.Parser().parse("x", "!"), "undefined!");
 assert.equal(typeof commonjsJs.parse, "function");
+["./exports.cjs", "./Object.cjs"].forEach(file => {
+    const generated = require(file);
+    assert.deepEqual(Object.keys(generated).sort(), ["Parser", "main", "parse", "parser"]);
+    generated.parser.yy.prefix = "c";
+    assert.equal(generated.parse("x", "?"), "c?");
+    assert.equal(generated.main(["jison", path.join(__dirname, "input.txt")]), "c!");
+});
 
 Promise.all([import("./typed-esm.mjs"), import("./esm/parser.js"), import("./external.mjs")])
     .then(([esm, esmJs, external]) => {

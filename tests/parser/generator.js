@@ -324,6 +324,45 @@ exports["test CLI parser type declarations"] = function () {
             assert.ok(fs.existsSync(path.join(dir, test[0])));
             assert.ok(fs.existsSync(path.join(dir, test[2])));
         });
+        var inputFile = path.join(dir, 'input.txt');
+        fs.writeFileSync(inputFile, 'x');
+        ['exports.cjs', 'require.cjs', 'Object.js', 'Array.cjs', 'module.cjs', 'process.cjs']
+            .forEach(function (file) {
+                succeeds([grammarFile, '-o', file, '--types']);
+                var output = path.join(dir, file);
+                var generated = require(output);
+                assert.deepEqual(Object.keys(generated).sort(), ['Parser', 'main', 'parse', 'parser']);
+                assert.equal(generated.parse('x'), 'ok');
+                assert.equal(generated.main(['jison', inputFile]), 'ok');
+                execFileSync(process.execPath, [output, inputFile]);
+            });
+        succeeds(['--json', '-o', 'console.cjs', '--types'], grammar);
+        assert.equal(require(path.join(dir, 'console.cjs')).parse('x'), 'ok');
+
+        var globalGrammar = JSON.parse(grammar);
+        globalGrammar.bnf.S = [["x", "return jisonExternalValue;"]];
+        var globalGrammarFile = path.join(dir, 'global.json');
+        fs.writeFileSync(globalGrammarFile, JSON.stringify(globalGrammar));
+        succeeds([globalGrammarFile, '-o', 'jisonExternalValue.cjs', '--types']);
+        var globalOutput = execFileSync(process.execPath, [
+            '-e',
+            "globalThis.jisonExternalValue = 'global-ok'; " +
+            "process.stdout.write(require(process.argv[1]).parse('x'));",
+            path.join(dir, 'jisonExternalValue.cjs')
+        ], { encoding: 'utf8' });
+        assert.equal(globalOutput, 'global-ok');
+
+        var customMainGrammar = JSON.parse(grammar);
+        customMainGrammar.options = { moduleMain: "function (args) { return args.join('|'); }" };
+        var customMainFile = path.join(dir, 'custom-main.json');
+        fs.writeFileSync(customMainFile, JSON.stringify(customMainGrammar));
+        succeeds([customMainFile, '-o', 'customMain.cjs', '--types']);
+        assert.equal(require(path.join(dir, 'customMain.cjs')).main(['a', 'b']), 'a|b');
+
+        succeeds([grammarFile, '-o', 'legacyName.cjs']);
+        assert.ok(fs.readFileSync(path.join(dir, 'legacyName.cjs'), 'utf8')
+            .includes('var legacyName ='));
+        assert.equal(require(path.join(dir, 'legacyName.cjs')).parse('x'), 'ok');
         var external = JSON.stringify({ bnf: { S: [["x", "return 'ok';"]] } });
         succeeds(['-', lexicalFile, '--json', '-o', 'stdin.cjs', '--types'], external);
         assert.equal(require(path.join(dir, 'stdin.cjs')).parse('x'), 'ok');
