@@ -310,6 +310,9 @@ literales como en interfaces nombradas, sin exigir `ranges`. Si se declara,
 `ranges` sigue siendo un booleano opcional y se puede consultar directamente.
 Se comprueban también los lexers sin opciones, los de `jison-lex`, el
 contexto `yy` parcial y la ejecución con y sin `ranges`.
+Validación: `npm test` (102 pruebas) con Node 24 y `npm run test:types`
+con Node 20, 22 y 24; en cada versión se compila con TypeScript 5.0.4 y
+7.0.2. La ejecución de `test:types` en CI sigue pendiente para la fase 4.
 
 ## Fase 4. Pruebas de consumidores y CI
 

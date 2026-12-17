@@ -70,6 +70,7 @@ const inferredOptionsLexer = {
 parser.lexer = inferredOptionsLexer;
 const namedOptions: CustomLexerOptions = { mode: "custom" };
 parser.lexer = { setInput() {}, lex() { return "x"; }, options: namedOptions };
+parser.lexer = { setInput() {}, lex() { return "x"; }, options: { mode: "custom" } };
 const literalOptionsLexer: Jison.Lexer = {
     setInput() {},
     lex() { return "x"; },
@@ -83,6 +84,10 @@ const invalidOptionsLexer: Jison.Lexer = {
     // @ts-expect-error ranges must be a boolean when present
     options: { mode: "custom", ranges: "yes" }
 };
+interface InvalidLexerOptions { ranges: string }
+const invalidNamedOptions: InvalidLexerOptions = { ranges: "yes" };
+// @ts-expect-error named options with incompatible ranges are rejected
+parser.lexer = { setInput() {}, lex() { return "x"; }, options: invalidNamedOptions };
 const source: string = parser.generate({ moduleType: "esm" });
 const declaration: string = parser.generateTypes("esm");
 // @ts-expect-error declarations do not support AMD
