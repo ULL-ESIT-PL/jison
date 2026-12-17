@@ -314,6 +314,10 @@ Validación: `npm test` (102 pruebas) con Node 24 y `npm run test:types`
 con Node 20, 22 y 24; en cada versión se compila con TypeScript 5.0.4 y
 7.0.2. La ejecución de `test:types` en CI sigue pendiente para la fase 4.
 
+### Pausa del jueves 17/12/2026 a las 12:05
+
+Mañana fase 4: integración de pruebas de consumidores y CI
+
 ## Fase 4. Pruebas de consumidores y CI
 
 - Añadir TypeScript solo como dependencia de desarrollo cuando se implementen
