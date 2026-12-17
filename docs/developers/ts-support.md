@@ -302,7 +302,14 @@ archivo. Se prueban las exportaciones, `parse`, `main`, la ejecución
 directa y los nombres que colisionaban con variables globales. La salida
 sin `--types` y la API programática conservan su comportamiento. El código
 de las acciones, `moduleInclude` y `moduleMain` no debe depender del
-identificador derivado del archivo. El punto 2 permanece pendiente.
+identificador derivado del archivo.
+
+**Actualización del punto 2:** las declaraciones de la API y las autónomas
+aceptan opciones de lexers externos con propiedades arbitrarias, tanto en
+literales como en interfaces nombradas, sin exigir `ranges`. Si se declara,
+`ranges` sigue siendo un booleano opcional y se puede consultar directamente.
+Se comprueban también los lexers sin opciones, los de `jison-lex`, el
+contexto `yy` parcial y la ejecución con y sin `ranges`.
 
 ## Fase 4. Pruebas de consumidores y CI
 

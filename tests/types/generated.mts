@@ -12,6 +12,17 @@ external.lexer = {
     lex() { return "x"; },
     begin(_condition) {}
 };
+interface CustomLexerOptions { mode: string }
+const namedOptions: CustomLexerOptions = { mode: "custom" };
+external.lexer = { setInput() {}, lex() { return "x"; }, options: namedOptions };
+const customLexer = {
+    setInput() {},
+    lex() { return "x"; },
+    options: { mode: "custom" }
+};
+external.lexer = customLexer;
+external.lexer = { setInput() {}, lex() { return "x"; }, options: { mode: "custom" } };
+const lexerRanges: boolean | undefined = external.lexer.options?.ranges;
 // @ts-expect-error ESM exports no runtime Parser constructor
 new module.Parser();
 // @ts-expect-error ESM exports no top-level parse
@@ -19,4 +30,4 @@ module.parse("x");
 // @ts-expect-error ESM exports no CommonJS main
 module.main([]);
 jsParser.parse("x");
-void [result, another];
+void [result, another, lexerRanges];

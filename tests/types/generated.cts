@@ -24,8 +24,25 @@ const lexer: Lexer<string, { prefix: string }> = {
     lex() { return "x"; }
 };
 typed.lexer = lexer;
+interface CustomLexerOptions { mode: string }
+const namedOptions: CustomLexerOptions = { mode: "custom" };
+typed.lexer = { setInput() {}, lex() { return "x"; }, options: namedOptions };
+const customLexer: Lexer = {
+    setInput() {},
+    lex() { return "x"; },
+    options: { mode: "custom", ranges: true }
+};
+typed.lexer = customLexer;
+const lexerRanges: boolean | undefined = customLexer.options?.ranges;
+const invalidOptionsLexer: Lexer = {
+    setInput() {},
+    lex() { return "x"; },
+    // @ts-expect-error ranges must be a boolean when present
+    options: { mode: "custom", ranges: "yes" }
+};
 const instance = new Parser();
 const nested = new parser.Parser();
 main(["jison", "input.txt"]);
 jsParser.parse("x");
-void [unknownResult, exportsResult, objectResult, unchecked, result, resultOnly, instance, nested];
+void [unknownResult, exportsResult, objectResult, unchecked, result, resultOnly, instance, nested,
+    lexerRanges, invalidOptionsLexer];

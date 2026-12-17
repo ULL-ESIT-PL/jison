@@ -26,8 +26,12 @@ Promise.all([import("./typed-esm.mjs"), import("./esm/parser.js"), import("./ext
         assert.equal(typeof esmJs.parser.parse, "function");
         assert.equal(external.parser.lexer, undefined);
         external.parser.lexer = {
+            options: { mode: "custom" },
+            yylloc: { range: [0, 1] },
             setInput() { this.tokens = ["x"]; },
             lex() { return this.tokens.shift(); }
         };
+        assert.equal(external.parser.parse("x"), 42);
+        external.parser.lexer.options.ranges = true;
         assert.equal(external.parser.parse("x"), 42);
     });

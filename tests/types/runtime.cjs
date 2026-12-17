@@ -22,9 +22,13 @@ assert.equal(
 
 const external = Jison.Parser({ bnf: { S: [["x", "return 42;"]] } });
 external.lexer = {
+    options: { mode: "custom" },
+    yylloc: { range: [0, 1] },
     setInput() { this.tokens = ["x"]; },
     lex() { return this.tokens.shift(); }
 };
+assert.equal(external.parse("x"), 42);
+external.lexer.options.ranges = true;
 assert.equal(external.parse("x"), 42);
 external.lexer = new Lexer({ rules: [["x", "return 'x';"]] });
 assert.equal(external.parse("x"), 42);

@@ -61,6 +61,28 @@ const optionalLexer: Jison.Lexer = {
     yylloc: {}
 };
 parser.lexer = optionalLexer;
+interface CustomLexerOptions { mode: string }
+const inferredOptionsLexer = {
+    setInput() {},
+    lex() { return "x"; },
+    options: { mode: "custom" }
+};
+parser.lexer = inferredOptionsLexer;
+const namedOptions: CustomLexerOptions = { mode: "custom" };
+parser.lexer = { setInput() {}, lex() { return "x"; }, options: namedOptions };
+const literalOptionsLexer: Jison.Lexer = {
+    setInput() {},
+    lex() { return "x"; },
+    options: { mode: "custom", ranges: true }
+};
+parser.lexer = literalOptionsLexer;
+const lexerRanges: boolean | undefined = literalOptionsLexer.options?.ranges;
+const invalidOptionsLexer: Jison.Lexer = {
+    setInput() {},
+    lex() { return "x"; },
+    // @ts-expect-error ranges must be a boolean when present
+    options: { mode: "custom", ranges: "yes" }
+};
 const source: string = parser.generate({ moduleType: "esm" });
 const declaration: string = parser.generateTypes("esm");
 // @ts-expect-error declarations do not support AMD
@@ -76,6 +98,7 @@ const unknownResult: unknown = unknownParser.parse("x");
 const invalid: string = unknownParser.parse("x");
 
 const generator = new Jison.Generator({ bnf: { S: ["x"] } });
+generator.lexer = inferredOptionsLexer;
 const generated: string = generator.generate();
 const generatedDeclaration: string = generator.generateTypes();
 const generatedParser = generator.createParser();
@@ -115,4 +138,5 @@ const subpathParser = new Subpath.Parser(grammar);
 const self: typeof Jison = Jison.Jison;
 void [ruleGrammar, result, unchecked, source, declaration, unknownResult, invalid, generated,
     generatedDeclaration, generatedParser, lrTable, lrNullable, llTable, llNullable, strictLexer,
+    lexerRanges, invalidOptionsLexer,
     subpathParser, self];

@@ -75,7 +75,8 @@ declare namespace Jison {
         yylineno?: number;
         yylloc?: Location;
         match?: string;
-        options?: { ranges?: boolean };
+        // The intersection accepts named interfaces; the index signature accepts object literals.
+        options?: (object & { ranges?: boolean }) | { ranges?: boolean; [key: string]: unknown };
         showPosition?: (() => string) | null;
         generateModule?: () => string;
     }

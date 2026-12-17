@@ -152,7 +152,9 @@ inside action strings. By default, `parse` returns `unknown`; even with an
 explicit result type, acceptance and `YYABORT` can return booleans. A lexer
 can be supplied in the grammar or assigned to `parser.lexer`; an external
 lexer only needs the structural interface, not a `jison-lex` instance.
-These declarations cover the package API, not generated parser files.
+Its optional `options` may contain custom properties; `ranges`, when
+present, is a boolean. This also applies to generated parser declarations.
+The package declarations cover the API, not generated parser files.
 
 `parser.yy` may be only partially initialized when the parser passes a copy
 to the lexer. A custom lexer's `setInput` must accept that partial context.
