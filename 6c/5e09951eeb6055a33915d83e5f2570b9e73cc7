@@ -1,0 +1,19 @@
+tests/types/consumer.cts
+  s_5e66d7ca9aa558::t_4fd2bb6a6f623d 73,87-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6c5e09951eeb6055a33915d83e5f2570b9e73cc7",
+  "prompts": {},
+  "sessions": {
+    "s_5e66d7ca9aa558": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "ef3f0c6a-9e44-4a61-9dd6-4511f97a3025",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
