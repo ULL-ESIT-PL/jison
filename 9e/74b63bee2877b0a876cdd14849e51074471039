@@ -1,0 +1,25 @@
+.github/workflows/test.yml
+  s_901e81a404062c::t_82e0ad98d9034c 31-32
+tests/types/run.js
+  s_901e81a404062c::t_82e0ad98d9034c 33
+  s_901e81a404062c::t_310b64247c4cf4 26-30,34-35
+docs/developers/ts-support.md
+  s_901e81a404062c::t_310b64247c4cf4 348-351
+  s_901e81a404062c::t_82e0ad98d9034c 352
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9e74b63bee2877b0a876cdd14849e51074471039",
+  "prompts": {},
+  "sessions": {
+    "s_901e81a404062c": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "47d4cab2-4780-4af2-a661-1933d5128afe",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
