@@ -68,6 +68,17 @@ Executable TypeScript consumer samples are provided in
 [`use-calculator.cts`](use-calculator.cts) and
 [`use-calculator.mts`](use-calculator.mts).
 
+Install `tsx` as a development dependency and run them with 
+
+```
+npx tsx use-calculator.cts '5-2-1'
+2
+```
+```
+npx tsx use-calculator.mts '5-2*2'
+1
+```
+
 ### Some grammars do not include a lexer
 
 Some grammars do not include a lexer. Their generated parsers require a
