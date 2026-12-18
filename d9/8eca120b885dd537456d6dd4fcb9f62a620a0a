@@ -1,0 +1,21 @@
+docs/developers/ts-support.md
+  s_901e81a404062c::t_0a5fff6c1c4dc6 342-352
+.github/workflows/test.yml
+  s_901e81a404062c::t_39a55410ec3d94 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d98eca120b885dd537456d6dd4fcb9f62a620a0a",
+  "prompts": {},
+  "sessions": {
+    "s_901e81a404062c": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "47d4cab2-4780-4af2-a661-1933d5128afe",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
