@@ -339,6 +339,17 @@ Mañana fase 4: integración de pruebas de consumidores y CI
   `engines`. Registrar versiones y resultados reales, sin afirmar que una
   ejecución local sustituye a la CI remota.
 
+### Avance de la fase 4
+
+Se ha integrado `npm run test:types` en el workflow de GitHub Actions de Jison.
+El paso se ejecutará en todas las entradas de la matriz existente, que ya
+conserva la autenticación de GitHub Packages.
+
+Validación local realizada con Node 20.19.0, 22.13.0 y 24.0.0: el runner de
+tipos pasa en las tres versiones. Con Node 24.0.0 también pasan las 102
+pruebas existentes y el runner de tipos. Estos resultados son locales y no
+confirman por sí solos el resultado de la CI remota.
+
 ## Fase 5. Documentación, ejemplos y entrega
 
 - Documentar instalación desde GitHub Packages, API CommonJS y consumo desde
