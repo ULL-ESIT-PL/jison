@@ -1,0 +1,11 @@
+{
+    "lex": {
+        "rules": [
+            ["x", "return 'x';"]
+        ]
+    },
+    "bnf": {
+        "S": [["x", "return yy.prefix + suffix;"]]
+    },
+    "parseParams": ["suffix"]
+}

@@ -64,6 +64,34 @@ actions or external lexers.
 
 A TypeScript consumer can assert the result,
 `yy`, and extra `parse` parameters explicitly.
+
+The [`typed-parser.json`](typed-parser.json) example demonstrates all three
+assertions. It defines `yy.prefix` and a required `suffix` parse parameter:
+
+```typescript
+interface ExampleYY {
+    prefix: string;
+}
+
+const typed = parser as Parser<string, ExampleYY, [suffix: string]>;
+typed.yy.prefix = "hello";
+
+const result: string | boolean = typed.parse("x", "!");
+console.log(result); // "hello!"
+```
+
+Generate and run the CommonJS or ESM version from this directory:
+
+```sh
+node ../lib/cli.js typed-parser.json -j -m commonjs -o typed-parser.cjs --types
+npx tsx use-typed-parser.cts
+# hello!
+
+node ../lib/cli.js typed-parser.json -j -m es6 -o typed-parser.mjs --types
+npx tsx use-typed-parser.mts
+# hello!
+```
+
 Executable TypeScript consumer samples are provided in
 [`use-calculator.cts`](use-calculator.cts) and
 [`use-calculator.mts`](use-calculator.mts).
