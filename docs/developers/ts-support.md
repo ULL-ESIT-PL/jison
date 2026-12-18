@@ -366,6 +366,20 @@ confirman por sí solos el resultado de la CI remota.
   rama y la publicación de Jison son decisiones separadas; no se consideran
   realizadas por este plan.
 
+### Avance de la fase 5
+
+El README principal documenta instalación desde GitHub Packages, API CommonJS,
+consumo ESM, generación y consumo de declaraciones TypeScript, y las
+limitaciones conservadoras de inferencia.
+
+Los ejemplos incluyen scripts ejecutables para parsers ESM y CommonJS de la
+calculadora. El directorio de ejemplos explica cómo generar ambos formatos y
+cómo añadir las declaraciones autónomas con `--types`.
+
+La revisión de entrega conserva la versión `0.8.0` y los rangos de Node
+declarados por el paquete. No se publica ni se mezcla una rama en este cambio;
+esas operaciones requieren una decisión separada.
+
 ## Criterios de aceptación
 
 - Un consumidor TypeScript puede usar la API instalada sin escribir sus

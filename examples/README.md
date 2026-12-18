@@ -29,6 +29,35 @@ The generated ESM exports `{ parser }`; see
 result rather than printing it. The calculator grammar prints the result as
 part of its semantic action.
 
+Generate the same calculator as CommonJS and use the exported `parse`
+function:
+
+```sh
+node ../lib/cli.js calculator.jison -m commonjs -o calculator.cjs
+node use-calculator.cjs "2 + 3 * 4"
+# 14
+```
+
+[`use-calculator.cjs`](use-calculator.cjs) demonstrates `parse`,
+`parser`, `Parser`, `main`, and direct execution. The generated
+CommonJS module exposes `parse`, `parser`, `Parser`, and `main`; the
+ESM module exposes only `parser`.
+
+To keep declarations beside the generated JavaScript:
+
+```sh
+node ../lib/cli.js calculator.jison -m commonjs -o calculator.cjs --types
+node ../lib/cli.js calculator.jison -m es6 -o calculator.mjs --types
+```
+
+This produces `calculator.d.cts` and `calculator.d.mts`, respectively.
+The declarations describe the runtime exports without inferring grammar
+actions or external lexers. A TypeScript consumer can assert the result,
+`yy`, and extra `parse` parameters explicitly.
+Executable TypeScript consumer samples are provided in
+[`use-calculator.cts`](use-calculator.cts) and
+[`use-calculator.mts`](use-calculator.mts).
+
 Some grammars do not include a lexer. Their generated parsers require a
 compatible lexer to be supplied before calling `parse`. When a separate
 lexer file is provided, pass it as the second positional argument:
