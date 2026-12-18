@@ -62,6 +62,23 @@ This produces `calculator.d.cts` and `calculator.d.mts`, respectively.
 The declarations describe the runtime exports without inferring grammar
 actions or external lexers. 
 
+Executable TypeScript consumer samples are provided in
+[`use-calculator.cts`](use-calculator.cts) and
+[`use-calculator.mts`](use-calculator.mts).
+
+Install `tsx` as a development dependency and run them with 
+
+```
+npx tsx use-calculator.cts '5-2-1'
+2
+```
+```
+npx tsx use-calculator.mts '5-2*2'
+1
+```
+
+### Typed parser with `yy` and extra parameters
+
 A TypeScript consumer can assert the result,
 `yy`, and extra `parse` parameters explicitly.
 
@@ -90,21 +107,6 @@ npx tsx use-typed-parser.cts
 node ../lib/cli.js typed-parser.json -j -m es6 -o typed-parser.mjs --types
 npx tsx use-typed-parser.mts
 # hello!
-```
-
-Executable TypeScript consumer samples are provided in
-[`use-calculator.cts`](use-calculator.cts) and
-[`use-calculator.mts`](use-calculator.mts).
-
-Install `tsx` as a development dependency and run them with 
-
-```
-npx tsx use-calculator.cts '5-2-1'
-2
-```
-```
-npx tsx use-calculator.mts '5-2*2'
-1
 ```
 
 ### Some grammars do not include a lexer
