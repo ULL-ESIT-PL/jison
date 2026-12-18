@@ -6,6 +6,8 @@ Jison is installed on your `PATH`, you can use `jison` instead.
 
 ## Generating and using a parser
 
+### Default CommonJS parser
+
 For a grammar with an embedded lexer, generate a CommonJS parser and call
 its `parse` function:
 
@@ -14,6 +16,8 @@ node ../lib/cli.js precedence.jison -o precedence-parser.cjs
 node -e "console.log(JSON.stringify(require('./precedence-parser.cjs').parse('1 + 2 * 3')))"
 # [1,"+",[2,"*",3]]
 ```
+
+### ESM parser
 
 By default, the CLI generates CommonJS. A `.mjs` extension alone does not
 change the format: explicitly select ESM with `-m es6` (or `-m esm`):
@@ -29,6 +33,8 @@ The generated ESM exports `{ parser }`; see
 result rather than printing it. The calculator grammar prints the result as
 part of its semantic action.
 
+### CommonJS parser with `parse`
+
 Generate the same calculator as CommonJS and use the exported `parse`
 function:
 
@@ -43,6 +49,8 @@ node use-calculator.cjs "2 + 3 * 4"
 CommonJS module exposes `parse`, `parser`, `Parser`, and `main`; the
 ESM module exposes only `parser`.
 
+### TypeScript declarations
+
 To keep declarations beside the generated JavaScript:
 
 ```sh
@@ -52,11 +60,15 @@ node ../lib/cli.js calculator.jison -m es6 -o calculator.mjs --types
 
 This produces `calculator.d.cts` and `calculator.d.mts`, respectively.
 The declarations describe the runtime exports without inferring grammar
-actions or external lexers. A TypeScript consumer can assert the result,
+actions or external lexers. 
+
+A TypeScript consumer can assert the result,
 `yy`, and extra `parse` parameters explicitly.
 Executable TypeScript consumer samples are provided in
 [`use-calculator.cts`](use-calculator.cts) and
 [`use-calculator.mts`](use-calculator.mts).
+
+### Some grammars do not include a lexer
 
 Some grammars do not include a lexer. Their generated parsers require a
 compatible lexer to be supplied before calling `parse`. When a separate
