@@ -345,6 +345,11 @@ Se ha integrado `npm run test:types` en el workflow de GitHub Actions de Jison.
 El paso se ejecutará en todas las entradas de la matriz existente, que ya
 conserva la autenticación de GitHub Packages.
 
+La instalación temporal del tarball usa el paquete de `jison-lex` ya instalado
+por `npm ci` y empaquetado localmente. Así el consumidor no vuelve a consultar
+el registro privado durante `test:types`. El workflow conserva
+`NODE_AUTH_TOKEN` para instalar las dependencias iniciales.
+
 Validación local realizada con Node 20.19.0, 22.13.0 y 24.0.0: el runner de
 tipos pasa en las tres versiones. Con Node 24.0.0 también pasan las 102
 pruebas existentes y el runner de tipos. Estos resultados son locales y no

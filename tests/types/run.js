@@ -23,10 +23,16 @@ try {
     }
 
     fs.writeFileSync(path.join(dir, "package.json"), '{"private":true}\n');
+    var lexRoot = path.join(root, "node_modules", "@ull-esit-pl", "jison-lex");
+    var lexPack = JSON.parse(execFileSync(process.execPath, [
+        npm, "pack", "--json", "--ignore-scripts", "--pack-destination", dir,
+        lexRoot
+    ], { cwd: root, encoding: "utf8" }));
     execFileSync(process.execPath, [
         npm, "install", "--ignore-scripts", "--no-save", "--no-audit", "--no-fund",
-        "--package-lock=false", "--globalconfig", path.join(root, ".npmrc"),
-        path.join(dir, pack[0].filename)
+        "--package-lock=false",
+        path.join(dir, pack[0].filename),
+        path.join(dir, lexPack[0].filename)
     ], { cwd: dir, stdio: "inherit" });
 
     ["consumer.cts", "consumer.mts", "bundler.ts", "tsconfig.node.json",
