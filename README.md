@@ -6,6 +6,15 @@ Jison generates bottom-up parsers in JavaScript. Its API is similar to [Bison](h
 
 Briefly, Jison takes a JSON encoded grammar or Bison style grammar and outputs a JavaScript file capable of parsing the language described by that grammar. You can then use the generated script to parse inputs and accept, reject, or perform actions based on the input.
 
+
+## Goals of @ull-esit-pl/jison
+
+The original version of Jison can be found at https://github.com/zaach/jison. Its last release dates back to 2017.
+Other versions exist, such as the one found at https://github.com/AlaSQL/jisons,
+which is distributed as an npm package under the name
+https://www.npmjs.com/package/jisons. Its only and final release is over 7 years old. 
+This fork has been created as an effort to keep Jison updated to the latest JS standards and features.
+
 ## Installation
 
 Jison requires Node.js `^20.19.0`, `^22.13.0`, or `>=24`. Node.js 24 is a
@@ -315,14 +324,6 @@ See also the [Jison Wiki](https://github.com/zaach/jison/wiki) at https://github
 ## Deviations From Flex Bison
 
 See [Deviations From Flex Bison](https://github.com/zaach/jison/wiki/Deviations-From-Flex-Bison#lex-patterns) for a list of differences between zaach/Jison and the original [Flex](https://ftp.gnu.org/old-gnu/Manuals/flex-2.5.4/html_mono/flex.html)/[Bison](https://www.gnu.org/software/bison/manual/bison.html) tools. Most of the differences also apply to this fork.
-
-## Goals of @ull-esit-pl/jison
-
-The original version of Jison can be found at https://github.com/zaach/jison. Its last release dates back to 2017.
-Other versions exist, such as the one found at https://github.com/AlaSQL/jisons,
-which is distributed as an npm package under the name
-https://www.npmjs.com/package/jisons. Its only and final release is over 7 years old. 
-This fork has been created as an effort to keep Jison updated to the latest JS standards and features.
 
 ## How to contribute
 
