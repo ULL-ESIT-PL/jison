@@ -343,7 +343,10 @@ Special thanks to Jarred Ligatti, Manuel E. Bermúdez
 ## See also
 
 * [@ull-esit-pl/jison-lex](https://github.com/ULL-ESIT-PL/jison-lex) - A lexer generator with Lex's API, used by Jison for lexical analysis.
-  
+* https://github.com/zaach/ebnf-parser (EBNF grammaar written in Jison)
+* https://github.com/zaach/lex-parser (Contains the Zaach lexer used by ebnf-parser)
+* https://github.com/ULL-ESIT-PL/test-jison-lex (Contains examples of using @ull-esit-pl/jison-lex with @ull-esit-pl/jison)
+
 ## License
 
 > Copyright (c) 2009-2014 Zachary Carter
