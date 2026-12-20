@@ -2,7 +2,7 @@
   "author": "Zach Carter <zach@carter.name> (http://zaa.ch)",
   "name": "@ull-esit-pl/jison",
   "description": "A parser generator with Bison's API",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "license": "MIT",
   "keywords": [
     "jison",
