@@ -55,8 +55,6 @@ Then you can install `@ull-esit-pl/jison` with the usual command:
 
     Usage: jison [file] [lexfile] [options]
 
-    ➜  jison git:(master) lib/cli.js -h
-
     Arguments:
     file                      file containing a grammar
     lexfile                   file containing a lexical grammar
