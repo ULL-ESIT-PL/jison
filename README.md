@@ -70,16 +70,24 @@ Full cli option list:
 
     Usage: jison [file] [lexfile] [options]
 
-    file        file containing a grammar
-    lexfile     file containing a lexical grammar
+    ➜  jison git:(master) lib/cli.js -h
+
+    Arguments:
+    file                      file containing a grammar
+    lexfile                   file containing a lexical grammar
 
     Options:
-       -j, --json                    force jison to expect a grammar in JSON format
-       -o FILE, --outfile FILE       Filename and base module name of the generated parser
-       -t, --debug                   Debug mode
-       -m TYPE, --module-type TYPE   The type of module to generate (commonjs, amd, js, es6, esm)
-       -p TYPE, --parser-type TYPE   The type of algorithm to use for the parser (lr0, slr, lalr, lr)
-       -V, --version                 print version and exit
+    -V, --version             output the version number
+    -j, --json                force jison to expect a grammar in JSON format
+    -o, --outfile <FILE>      Filename and base module name of the generated parser
+    -t, --debug               Debug mode
+    -m, --module-type <TYPE>  The type of module to generate (commonjs, amd, js, es6, esm)
+                                (default: "commonjs")
+    -p, --parser-type <TYPE>  The type of algorithm to use for the parser (lr0, slr, lalr, lr)
+                                (default: "lalr")
+    --types                   Generate a TypeScript declaration alongside the parser (requires
+                                -o)
+    -h, --help                display help for command
 
 
 ## Usage from a CommonJS module
