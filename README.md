@@ -59,7 +59,7 @@ Now you're ready to generate some parsers (see [examples/calculator.jison](examp
 
     jison calculator.jison
 
-This will generate `calculator.js` in your current working directory. This file can be used to parse an input file, like so:
+This will generate a CommonJS module named`calculator.js` in your current working directory. This file can be used to parse an input file, like so:
 
     echo "2^32 / 1024" > testcalc
     node calculator.js testcalc
