@@ -374,6 +374,8 @@ exports["test CLI parser type declarations"] = function () {
         succeeds(['-', lexicalFile, '--json', '-o', 'stdin.cjs', '--types'], external);
         assert.equal(require(path.join(dir, 'stdin.cjs')).parse('x'), 'ok');
         assert.ok(fs.existsSync(path.join(dir, 'stdin.d.cts')));
+        succeeds(['-', '--json', '-o', 'stdin-no-types.cjs'], grammar);
+        assert.equal(require(path.join(dir, 'stdin-no-types.cjs')).parse('x'), 'ok');
         var stdout = succeeds(['--json'], grammar);
         assert.ok(stdout.stdout.includes('exports.parser'));
 

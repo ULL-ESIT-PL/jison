@@ -56,7 +56,7 @@ Then you can install `@ull-esit-pl/jison` with the usual command:
     Usage: jison [file] [lexfile] [options]
 
     Arguments:
-    file                      file containing a grammar
+    file                      file containing a grammar (omit or use "-" for stdin)
     lexfile                   file containing a lexical grammar
 
     Options:
@@ -95,6 +95,23 @@ or simpler:
     echo "2^32 / 1024" | node calculator.js -
 
 This will print out `4194304`.
+
+The CLI reads the grammar from standard input when the file argument is
+omitted or is `-`:
+
+```sh
+cat calculator.jison | jison -
+jison < calculator.jison
+```
+
+When stdin is an interactive terminal, the CLI writes a short notice to stderr
+that it is waiting for grammar input.
+
+Here is an example of a full pipe testing the parser generated from `calculator.jison`:
+
+```sh 
+cat calculator.jison | jison - -o /tmp/calculator.cjs && echo "2+3" | node /tmp/calculator.cjs -
+```
 
 ## Usage from a CommonJS module
 
