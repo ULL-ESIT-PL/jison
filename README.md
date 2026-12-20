@@ -20,11 +20,15 @@ This fork has been created as an effort to keep Jison updated to the latest JS s
 @ull-esit-pl/jison requires Node.js `^20.19.0`, `^22.13.0`, or `>=24`. Node.js 24 is a
 supported choice.
 
-The easiest way to install @ull-esit-pl/jison is via [npm](https://docs.npmjs.com/):
+### Installing from GitHub repository
+
+The easiest way to install @ull-esit-pl/jison from the GitHub repository using [npm](https://docs.npmjs.com/):
 
 ```
 npm install  https://github.com/ULL-ESIT-PL/jison.git
 ```
+
+### Installing from GitHub Registry
 
 Alternatively, [@ull-esit-pl/jison](https://github.com/ULL-ESIT-PL/jison) is allocated in the GitHub Registry and can be installed for [Node](https://nodejs.org/docs/latest/api/) using [`npm`](https://docs.npmjs.com/) configuring first these two steps:
 
