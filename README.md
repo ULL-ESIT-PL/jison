@@ -17,10 +17,10 @@ This fork has been created as an effort to keep Jison updated to the latest JS s
 
 ## Installation
 
-Jison requires Node.js `^20.19.0`, `^22.13.0`, or `>=24`. Node.js 24 is a
+@ull-esit-pl/jison requires Node.js `^20.19.0`, `^22.13.0`, or `>=24`. Node.js 24 is a
 supported choice.
 
-The easiest way to install Jison is via [npm](https://docs.npmjs.com/):
+The easiest way to install @ull-esit-pl/jison is via [npm](https://docs.npmjs.com/):
 
 ```
 npm install  https://github.com/ULL-ESIT-PL/jison.git
@@ -336,7 +336,7 @@ View them on the zaach/jison [wiki](https://github.com/zaach/jison/wiki/Projects
 
 ## Contributors
 
-See https://github.com/ULL-ESIT-PL/jison/graphs/contributors 
+See https://github.com/ULL-ESIT-PL/jison/graphs/contributors?all=1 
 
 Special thanks to Jarred Ligatti, Manuel E. Bermúdez 
 
