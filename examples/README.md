@@ -49,6 +49,12 @@ node use-calculator.cjs "2 + 3 * 4"
 CommonJS module exposes `parse`, `parser`, `Parser`, and `main`; the
 ESM module exposes only `parser`.
 
+The CommonJS `main` function accepts a file name or `-` for standard input:
+
+```sh
+echo "2 + 3 * 4" | node calculator.cjs -
+```
+
 ### TypeScript declarations
 
 To keep declarations beside the generated JavaScript:

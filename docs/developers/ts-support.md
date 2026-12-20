@@ -376,6 +376,10 @@ Los ejemplos incluyen scripts ejecutables para parsers ESM y CommonJS de la
 calculadora. El directorio de ejemplos explica cómo generar ambos formatos y
 cómo añadir las declaraciones autónomas con `--types`.
 
+Los parsers CommonJS generados pueden leer entrada desde stdin con el nombre
+de fichero `-`, sin cambiar el uso actual cuando no se proporciona ningún
+argumento.
+
 La revisión de entrega conserva la versión `0.8.0` y los rangos de Node
 declarados por el paquete. No se publica ni se mezcla una rama en este cambio;
 esas operaciones requieren una decisión separada.

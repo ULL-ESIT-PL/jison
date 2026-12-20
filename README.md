@@ -84,7 +84,8 @@ Now you're ready to generate some parsers (see [examples/calculator.jison](examp
 
     jison calculator.jison
 
-This will generate a CommonJS module named`calculator.js` in your current working directory. This file can be used to parse an input file, like so:
+This will generate a CommonJS module named`calculator.js` in your current working directory containing the generated parser. Jison provides a simple `main` to test
+the parser from the command line. You can run it like this:
 
     echo "2^32 / 1024" > testcalc
     node calculator.js testcalc
@@ -133,6 +134,15 @@ If an internal parser-code transformation fails, parser creation or source
 generation throws an error identifying the transformation. The original
 error is available as `error.cause`; Jison does not silently generate a
 parser without the requested transformation.
+
+Generated CommonJS parsers expose `main(args)`. Pass a file name to parse
+that file, or pass `-` to read the input from standard input:
+
+```sh
+echo "x" | node parser.cjs -
+```
+
+Calling `main` without a file argument retains the existing usage error.
 
 ## TypeScript API
 

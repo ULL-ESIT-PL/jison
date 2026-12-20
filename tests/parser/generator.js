@@ -334,7 +334,14 @@ exports["test CLI parser type declarations"] = function () {
                 assert.deepEqual(Object.keys(generated).sort(), ['Parser', 'main', 'parse', 'parser']);
                 assert.equal(generated.parse('x'), 'ok');
                 assert.equal(generated.main(['jison', inputFile]), 'ok');
+                var stdinOutput = execFileSync(process.execPath, [
+                    '-e',
+                    "process.stdout.write(String(require(process.argv[1]).main(['jison', '-'])));",
+                    output
+                ], { input: 'x', encoding: 'utf8' });
+                assert.equal(stdinOutput, 'ok');
                 execFileSync(process.execPath, [output, inputFile]);
+                execFileSync(process.execPath, [output, '-'], { input: 'x' });
             });
         succeeds(['--json', '-o', 'console.cjs', '--types'], grammar);
         assert.equal(require(path.join(dir, 'console.cjs')).parse('x'), 'ok');
