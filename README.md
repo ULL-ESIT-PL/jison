@@ -90,6 +90,10 @@ the parser from the command line. You can run it like this:
     echo "2^32 / 1024" > testcalc
     node calculator.js testcalc
 
+or simpler:
+
+    echo "2^32 / 1024" | node calculator.js -
+
 This will print out `4194304`.
 
 ## Usage from a CommonJS module
