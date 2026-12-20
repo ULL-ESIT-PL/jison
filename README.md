@@ -47,26 +47,7 @@ Then you can install `@ull-esit-pl/jison` with the usual command:
 ```
     npm install @ull-esit-pl/jison 
 ```
-
-## Usage from the command line
-
-Clone the github repository for examples:
-
-    git clone https://github.com/ULL-ESIT-PL/jison.git
-    cd jison/examples
-
-Now you're ready to generate some parsers (see [examples/calculator.jison](examples/calculator.jison)):
-
-    jison calculator.jison
-
-This will generate a CommonJS module named`calculator.js` in your current working directory. This file can be used to parse an input file, like so:
-
-    echo "2^32 / 1024" > testcalc
-    node calculator.js testcalc
-
-This will print out `4194304`.
-
-Full cli option list:
+## Usage: Full cli option list
 
     Usage: jison [file] [lexfile] [options]
 
@@ -89,6 +70,24 @@ Full cli option list:
                                 -o)
     -h, --help                display help for command
 
+
+## Usage from the command line
+
+Clone the github repository for examples:
+
+    git clone https://github.com/ULL-ESIT-PL/jison.git
+    cd jison/examples
+
+Now you're ready to generate some parsers (see [examples/calculator.jison](examples/calculator.jison)):
+
+    jison calculator.jison
+
+This will generate a CommonJS module named`calculator.js` in your current working directory. This file can be used to parse an input file, like so:
+
+    echo "2^32 / 1024" > testcalc
+    node calculator.js testcalc
+
+This will print out `4194304`.
 
 ## Usage from a CommonJS module
 
