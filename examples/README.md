@@ -77,6 +77,32 @@ npx tsx use-calculator.mts '5-2*2'
 1
 ```
 
+### Custom `moduleMain`
+
+`moduleMain` is a grammar option for generated CommonJS modules. It replaces
+the default `main` function exported by the parser:
+
+```json
+{
+    "options": {
+        "moduleMain": "function (args) { console.log('moduleMain:', args.join('|')); console.log('parsed:', exports.parser.parse('x')); }"
+    }
+}
+```
+
+The complete example is [`module-main-parser.json`](module-main-parser.json).
+Generate it and run it directly:
+
+```sh
+node ../lib/cli.js module-main-parser.json -j -o module-main-parser.cjs
+node module-main-parser.cjs first second
+# moduleMain: /path/to/module-main-parser.cjs|first|second
+# parsed: parsed:x
+node use-module-main.cjs
+# moduleMain: node|example|argument
+# parsed: parsed:x
+```
+
 ### Typed parser with `yy` and extra parameters
 
 A TypeScript consumer can assert the result,
