@@ -1,0 +1,25 @@
+examples/examples-module-main-parser.jison
+  s_901e81a404062c::t_faeff3775d9335 1-13
+examples/use-module-main.cjs
+  s_901e81a404062c::t_faeff3775d9335 1-10,12-17
+examples/README.md
+  s_901e81a404062c::t_faeff3775d9335 85,90-103,106,112-113
+  s_901e81a404062c::t_cb0c7dd765c13f 86-89
+  s_901e81a404062c::t_f13d8b4b8d9b0d 114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fa5d0e23b586a0549d4ded22528b7cefec625f48",
+  "prompts": {},
+  "sessions": {
+    "s_901e81a404062c": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "47d4cab2-4780-4af2-a661-1933d5128afe",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
