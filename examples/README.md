@@ -77,43 +77,6 @@ npx tsx use-calculator.mts '5-2*2'
 1
 ```
 
-### Custom `moduleMain`
-
-`moduleMain` is a grammar option for generated CommonJS modules. It replaces
-the default `main` function exported by the parser:
-
-[`examples-module-main-parser.jison`](examples-module-main-parser.jison)
-contains the grammar. `%options` in the `.jison` format creates boolean
-grammar options, so it is not used here to store an arbitrary JavaScript
-function. [`use-module-main.cjs`](use-module-main.cjs) passes `moduleMain`
-as a second generator option, writes the CommonJS parser, and calls `main`:
-
-```javascript
-const fs = require("node:fs");
-const Jison = require("../lib/jison");
-
-const grammar = fs.readFileSync("./examples-module-main-parser.jison", "utf8");
-const generator = new Jison.Generator(grammar, {
-    moduleMain: "function (args) { console.log('moduleMain:', args.join('|')); console.log('parsed:', exports.parser.parse('x')); }"
-});
-
-fs.writeFileSync("./module-main-parser.cjs", generator.generateCommonJSModule());
-
-const generated = require("./module-main-parser.cjs");
-generated.main(["node", "example", "argument"]);
-```
-
-Run it from this directory:
-
-```sh
-node use-module-main.cjs
-# moduleMain: node|example|argument
-# parsed: parsed:x
-node module-main-parser.cjs first second
-# moduleMain: /path/to/module-main-parser.cjs|first|second
-# parsed: parsed:x
-```
-
 ### Typed parser with `yy` and extra parameters
 
 A TypeScript consumer can assert the result,
