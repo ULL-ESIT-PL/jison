@@ -17,7 +17,13 @@ var grammar = {
 };
 
 // `grammar` can also be a string that uses jison's grammar format
-var parser = new Parser(grammar);
+var parser;
+try {
+  parser = new Jison.Parser(grammar);
+} catch (error) {
+    console.error(error.message); // "Failed to apply error recovery transformation"
+    console.error(error.cause);   // Error original producido por Espree, Escodegen o la transformación
+}
 
 // generate source, ready to be written to disk
 var parserSource = parser.generate();
