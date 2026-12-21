@@ -118,7 +118,7 @@ cat calculator.jison | jison - -o /tmp/calculator.cjs && echo "2+3" | node /tmp/
 You can generate parsers programatically from JavaScript as well. Assuming Jison is in your commonjs environment's load path (see file [/examples/mygenerator.cjs](examples/mygenerator.cjs)):
 
 ```javascript
-var Parser = require("@ull-esit-pl/jison").Parser;
+var Jison = require("@ull-esit-pl/jison");
 
 // a grammar in JSON
 var grammar = {
@@ -136,18 +136,27 @@ var grammar = {
 };
 
 // `grammar` can also be a string that uses jison's grammar format
-var parser = new Parser(grammar);
+var parser;
+try {
+    parser = new Jison.Parser(grammar);
+} catch (error) {
+    console.error(error.message); // "Failed to apply error recovery transformation"
+    console.error(error.cause);   // Original Espree, Escodegen or transformation error
+    process.exitCode = 1;
+}
 
-// generate source, ready to be written to disk
-var parserSource = parser.generate();
+if (parser) {
+    // generate source, ready to be written to disk
+    var parserSource = parser.generate();
 
-// you can also use the parser directly from memory
+    // you can also use the parser directly from memory
 
-// returns true
-parser.parse("adfe34bc e82a");
+    // returns true
+    parser.parse("adfe34bc e82a");
 
-// throws lexical error
-parser.parse("adfe34bc zxg");
+    // throws lexical error
+    parser.parse("adfe34bc zxg");
+}
 ```
 
 If an internal parser-code transformation fails, parser creation or source
