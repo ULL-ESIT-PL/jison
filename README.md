@@ -115,10 +115,9 @@ cat calculator.jison | jison - -o /tmp/calculator.cjs && echo "2+3" | node /tmp/
 
 ## Usage from a CommonJS module
 
-You can generate parsers programatically from JavaScript as well. Assuming Jison is in your commonjs environment's load path:
+You can generate parsers programatically from JavaScript as well. Assuming Jison is in your commonjs environment's load path (see file [/examples/mygenerator.cjs](examples/mygenerator.cjs)):
 
 ```javascript
-// mygenerator.js
 var Parser = require("@ull-esit-pl/jison").Parser;
 
 // a grammar in JSON

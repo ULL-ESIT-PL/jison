@@ -1,11 +1,12 @@
 {
   "author": "Zach Carter <zach@carter.name> (http://zaa.ch)",
   "name": "@ull-esit-pl/jison",
-  "description": "A parser generator with Bison's API",
+  "description": "Jison with native ES6 Modules (ESM) and TypeScript support",
   "version": "0.9.0",
   "license": "MIT",
   "keywords": [
     "jison",
+    "jison-typescript", "jison-esm", "es6-modules",
     "bison",
     "yacc",
     "parser",
