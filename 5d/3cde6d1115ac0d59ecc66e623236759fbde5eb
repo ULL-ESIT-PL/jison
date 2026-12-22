@@ -1,0 +1,33 @@
+docs/home.md
+  s_901e81a404062c::t_897d7c5863d1c0 1-31
+jsdoc.json
+  s_901e81a404062c::t_897d7c5863d1c0 13
+docs/examples_calculator-example.js.html
+  s_901e81a404062c::t_33e829fce1675a 117
+docs/index.html
+  s_901e81a404062c::t_ff199658a3b9c0 46-73,90
+docs/lib_cli.js.html
+  s_901e81a404062c::t_aaf9d32155b639 345
+docs/lib_jison.js.html
+  s_901e81a404062c::t_d41b1749781991 2088
+docs/module-CalculatorExample.html
+  s_901e81a404062c::t_c7d5314c60b2f4 576
+docs/module-Jison.html
+  s_901e81a404062c::t_cd3abe1fcdbbf3 1094
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5d3cde6d1115ac0d59ecc66e623236759fbde5eb",
+  "prompts": {},
+  "sessions": {
+    "s_901e81a404062c": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "47d4cab2-4780-4af2-a661-1933d5128afe",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
