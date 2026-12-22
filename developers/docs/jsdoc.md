@@ -1,0 +1,140 @@
+# Plan para documentación JSDoc y GitHub Pages
+
+## Evaluación
+
+La idea es correcta y complementaria a la documentación Markdown existente:
+
+- Markdown explica conceptos, instalación y trabajo con gramáticas.
+- JSDoc describe clases, funciones, opciones y tipos de la API JavaScript.
+- GitHub Pages permite publicar una referencia estable y navegable.
+
+Conviene separar la referencia pública de la implementación. No se debe publicar
+como API estable cada detalle privado del generador LR o de las funciones
+internas de transformación.
+
+## Alcance inicial
+
+1. Documentar la API exportada por `lib/jison.js`:
+   - `Jison.version`.
+   - `Jison.Parser`.
+   - `Jison.Generator`.
+   - `LR0Generator`, `SLRGenerator`, `LALRGenerator`, `LR1Generator`.
+   - `LLGenerator`.
+   - Métodos públicos de generación: `generate`, `generateCommonJSModule`,
+     `generateESModule`, `generateAMDModule`, `generateModule`,
+     `generateTypes`, `createParser`, `parseTable`, `nullable` y tablas.
+2. Documentar la CLI en `lib/cli.js`:
+   - argumentos de gramática y lexer;
+   - entrada desde archivo o stdin;
+   - formatos CommonJS, AMD, JS y ESM;
+   - `--types` y sus restricciones;
+   - resultados y errores de escritura.
+3. Documentar el parser generado:
+   - exportaciones CommonJS: `parser`, `Parser`, `parse`, `main`;
+   - exportación ESM: `parser`;
+   - métodos y propiedades principales: `parse`, `yy`, `lexer`, `Parser`,
+     `parseError` y parámetros adicionales;
+   - diferencias entre entrada interactiva, archivo y stdin;
+   - uso del ejemplo `examples/calculator.cjs` o `calculator.mjs`.
+
+Los métodos internos usados para construir tablas, transformar AST o insertar
+código generado deben marcarse `@internal` o no incluirse en la entrada JSDoc
+pública.
+
+## Preparación del código
+
+### Fase 1. Configuración
+
+- Añadir `jsdoc` como dependencia de desarrollo.
+- Crear `jsdoc.json` con:
+  - `lib/jison.js`;
+  - `lib/cli.js`;
+  - un ejemplo público seleccionado;
+  - exclusión de `node_modules`, pruebas y archivos privados;
+  - destino `./docs`;
+  - `README.md` como portada;
+  - plugin Markdown;
+  - archivos fuente opcionales solo para la API pública.
+- Añadir scripts al `package.json`:
+  - `docs`: generar JSDoc;
+  - `docs:serve`: servir `./docs` localmente;
+  - opcionalmente `docs:check`: generar documentación en modo CI.
+
+### Fase 2. Comentarios JSDoc
+
+- Añadir bloques JSDoc a las funciones constructoras y métodos públicos.
+- Tipar parámetros, retornos, opciones y errores con `@param`, `@returns`,
+  `@throws`, `@example`, `@typedef` y `@property`.
+- Definir tipos documentales para:
+  - `Grammar`;
+  - `GeneratorOptions`;
+  - `ParseErrorHash`;
+  - `LexerInterface`;
+  - `Parser`;
+  - módulos generados CommonJS y ESM.
+- Mantener la documentación sincronizada con `lib/jison.d.ts`.
+- Aclarar los límites de inferencia: Jison no deduce automáticamente tipos de
+  acciones semánticas, `moduleInclude`, `moduleMain` ni `parseParams`.
+- Marcar explícitamente como conservadores los tipos por defecto.
+
+### Fase 3. Ejemplos
+
+- Mantener como ejemplo principal la calculadora:
+  - código `.jison`;
+  - generación CommonJS;
+  - generación ESM;
+  - ejecución por archivo y por stdin;
+  - declaraciones TypeScript opcionales.
+- No publicar archivos generados grandes como documentación fuente salvo que
+  sean necesarios para demostrar el parser generado.
+- Usar una página o sección que muestre:
+  - creación programática;
+  - generación de código;
+  - ejecución de un parser generado;
+  - consumo CommonJS y ESM;
+  - uso de una CLI y del argumento `-`.
+
+### Fase 4. Integración de CI
+
+- Añadir una ejecución `npm run docs` a la matriz o a un job independiente.
+- Publicar el directorio `docs` como artefacto y comprobar que contiene:
+  - `index.html`;
+  - páginas de módulos y clases públicas;
+  - enlaces internos válidos.
+- Añadir el flujo de GitHub Pages:
+  - permisos `pages: write` y `id-token: write`;
+  - `actions/configure-pages`;
+  - `actions/upload-pages-artifact`;
+  - `actions/deploy-pages`;
+  - ejecución únicamente en `push` a la rama principal y con tests verdes.
+- Mantener un entorno de Pages separado de los jobs de publicación del paquete.
+- Mantener GitHub Packages como autenticación independiente de Pages.
+
+### Fase 5. Entrega
+
+- Publicar la documentación en una URL explícita y registrarla en:
+  - `package.json` mediante `homepage`;
+  - README principal;
+  - README de ejemplos;
+  - workflow o documentación de contribución.
+- Revisar que no aparezcan secretos, rutas locales ni nombres temporales.
+- Añadir una sección de versión o fecha de generación para distinguir la
+  documentación del código publicado.
+- Comprobar enlaces externos e internos con una auditoría simple.
+- Considerar versiones históricas de documentación solo después de publicar
+  la versión actual; no mezclar ambas hasta tener automatización por etiquetas.
+
+## Criterios de aceptación
+
+- `npm run docs` genera una documentación reproducible sin errores ni warnings
+  inesperados.
+- La CLI, `Parser`, `Generator` y los generadores concretos aparecen como API
+  pública.
+- La documentación explica parsers CommonJS y ESM sin afirmar que exportan
+  conjuntos idénticos.
+- Los ejemplos funcionan localmente y en la CI.
+- GitHub Pages publica solo desde la rama principal y después de tests y
+  generación exitosos.
+- La documentación no revela métodos privados ni credenciales.
+- Los resultados de JSDoc y los tipos TypeScript describen el mismo contrato
+  público.
