@@ -76,6 +76,18 @@ infraestructura reproducible de generación y la salida local.
 
 ### Fase 2. Comentarios JSDoc
 
+#### Estado inicial
+
+- Añadidos comentarios JSDoc a `Jison.Generator`, `Jison.Parser` y los métodos
+  públicos de generación del módulo LR.
+- Añadidos comentarios JSDoc a `cli.main` y a la lectura de opciones.
+- Añadidos tipos documentales iniciales para gramáticas, opciones, errores y
+  argumentos de parse.
+- Queda pendiente documentar tablas concretas, métodos de los generadores
+  especializados y la forma exacta de los valores devueltos por los parsers.
+
+#### Goals of this phase
+
 - Añadir bloques JSDoc a las funciones constructoras y métodos públicos.
 - Tipar parámetros, retornos, opciones y errores con `@param`, `@returns`,
   `@throws`, `@example`, `@typedef` y `@property`.
