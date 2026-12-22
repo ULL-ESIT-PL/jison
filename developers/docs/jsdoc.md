@@ -105,6 +105,20 @@ infraestructura reproducible de generación y la salida local.
 
 ### Fase 3. Ejemplos
 
+#### Estado inicial
+
+- Añadido `examples/calculator-example.js` como módulo JSDoc documentado.
+- La portada JSDoc usa `examples/README.md`, donde ya están los ejemplos
+  ejecutables.
+- La calculadora se usa como ejemplo principal para CommonJS, ESM, archivo y
+  stdin.
+- JSDoc genera una página `module-CalculatorExample.html`.
+- Los comandos CommonJS y ESM se han generado y ejecutado, ambos con resultado
+  `14`.
+
+La documentación usa los archivos generados solo como resultados de ejecución,
+no como fuentes JSDoc.
+
 - Mantener como ejemplo principal la calculadora:
   - código `.jison`;
   - generación CommonJS;
