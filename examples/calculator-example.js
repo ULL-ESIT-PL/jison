@@ -38,6 +38,12 @@
  * These commands generate `calculator.d.cts` and `calculator.d.mts`.
  * `use-calculator.cts` and `use-calculator.mts` show how to assert the
  * result type explicitly; Jison does not infer it from grammar actions.
+ *
+ * An independent tarball consumer is verified with:
+ *
+ * ```sh
+ * npm run test:consumer
+ * ```
  */
 
 /**

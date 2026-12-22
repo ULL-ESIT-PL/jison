@@ -53,6 +53,7 @@
   "scripts": {
     "test": "node tests/all-tests.js",
     "test:types": "node tests/types/run.js",
+    "test:consumer": "node tests/consumer/run.js",
     "docs": "jsdoc -c jsdoc.json",
     "docs:serve": "npx http-server ./docs -p 8080",
     "pub": "source .env && npm publish"

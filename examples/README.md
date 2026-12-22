@@ -87,6 +87,18 @@ Executable TypeScript consumer samples are provided in
 [`use-calculator.cts`](use-calculator.cts) and
 [`use-calculator.mts`](use-calculator.mts).
 
+### Independent consumer
+
+The repository also includes a temporary-project smoke test:
+
+```sh
+npm run test:consumer
+```
+
+It packs Jison and `jison-lex`, installs both tarballs in a temporary consumer,
+generates CommonJS and ESM parsers, verifies the runtime API, and compiles
+standalone parser declarations without keeping Jison in that second project.
+
 Install `tsx` as a development dependency and run them with 
 
 ```

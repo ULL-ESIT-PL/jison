@@ -124,6 +124,10 @@ infraestructura reproducible de generación y la salida local.
   `calculator.d.cts` y `calculator.d.mts`.
 - Los consumidores TypeScript CommonJS y ESM compilan con TypeScript mínimo y
   actual y se ejecutan como ejemplos.
+- Añadido `npm run test:consumer` para verificar el consumo desde un proyecto
+  temporal instalado desde tarballs, incluyendo parsers autónomos sin Jison.
+  Validado: el proyecto temporal instala Jison y `jison-lex`, genera
+  parsers CommonJS/ESM y los consume sin consultar el registro privado.
 
 La documentación usa los archivos generados solo como resultados de ejecución,
 no como fuentes JSDoc.
