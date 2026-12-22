@@ -25,6 +25,19 @@
  * The programmatic API is demonstrated by `examples/generate-calculator.cjs`.
  * It creates an executable parser with `Jison.Parser`, then uses
  * `Jison.Generator` to write CommonJS and ESM sources.
+ *
+ * The calculator can also be paired with standalone declarations:
+ *
+ * ```sh
+ * node ../lib/cli.js calculator.jison -m commonjs -o calculator.cjs --types
+ * node ../lib/cli.js calculator.jison -m es6 -o calculator.mjs --types
+ * npx tsx use-calculator.cts
+ * npx tsx use-calculator.mts
+ * ```
+ *
+ * These commands generate `calculator.d.cts` and `calculator.d.mts`.
+ * `use-calculator.cts` and `use-calculator.mts` show how to assert the
+ * result type explicitly; Jison does not infer it from grammar actions.
  */
 
 /**

@@ -119,6 +119,11 @@ infraestructura reproducible de generación y la salida local.
   - creación directa con `Jison.Parser`;
   - generación CommonJS con `generateCommonJSModule`;
   - generación ESM con `generateESModule`.
+- Documentados en la página de la calculadora los consumidores
+  `use-calculator.cts` y `use-calculator.mts`, junto con la generación de
+  `calculator.d.cts` y `calculator.d.mts`.
+- Los consumidores TypeScript CommonJS y ESM compilan con TypeScript mínimo y
+  actual y se ejecutan como ejemplos.
 
 La documentación usa los archivos generados solo como resultados de ejecución,
 no como fuentes JSDoc.
