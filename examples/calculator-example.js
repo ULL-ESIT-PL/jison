@@ -21,6 +21,10 @@
  *
  * The CommonJS module exports `parser`, `Parser`, `parse`, and `main`.
  * The ESM module exports only `parser`.
+ *
+ * The programmatic API is demonstrated by `examples/generate-calculator.cjs`.
+ * It creates an executable parser with `Jison.Parser`, then uses
+ * `Jison.Generator` to write CommonJS and ESM sources.
  */
 
 /**

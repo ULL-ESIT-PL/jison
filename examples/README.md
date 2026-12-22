@@ -55,6 +55,21 @@ The CommonJS `main` function accepts a file name or `-` for standard input:
 echo "2 + 3 * 4" | node calculator.cjs -
 ```
 
+### Programmatic API
+
+[`generate-calculator.cjs`](generate-calculator.cjs) demonstrates direct parsing
+and generation with `Jison.Parser` and `Jison.Generator`:
+
+```sh
+node generate-calculator.cjs
+# 14
+# Generated: .../calculator.cjs
+# Generated: .../calculator.mjs
+```
+
+The example loads `calculator.jison`, creates an executable parser directly,
+and writes a CommonJS and an ESM parser from separate generators.
+
 ### TypeScript declarations
 
 To keep declarations beside the generated JavaScript:

@@ -76,7 +76,7 @@ infraestructura reproducible de generación y la salida local.
 
 ### Fase 2. Comentarios JSDoc
 
-#### Estado inicial
+#### Estado
 
 - Añadidos comentarios JSDoc a `Jison.Generator`, `Jison.Parser` y los métodos
   públicos de generación del módulo LR.
@@ -115,9 +115,17 @@ infraestructura reproducible de generación y la salida local.
 - JSDoc genera una página `module-CalculatorExample.html`.
 - Los comandos CommonJS y ESM se han generado y ejecutado, ambos con resultado
   `14`.
+- Añadido `examples/generate-calculator.cjs` para demostrar:
+  - creación directa con `Jison.Parser`;
+  - generación CommonJS con `generateCommonJSModule`;
+  - generación ESM con `generateESModule`.
 
 La documentación usa los archivos generados solo como resultados de ejecución,
 no como fuentes JSDoc.
+
+También quedan cubiertos los consumidores TypeScript existentes y los ejemplos
+CommonJS/ESM de la calculadora. Por ello la fase 3 puede considerarse
+completa.
 
 #### Goals of this phase
 
