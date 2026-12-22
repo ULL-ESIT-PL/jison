@@ -1,0 +1,53 @@
+jsdoc.json
+  s_901e81a404062c::t_9e41a2ef55c6b6 1-21
+developers/docs/jsdoc.md
+  s_901e81a404062c::t_956df5148984a0 48-60
+package.json
+  s_901e81a404062c::t_9e41a2ef55c6b6 47,56-57
+docs/fonts/OpenSans-Bold-webfont.svg
+  s_901e81a404062c::t_05dd1672af7ef8 1-1830
+docs/fonts/OpenSans-BoldItalic-webfont.svg
+  s_901e81a404062c::t_5e6962af0701be 1-1830
+docs/fonts/OpenSans-Italic-webfont.svg
+  s_901e81a404062c::t_d3137e8f33e5b7 1-1830
+docs/fonts/OpenSans-Light-webfont.svg
+  s_901e81a404062c::t_2e588c1408deee 1-1831
+docs/fonts/OpenSans-LightItalic-webfont.svg
+  s_901e81a404062c::t_0667d4b1f91185 1-1835
+docs/fonts/OpenSans-Regular-webfont.svg
+  s_901e81a404062c::t_f960399b4f0693 1-1831
+docs/index.html
+  s_901e81a404062c::t_8f65984ffd4ef9 1-402
+docs/scripts/linenumber.js
+  s_901e81a404062c::t_518cc24282ae35 1-25
+docs/scripts/prettify/Apache-License-2.0.txt
+  s_901e81a404062c::t_1bd50f2463cafd 1-202
+docs/scripts/prettify/lang-css.js
+  s_901e81a404062c::t_5b02ade4055294 1-2
+docs/scripts/prettify/prettify.js
+  s_901e81a404062c::t_68b61617f65ce6 1-28
+docs/styles/jsdoc-default.css
+  s_901e81a404062c::t_ee90772f57fad8 1-358
+docs/styles/prettify-jsdoc.css
+  s_901e81a404062c::t_e9b50bcdc171c3 1-111
+docs/styles/prettify-tomorrow.css
+  s_901e81a404062c::t_bebbc476a65cd4 1-132
+package-lock.json
+  s_901e81a404062c::t_f01b51122aa759 25,35-84,527-564,950-976,992-1004,1047-1056,1153-1199,1220-1229,1236-1354,1365-1377,1455-1475
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fe6f335dba1032cbb5abac2ed73c18749d39795d",
+  "prompts": {},
+  "sessions": {
+    "s_901e81a404062c": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "47d4cab2-4780-4af2-a661-1933d5128afe",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
