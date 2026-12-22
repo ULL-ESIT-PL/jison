@@ -58,6 +58,7 @@ La referencia aún no contiene páginas de API detalladas hasta completar la fas
 de comentarios JSDoc. En esta fase se ha establecido únicamente la
 infraestructura reproducible de generación y la salida local.
 
+#### Goals of this phase
 - Añadir `jsdoc` como dependencia de desarrollo.
 - Crear `jsdoc.json` con:
   - `lib/jison.js`;
