@@ -190,7 +190,9 @@ completa.
 
 - `package.json` registra la URL pública de GitHub Pages como `homepage`.
 - El README principal y el README de ejemplos enlazan la documentación.
-- La portada JSDoc muestra la versión actual `0.9.0`.
+- La portada JSDoc toma automáticamente la versión de `package.json`: `npm run docs`
+  sustituye `{{VERSION}}` en una copia temporal de `docs/home.md`. `docs:check`
+  verifica la versión en el HTML generado.
 - `docs:check` audita enlaces relativos, rutas locales/privadas y la sintaxis
   de enlaces externos.
 - El despliegue automático está limitado a pushes a `master`.

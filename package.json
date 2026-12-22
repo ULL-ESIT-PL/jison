@@ -54,8 +54,8 @@
     "test": "node tests/all-tests.js",
     "test:types": "node tests/types/run.js",
     "test:consumer": "node tests/consumer/run.js",
-    "docs": "jsdoc -c jsdoc.json",
-    "docs:check": "npm run docs && node tests/docs/check-links.js",
+    "docs": "node scripts/generate-docs.js",
+    "docs:check": "node --test tests/docs/generate.test.js && npm run docs && node tests/docs/check-links.js",
     "docs:serve": "npx http-server ./docs -p 8080",
     "pub": "source .env && npm publish"
   },

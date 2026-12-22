@@ -10,7 +10,6 @@
   },
   "opts": {
     "destination": "./docs",
-    "readme": "./docs/home.md",
     "outputSourceFiles": true,
     "encoding": "utf8",
     "recurse": false,

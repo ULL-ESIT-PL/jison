@@ -60,9 +60,9 @@ if (!fs.existsSync(docs)) {
 }
 
 var packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-var homeMarkdown = fs.readFileSync(path.join(root, "docs", "home.md"), "utf8");
-if (!homeMarkdown.includes("Documentation version:** " + packageJson.version)) {
-    console.error("docs/home.md does not match package.json version " + packageJson.version);
+var homeHtml = fs.readFileSync(path.join(docs, "index.html"), "utf8");
+if (!homeHtml.includes("<strong>Documentation version:</strong> " + packageJson.version + "</p>")) {
+    console.error("docs/index.html does not match package.json version " + packageJson.version);
     process.exit(1);
 }
 
