@@ -10,7 +10,7 @@
   },
   "opts": {
     "destination": "./docs",
-    "readme": "./examples/README.md",
+    "readme": "./docs/home.md",
     "outputSourceFiles": true,
     "encoding": "utf8",
     "recurse": false,
