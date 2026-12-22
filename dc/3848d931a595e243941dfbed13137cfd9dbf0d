@@ -1,0 +1,37 @@
+examples/calculator-example.js
+  s_901e81a404062c::t_c66b8c331834a0 28-40
+examples/use-calculator.cts
+  s_901e81a404062c::t_37fc0ba103933c 3,6
+examples/use-calculator.mts
+  s_901e81a404062c::t_37fc0ba103933c 3
+developers/docs/jsdoc.md
+  s_901e81a404062c::t_7c72fbaaa1a35e 122-126
+docs/examples_calculator-example.js.html
+  s_901e81a404062c::t_379430d9f76eeb 56-68,111
+docs/index.html
+  s_901e81a404062c::t_d2127023fb6cc3 261
+docs/lib_cli.js.html
+  s_901e81a404062c::t_dc527f132d6a3d 345
+docs/lib_jison.js.html
+  s_901e81a404062c::t_17defd6b61d931 2088
+docs/module-CalculatorExample.html
+  s_901e81a404062c::t_8f08146d7b0ae1 56-65,295,537,573
+docs/module-Jison.html
+  s_901e81a404062c::t_b131763b12adf9 1094
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dc3848d931a595e243941dfbed13137cfd9dbf0d",
+  "prompts": {},
+  "sessions": {
+    "s_901e81a404062c": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "47d4cab2-4780-4af2-a661-1933d5128afe",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
