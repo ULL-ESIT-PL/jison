@@ -28,6 +28,6 @@ Open each implementation in the generated source view:
 
 Generated parsers support CommonJS and ESM:
 
-- CommonJS exports `parser`, `Parser`, `parse`, and `main`.
-- ESM exports only `parser`.
+- [CommonJS](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/README.md#commonjs-parser-with-parse) exports `parser`, `Parser`, `parse`, and `main`.
+- [ESM](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/README.md#esm-parser) exports only `parser`.
 - The [CLI](https://github.com/ULL-ESIT-PL/jison/blob/master/README.md#usage-full-cli-option-list) accepts `-o`, `-m`, `--types`, and `-` for stdin.
