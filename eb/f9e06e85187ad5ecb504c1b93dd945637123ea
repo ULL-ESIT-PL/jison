@@ -1,0 +1,14 @@
+developers/docs/jsdoc.md
+  h_a580421f60d2d7 61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ebf9e06e85187ad5ecb504c1b93dd945637123ea",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
