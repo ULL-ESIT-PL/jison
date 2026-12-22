@@ -1,0 +1,21 @@
+developers/docs/jsdoc.md
+  s_901e81a404062c::t_48820907cc3c57 131-132
+.github/workflows/test.yml
+  s_901e81a404062c::t_48820907cc3c57 33-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cb4ad29d7d68fcf6cb35e0b635a8c14afe54ae41",
+  "prompts": {},
+  "sessions": {
+    "s_901e81a404062c": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "47d4cab2-4780-4af2-a661-1933d5128afe",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
