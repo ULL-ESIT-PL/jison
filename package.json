@@ -55,8 +55,9 @@
     "test:types": "node tests/types/run.js",
     "test:consumer": "node tests/consumer/run.js",
     "docs": "jsdoc -c jsdoc.json",
+    "docs:check": "npm run docs && node tests/docs/check-links.js",
     "docs:serve": "npx http-server ./docs -p 8080",
     "pub": "source .env && npm publish"
   },
-  "homepage": "https://github.com/ULL-ESIT-PL/jison/blob/master/README.md"
+  "homepage": "https://ull-esit-pl.github.io/jison/"
 }

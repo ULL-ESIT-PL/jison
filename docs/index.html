@@ -63,7 +63,7 @@ node use-calculator.mjs
 # 14
 </code></pre>
 <p>The generated ESM exports <code>{ parser }</code>; see
-<a href="use-calculator.mjs"><code>use-calculator.mjs</code></a>. Most parsers return their
+<a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/use-calculator.mjs"><code>use-calculator.mjs</code></a>. Most parsers return their
 result rather than printing it. The calculator grammar prints the result as
 part of its semantic action.</p>
 <h3>CommonJS parser with <code>parse</code></h3>
@@ -73,7 +73,7 @@ function:</p>
 node use-calculator.cjs &quot;2 + 3 * 4&quot;
 # 14
 </code></pre>
-<p><a href="use-calculator.cjs"><code>use-calculator.cjs</code></a> demonstrates <code>parse</code>,
+<p><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/use-calculator.cjs"><code>use-calculator.cjs</code></a> demonstrates <code>parse</code>,
 <code>parser</code>, <code>Parser</code>, <code>main</code>, and direct execution. The generated
 CommonJS module exposes <code>parse</code>, <code>parser</code>, <code>Parser</code>, and <code>main</code>; the
 ESM module exposes only <code>parser</code>.</p>
@@ -81,7 +81,7 @@ ESM module exposes only <code>parser</code>.</p>
 <pre class="prettyprint source lang-sh"><code>echo &quot;2 + 3 * 4&quot; | node calculator.cjs -
 </code></pre>
 <h3>Programmatic API</h3>
-<p><a href="generate-calculator.cjs"><code>generate-calculator.cjs</code></a> demonstrates direct parsing
+<p><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/generate-calculator.cjs"><code>generate-calculator.cjs</code></a> demonstrates direct parsing
 and generation with <code>Jison.Parser</code> and <code>Jison.Generator</code>:</p>
 <pre class="prettyprint source lang-sh"><code>node generate-calculator.cjs
 # 14
@@ -99,8 +99,8 @@ node ../lib/cli.js calculator.jison -m es6 -o calculator.mjs --types
 The declarations describe the runtime exports without inferring grammar
 actions or external lexers.</p>
 <p>Executable TypeScript consumer samples are provided in
-<a href="use-calculator.cts"><code>use-calculator.cts</code></a> and
-<a href="use-calculator.mts"><code>use-calculator.mts</code></a>.</p>
+<a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/use-calculator.cts"><code>use-calculator.cts</code></a> and
+<a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/use-calculator.mts"><code>use-calculator.mts</code></a>.</p>
 <h3>Independent consumer</h3>
 <p>The repository also includes a temporary-project smoke test:</p>
 <pre class="prettyprint source lang-sh"><code>npm run test:consumer
@@ -118,7 +118,7 @@ standalone parser declarations without keeping Jison in that second project.</p>
 <h3>Typed parser with <code>yy</code> and extra parameters</h3>
 <p>A TypeScript consumer can assert the result,
 <code>yy</code>, and extra <code>parse</code> parameters explicitly.</p>
-<p>The <a href="typed-parser.json"><code>typed-parser.json</code></a> example demonstrates all three
+<p>The <a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/typed-parser.json"><code>typed-parser.json</code></a> example demonstrates all three
 assertions. It defines <code>yy.prefix</code> and a required <code>suffix</code> parse parameter:</p>
 <pre class="prettyprint source lang-typescript"><code>interface ExampleYY {
     prefix: string;
@@ -156,96 +156,96 @@ node -e &quot;console.log(JSON.stringify(require('./classy-parser.cjs').parse('m
 </thead>
 <tbody>
 <tr>
-<td><a href="basic.jison"><code>basic.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/basic.jison"><code>basic.jison</code></a></td>
 <td>Minimal arithmetic grammar for <code>ZERO</code> and <code>PLUS</code> tokens; no lexer is included. Supply a lexer to parse input.</td>
 </tr>
 <tr>
-<td><a href="basic_lex.jison"><code>basic_lex.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/basic_lex.jison"><code>basic_lex.jison</code></a></td>
 <td>Addition of natural numbers with an embedded lexer. Generate it as above and try <code>1 + 2</code>; successful recognition returns <code>true</code>.</td>
 </tr>
 <tr>
-<td><a href="basic2.jison"><code>basic2.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/basic2.jison"><code>basic2.jison</code></a></td>
 <td>Minimal nullable grammar for zero or more <code>x</code> tokens, without a lexer. Supply a lexer before parsing.</td>
 </tr>
 <tr>
-<td><a href="basic2_lex.jison"><code>basic2_lex.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/basic2_lex.jison"><code>basic2_lex.jison</code></a></td>
 <td>The nullable grammar with an embedded lexer. Try an empty string or <code>x x</code>.</td>
 </tr>
 <tr>
-<td><a href="calculator.jison"><code>calculator.jison</code></a></td>
-<td>Calculator with precedence, arithmetic operators and functions such as factorial. Generate it with the option <code>-m es6</code> and try the program <a href="use-calculator.mjs">use-calculator.mjs</a> with <code>2 + 3 * 4</code>.</td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/calculator.jison"><code>calculator.jison</code></a></td>
+<td>Calculator with precedence, arithmetic operators and functions such as factorial. Generate it with the option <code>-m es6</code> and try the program <a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/use-calculator.mjs">use-calculator.mjs</a> with <code>2 + 3 * 4</code>.</td>
 </tr>
 <tr>
-<td><a href="calculator.json"><code>calculator.json</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/calculator.json"><code>calculator.json</code></a></td>
 <td>Calculator grammar expressed in JSON5, including comments. Generate it with <code>node ../lib/cli.js calculator.json -o calculator-json.cjs</code> and call <code>parse('2 + 3')</code>; it returns <code>5</code>.</td>
 </tr>
 <tr>
-<td><a href="precedence.jison"><code>precedence.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/precedence.jison"><code>precedence.jison</code></a></td>
 <td>Natural-number expressions that return an array AST, demonstrating precedence and associativity. See the first example above.</td>
 </tr>
 <tr>
-<td><a href="lambdacalc.jison"><code>lambdacalc.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/lambdacalc.jison"><code>lambdacalc.jison</code></a></td>
 <td>Lambda calculus expressions, using <code>^</code> or <code>λ</code> for abstraction. Generate it and parse <code>^x.x</code> to obtain <code>[&quot;LambdaExpr&quot;,&quot;x&quot;,[&quot;VarExpr&quot;,&quot;x&quot;]]</code>.</td>
 </tr>
 <tr>
-<td><a href="phraser.jison"><code>phraser.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/phraser.jison"><code>phraser.jison</code></a></td>
 <td>Separates HTML tags, words and other characters, with optional lexer handlers; by default it returns the reconstructed input. Generate it and parse <code>&lt;b&gt;Hello&lt;/b&gt;</code>.</td>
 </tr>
 <tr>
-<td><a href="classy.jison"><code>classy.jison</code></a></td>
-<td>ClassyLang syntax recognizer for classes, methods and expressions. Pair it with <a href="classy.jisonlex"><code>classy.jisonlex</code></a>, as above; successful recognition returns <code>true</code>.</td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/classy.jison"><code>classy.jison</code></a></td>
+<td>ClassyLang syntax recognizer for classes, methods and expressions. Pair it with <a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/classy.jisonlex"><code>classy.jisonlex</code></a>, as above; successful recognition returns <code>true</code>.</td>
 </tr>
 <tr>
-<td><a href="classy_ast.jison"><code>classy_ast.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/classy_ast.jison"><code>classy_ast.jison</code></a></td>
 <td>ClassyLang grammar with semantic actions that return an AST. Use it with <code>classy.jisonlex</code> as shown above.</td>
 </tr>
 <tr>
-<td><a href="nv_classy_ast.jison"><code>nv_classy_ast.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/nv_classy_ast.jison"><code>nv_classy_ast.jison</code></a></td>
 <td>ClassyLang AST variant demonstrating named semantic values and aliases. Use it with <code>classy.jisonlex</code>; it also prints the AST.</td>
 </tr>
 <tr>
-<td><a href="dism.jison"><code>dism.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/dism.jison"><code>dism.jison</code></a></td>
 <td>Grammar for a small assembly-like instruction language, including labels and an empty instruction list. It has no lexer; supply one matching its tokens.</td>
 </tr>
 <tr>
-<td><a href="dism_lr0.jison"><code>dism_lr0.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/dism_lr0.jison"><code>dism_lr0.jison</code></a></td>
 <td>Left-recursive, non-empty instruction-list variant of the DISM grammar. It also needs a lexer.</td>
 </tr>
 <tr>
-<td><a href="reduce_conflict.jison"><code>reduce_conflict.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/reduce_conflict.jison"><code>reduce_conflict.jison</code></a></td>
 <td>Grammar illustrating a reduce/reduce conflict with LALR; LR(1) distinguishes the contexts. It has no lexer and is useful for studying parser generation and conflicts.</td>
 </tr>
 <tr>
-<td><a href="semwhitespace.jison"><code>semwhitespace.jison</code></a></td>
-<td>Indentation-sensitive statements using <code>INDENT</code>/<code>DEDENT</code> and a token stack. Pass <a href="semwhitespace_lex.jison"><code>semwhitespace_lex.jison</code></a> as the lexer file; the parser prints an AST. <a href="semwhitespace_ex.src"><code>semwhitespace_ex.src</code></a> intentionally contains indentation errors.</td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace.jison"><code>semwhitespace.jison</code></a></td>
+<td>Indentation-sensitive statements using <code>INDENT</code>/<code>DEDENT</code> and a token stack. Pass <a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_lex.jison"><code>semwhitespace_lex.jison</code></a> as the lexer file; the parser prints an AST. <a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_ex.src"><code>semwhitespace_ex.src</code></a> intentionally contains indentation errors.</td>
 </tr>
 <tr>
-<td><a href="ansic.jison"><code>ansic.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/ansic.jison"><code>ansic.jison</code></a></td>
 <td>ANSI C syntax grammar. Generate it to study its parser, or supply a compatible C lexer to parse source code.</td>
 </tr>
 <tr>
-<td><a href="jscore.jison"><code>jscore.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/jscore.jison"><code>jscore.jison</code></a></td>
 <td>JavaScript grammar derived from JavaScriptCore. Generate it to study the grammar, or supply a compatible lexer; it is not a standalone JavaScript parser.</td>
 </tr>
 <tr>
-<td><a href="tikiwikiparser.jison"><code>tikiwikiparser.jison</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/tikiwikiparser.jison"><code>tikiwikiparser.jison</code></a></td>
 <td>Tiki Wiki markup grammar with an embedded lexer. Its actions depend on an external <code>parserlib</code> that must be provided by the surrounding application.</td>
 </tr>
 <tr>
-<td><a href="inherited.y"><code>inherited.y</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/inherited.y"><code>inherited.y</code></a></td>
 <td>Declaration grammar demonstrating inherited semantic values with <code>$0</code> and <code>$-1</code>. Generate it and parse <code>global integer a,b</code> to print the inherited class and type.</td>
 </tr>
 <tr>
-<td><a href="json.js"><code>json.js</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/json.js"><code>json.js</code></a></td>
 <td>JavaScript definition of a JSON recognition grammar. Run <code>node json.js &gt; jsoncheck.cjs</code>, then call <code>require('./jsoncheck.cjs').parse(input)</code>.</td>
 </tr>
 <tr>
-<td><a href="json_ast.js"><code>json_ast.js</code></a></td>
+<td><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/json_ast.js"><code>json_ast.js</code></a></td>
 <td>JSON grammar with actions that build JavaScript values. Run <code>node json_ast.js &gt; jsonparse.cjs</code>, then call <code>require('./jsonparse.cjs').parse(input)</code>.</td>
 </tr>
 </tbody>
 </table>
-<p><a href="classy_test.src"><code>classy_test.src</code></a> is an additional ClassyLang input.
+<p><a href="https://github.com/ULL-ESIT-PL/jison/blob/master/examples/classy_test.src"><code>classy_test.src</code></a> is an additional ClassyLang input.
 Generated parsers are ordinary files; remove them when they are no longer
 needed. See the <a href="../README.md">main README</a> for the complete CLI and API
 documentation.</p></article>
@@ -265,7 +265,7 @@ documentation.</p></article>
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Tue Dec 22 2026 10:18:10 GMT+0000 (Western European Standard Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Tue Dec 22 2026 10:50:18 GMT+0000 (Western European Standard Time)
 </footer>
 
 <script> prettyPrint(); </script>

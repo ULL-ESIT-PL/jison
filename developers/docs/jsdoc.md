@@ -157,6 +157,21 @@ completa.
 
 ### Fase 4. Integración de CI
 
+#### Estado
+
+- El workflow ejecuta `npm run docs:check` en un job independiente de Node 24.
+- El job utiliza `npm ci` y la autenticación de GitHub Packages.
+- Se sube `docs/` mediante `actions/upload-pages-artifact`.
+- La auditoría falla ante enlaces relativos rotos en el HTML generado.
+- Los enlaces a archivos de `examples/` se han convertido en enlaces absolutos
+  al repositorio para que funcionen también fuera del árbol local.
+- Activado `deploy-pages` automático desde los pushes a `jsdoc`, `master` o
+  `main`, después de que pasen tests y `docs:check`.
+- Al integrar `jsdoc` en la rama principal, puede retirarse `jsdoc` de la
+  condición de despliegue.
+
+#### Goals of this phase
+
 - Añadir una ejecución `npm run docs` a la matriz o a un job independiente.
 - Publicar el directorio `docs` como artefacto y comprobar que contiene:
   - `index.html`;
