@@ -51,7 +51,7 @@ pública.
 - Añadido `jsdoc.json`, siguiendo el patrón de `jison-lex`.
 - Añadidos los scripts `docs` y `docs:serve`.
 - `lib/jison.js` y `lib/cli.js` quedan incluidos como fuentes iniciales.
-- `docs/` usa `README.md` como portada y excluye `node_modules` y pruebas.
+- `docs/` usa `docs/home.md` como portada y excluye `node_modules` y pruebas.
 - Validado localmente: `npm run docs` genera `docs/index.html` sin errores.
 
 La referencia aún no contiene páginas de API detalladas hasta completar la fase
@@ -108,8 +108,8 @@ infraestructura reproducible de generación y la salida local.
 #### Estado inicial
 
 - Añadido `examples/calculator-example.js` como módulo JSDoc documentado.
-- La portada JSDoc usa `examples/README.md`, donde ya están los ejemplos
-  ejecutables.
+- La portada JSDoc usa `docs/home.md`, que resume el proyecto y enlaza README,
+  API y ejemplos ejecutables.
 - La calculadora se usa como ejemplo principal para CommonJS, ESM, archivo y
   stdin.
 - JSDoc genera una página `module-CalculatorExample.html`.
@@ -165,10 +165,8 @@ completa.
 - La auditoría falla ante enlaces relativos rotos en el HTML generado.
 - Los enlaces a archivos de `examples/` se han convertido en enlaces absolutos
   al repositorio para que funcionen también fuera del árbol local.
-- Activado `deploy-pages` automático desde los pushes a `jsdoc`, `master` o
-  `main`, después de que pasen tests y `docs:check`.
-- Al integrar `jsdoc` en la rama principal, puede retirarse `jsdoc` de la
-  condición de despliegue.
+- Activado `deploy-pages` automático desde los pushes a `master`, después de
+  que pasen tests y `docs:check`.
 
 #### Goals of this phase
 
@@ -187,6 +185,16 @@ completa.
 - Mantener GitHub Packages como autenticación independiente de Pages.
 
 ### Fase 5. Entrega
+
+#### Estado
+
+- `package.json` registra la URL pública de GitHub Pages como `homepage`.
+- El README principal y el README de ejemplos enlazan la documentación.
+- La portada JSDoc muestra la versión actual `0.9.0`.
+- `docs:check` audita enlaces relativos, rutas locales/privadas y la sintaxis
+  de enlaces externos.
+- El despliegue automático está limitado a pushes a `master`.
+- No se mantienen versiones históricas de documentación en esta etapa.
 
 - Publicar la documentación en una URL explícita y registrarla en:
   - `package.json` mediante `homepage`;

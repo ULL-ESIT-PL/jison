@@ -1,5 +1,7 @@
 # Jison
 
+**Documentation version:** 0.9.0
+
 Jison generates JavaScript parsers from context-free grammars and provides
 both a CLI and a programmatic API.
 

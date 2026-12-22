@@ -57,7 +57,7 @@ jobs:
         with:
           path: docs/
   deploy-pages:
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/jsdoc' || github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     needs: docs
     runs-on: ubuntu-latest
     permissions:
