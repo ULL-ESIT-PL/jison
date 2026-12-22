@@ -30,4 +30,4 @@ Generated parsers support CommonJS and ESM:
 
 - CommonJS exports `parser`, `Parser`, `parse`, and `main`.
 - ESM exports only `parser`.
-- The CLI accepts `-o`, `-m`, `--types`, and `-` for stdin.
+- The [CLI](https://github.com/ULL-ESIT-PL/jison/blob/master/README.md#usage-full-cli-option-list) accepts `-o`, `-m`, `--types`, and `-` for stdin.
