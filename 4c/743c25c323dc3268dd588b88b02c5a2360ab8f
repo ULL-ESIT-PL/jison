@@ -1,0 +1,43 @@
+.github/workflows/test.yml
+  s_901e81a404062c::t_4c7ff3164b1384 60
+examples/README.md
+  s_901e81a404062c::t_4c7ff3164b1384 3-5
+tests/docs/check-links.js
+  s_901e81a404062c::t_1a3670869963ea 8,26-37,82
+  s_901e81a404062c::t_1ebada3cfc7138 62-68
+  s_901e81a404062c::t_4c7ff3164b1384 7,41-47,71,76-77
+  s_901e81a404062c::t_5a535681a7064e 78
+developers/docs/jsdoc.md
+  s_901e81a404062c::t_1ebada3cfc7138 54,111-112,168-169
+  s_901e81a404062c::t_1a3670869963ea 189-198
+docs/home.md
+  s_901e81a404062c::t_4c7ff3164b1384 3-4
+docs/examples_calculator-example.js.html
+  s_901e81a404062c::t_119a8f195104dd 117
+docs/index.html
+  s_901e81a404062c::t_98fb68523c53bc 47,91
+docs/lib_cli.js.html
+  s_901e81a404062c::t_b314d4b98d6e13 345
+docs/lib_jison.js.html
+  s_901e81a404062c::t_2121fee7ac7891 2088
+docs/module-CalculatorExample.html
+  s_901e81a404062c::t_ea17f694c5812e 576
+docs/module-Jison.html
+  s_901e81a404062c::t_b1d49570a9111d 1094
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4c743c25c323dc3268dd588b88b02c5a2360ab8f",
+  "prompts": {},
+  "sessions": {
+    "s_901e81a404062c": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "47d4cab2-4780-4af2-a661-1933d5128afe",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
