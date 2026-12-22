@@ -1,0 +1,25 @@
+docs/examples_calculator-example.js.html
+  s_901e81a404062c::t_0fb924277f4a17 1-100
+docs/lib_cli.js.html
+  s_901e81a404062c::t_2388b9b054dfb4 1-351
+docs/lib_jison.js.html
+  s_901e81a404062c::t_ecf6bc7cafb3a0 1-2094
+docs/module-CalculatorExample.html
+  s_901e81a404062c::t_bb70ea1fe4a6e5 1-567
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bf91e881c8b1c628cc33fafcdd8efc490ed65e55",
+  "prompts": {},
+  "sessions": {
+    "s_901e81a404062c": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "47d4cab2-4780-4af2-a661-1933d5128afe",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
