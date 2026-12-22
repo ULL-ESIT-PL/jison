@@ -119,6 +119,8 @@ infraestructura reproducible de generación y la salida local.
 La documentación usa los archivos generados solo como resultados de ejecución,
 no como fuentes JSDoc.
 
+#### Goals of this phase
+
 - Mantener como ejemplo principal la calculadora:
   - código `.jison`;
   - generación CommonJS;
