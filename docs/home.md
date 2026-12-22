@@ -16,13 +16,13 @@ both a CLI and a programmatic API.
 
 ## Public API
 
-Use the navigation for package modules and functions:
+Open each implementation in the generated source view:
 
-- `Jison.Parser`: creates an executable parser from a grammar.
-- `Jison.Generator`: builds parser tables and generates CommonJS, ESM, AMD or
+- [`Jison.Parser`](lib_jison.js.html): creates an executable parser from a grammar.
+- [`Jison.Generator`](lib_jison.js.html): builds parser tables and generates CommonJS, ESM, AMD or
   plain JavaScript output.
-- `generateTypes`: generates standalone TypeScript declarations.
-- `cli.main`: programmatic entry point for command-line generation.
+- [`generateTypes`](lib_jison.js.html): generates standalone TypeScript declarations.
+- [`cli.main`](lib_cli.js.html): programmatic entry point for command-line generation.
 
 ## Formats
 
