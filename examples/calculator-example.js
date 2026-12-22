@@ -1,0 +1,49 @@
+/**
+ * @module CalculatorExample
+ * @description
+ * Complete calculator example based on `examples/calculator.jison`.
+ *
+ * Generate and run the parser from the `examples` directory:
+ *
+ * ```sh
+ * node ../lib/cli.js calculator.jison -o calculator.cjs
+ * echo "2 + 3 * 4" | node calculator.cjs -
+ * # 14
+ * ```
+ *
+ * To generate an ESM parser:
+ *
+ * ```sh
+ * node ../lib/cli.js calculator.jison -m es6 -o calculator.mjs
+ * node use-calculator.mjs "2 + 3 * 4"
+ * # 14
+ * ```
+ *
+ * The CommonJS module exports `parser`, `Parser`, `parse`, and `main`.
+ * The ESM module exports only `parser`.
+ */
+
+/**
+ * Represents the CommonJS exports of a generated calculator parser.
+ * @typedef {Object} CalculatorCommonJSModule
+ * @property {Object} parser Parser instance.
+ * @property {Function} Parser Constructor for another parser instance.
+ * @property {function(string, ...unknown): unknown} parse Parse an expression.
+ * @property {function(Array<string>): unknown} main Execute against a file or stdin (`-`).
+ */
+
+/**
+ * Parses a calculator expression from the generated CommonJS module.
+ * @param {string} expression Expression to evaluate.
+ * @param {CalculatorCommonJSModule} generated Generated CommonJS module.
+ * @returns {unknown} Parser result.
+ * @example
+ * const generated = require("./calculator.cjs");
+ * const result = parseCalculator("2 + 3 * 4", generated);
+ * console.log(result);
+ */
+function parseCalculator(expression, generated) {
+    return generated.parse(expression);
+}
+
+module.exports = { parseCalculator };

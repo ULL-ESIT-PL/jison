@@ -2,14 +2,15 @@
   "source": {
     "include": [
       "lib/jison.js",
-      "lib/cli.js"
+      "lib/cli.js",
+      "examples/calculator-example.js"
     ],
     "includePattern": ".+\\.js(doc|on)?$",
     "excludePattern": "(^|/)node_modules/|tests/"
   },
   "opts": {
     "destination": "./docs",
-    "readme": "./README.md",
+    "readme": "./examples/README.md",
     "outputSourceFiles": true,
     "encoding": "utf8",
     "recurse": false,
