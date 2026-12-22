@@ -128,6 +128,8 @@ infraestructura reproducible de generación y la salida local.
   temporal instalado desde tarballs, incluyendo parsers autónomos sin Jison.
   Validado: el proyecto temporal instala Jison y `jison-lex`, genera
   parsers CommonJS/ESM y los consume sin consultar el registro privado.
+- Integrado `npm run test:consumer` en la matriz de CI después de instalar las
+  dependencias y ejecutar las pruebas de tipos.
 
 La documentación usa los archivos generados solo como resultados de ejecución,
 no como fuentes JSDoc.
