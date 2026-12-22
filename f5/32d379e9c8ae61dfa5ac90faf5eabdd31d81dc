@@ -1,0 +1,14 @@
+docs/home.md
+  h_a580421f60d2d7 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f532d379e9c8ae61dfa5ac90faf5eabdd31d81dc",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
