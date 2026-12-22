@@ -45,6 +45,19 @@ pública.
 
 ### Fase 1. Configuración
 
+#### Estado
+
+- Añadida la dependencia de desarrollo `jsdoc`.
+- Añadido `jsdoc.json`, siguiendo el patrón de `jison-lex`.
+- Añadidos los scripts `docs` y `docs:serve`.
+- `lib/jison.js` y `lib/cli.js` quedan incluidos como fuentes iniciales.
+- `docs/` usa `README.md` como portada y excluye `node_modules` y pruebas.
+- Validado localmente: `npm run docs` genera `docs/index.html` sin errores.
+
+La referencia aún no contiene páginas de API detalladas hasta completar la fase
+de comentarios JSDoc. En esta fase se ha establecido únicamente la
+infraestructura reproducible de generación y la salida local.
+
 - Añadir `jsdoc` como dependencia de desarrollo.
 - Crear `jsdoc.json` con:
   - `lib/jison.js`;

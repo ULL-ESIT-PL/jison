@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Home</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Home</h1>
+
+    
+
+
+
+    
+
+
+    <h3> </h3>
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+    <section>
+        <article><h1>Jison</h1>
+<h2>An API for creating parsers in JavaScript</h2>
+<p>Jison generates bottom-up parsers in JavaScript. Its API is similar to <a href="https://www.gnu.org/software/bison/manual/bison.html">Bison</a>'s, hence the name. It supports many of Bison's major features, plus some of its own. If you are new to parser generators such as Bison, and Context-free Grammars in general, a <a href="https://www.gnu.org/software/bison/manual/bison.html#Language-and-Grammar">good introduction</a> is found in the <a href="https://www.gnu.org/software/bison/manual/bison.html">Bison manual</a>. If you already know Bison, Jison should be easy to pickup.</p>
+<p>Briefly, Jison takes a JSON encoded grammar or Bison style grammar and outputs a JavaScript file capable of parsing the language described by that grammar. You can then use the generated script to parse inputs and accept, reject, or perform actions based on the input.</p>
+<h2>Goals of @ull-esit-pl/jison</h2>
+<p>The original version of Jison can be found at https://github.com/zaach/jison. Its last release dates back to 2017.
+Other versions exist, such as the one found at https://github.com/AlaSQL/jisons,
+which is distributed as an npm package under the name
+https://www.npmjs.com/package/jisons. Its only and final release is over 7 years old.
+This fork has been created as an effort to keep Jison updated to the latest JS standards and features.</p>
+<h2>Installation</h2>
+<p>@ull-esit-pl/jison requires Node.js <code>^20.19.0</code>, <code>^22.13.0</code>, or <code>&gt;=24</code>. Node.js 24 is a
+supported choice.</p>
+<h3>Installing from GitHub repository</h3>
+<p>The easiest way to install @ull-esit-pl/jison from the GitHub repository using <a href="https://docs.npmjs.com/">npm</a>:</p>
+<pre class="prettyprint source"><code>npm install  https://github.com/ULL-ESIT-PL/jison.git
+</code></pre>
+<h3>Installing from GitHub Registry</h3>
+<p>Alternatively, <a href="https://github.com/ULL-ESIT-PL/jison">@ull-esit-pl/jison</a> is allocated in the GitHub Registry and can be installed for <a href="https://nodejs.org/docs/latest/api/">Node</a> using <a href="https://docs.npmjs.com/"><code>npm</code></a> configuring first these two steps:</p>
+<ol>
+<li>
+<p>Set up your npm registry to point to associate the <code>@ull-esit-pl</code> scope with the GitHub Registry via a <code>.npmrc</code> file in your project root or in your home directory <code>~/.npmrc</code>:</p>
+<pre class="prettyprint source lang-console"><code>➜  jison git:(master) cat .npmrc
+</code></pre>
+<pre class="prettyprint source lang-ini"><code># Configure npm to use GitHub Packages for @ull-esit-pl scope
+@ull-esit-pl:registry=https://npm.pkg.github.com
+# See the .env file for the actual token value
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+</code></pre>
+</li>
+<li>
+<p>Set up the environment variable <code>NODE_AUTH_TOKEN</code> with the appropriate token created at GitHub (https://github.com/setttings/tokens). Set the token with at least the <code>read:packages</code> scope to be able to install the package, and with the <code>write:packages</code> scope if you want to publish new versions of your packages.</p>
+</li>
+</ol>
+<p>Then you can install <code>@ull-esit-pl/jison</code> with the usual command:</p>
+<pre class="prettyprint source"><code>    npm install @ull-esit-pl/jison 
+</code></pre>
+<h2>Usage: Full cli option list</h2>
+<pre><code>Usage: jison [file] [lexfile] [options]
+
+Arguments:
+file                      file containing a grammar (omit or use &quot;-&quot; for stdin)
+lexfile                   file containing a lexical grammar
+
+Options:
+-V, --version             output the version number
+-j, --json                force jison to expect a grammar in JSON format
+-o, --outfile &lt;FILE&gt;      Filename and base module name of the generated parser
+-t, --debug               Debug mode
+-m, --module-type &lt;TYPE&gt;  The type of module to generate (commonjs, amd, js, es6, esm)
+                            (default: &quot;commonjs&quot;)
+-p, --parser-type &lt;TYPE&gt;  The type of algorithm to use for the parser (lr0, slr, lalr, lr)
+                            (default: &quot;lalr&quot;)
+--types                   Generate a TypeScript declaration alongside the parser (requires
+                            -o)
+-h, --help                display help for command
+</code></pre>
+<h2>Usage from the command line</h2>
+<p>Clone the github repository for examples:</p>
+<pre><code>git clone https://github.com/ULL-ESIT-PL/jison.git
+cd jison/examples
+</code></pre>
+<p>Now you're ready to generate some parsers (see <a href="examples/calculator.jison">examples/calculator.jison</a>):</p>
+<pre><code>jison calculator.jison
+</code></pre>
+<p>This will generate a CommonJS module named<code>calculator.js</code> in your current working directory containing the generated parser. Jison provides a simple <code>main</code> to test
+the parser from the command line. You can run it like this:</p>
+<pre><code>echo &quot;2^32 / 1024&quot; &gt; testcalc
+node calculator.js testcalc
+</code></pre>
+<p>or simpler:</p>
+<pre><code>echo &quot;2^32 / 1024&quot; | node calculator.js -
+</code></pre>
+<p>This will print out <code>4194304</code>.</p>
+<p>The CLI reads the grammar from standard input when the file argument is
+omitted or is <code>-</code>:</p>
+<pre class="prettyprint source lang-sh"><code>cat calculator.jison | jison -
+jison &lt; calculator.jison
+</code></pre>
+<p>When stdin is an interactive terminal, the CLI writes a short notice to stderr
+that it is waiting for grammar input.</p>
+<p>Here is an example of a full pipe testing the parser generated from <code>calculator.jison</code>:</p>
+<pre class="prettyprint source lang-sh"><code>cat calculator.jison | jison - -o /tmp/calculator.cjs && echo &quot;2+3&quot; | node /tmp/calculator.cjs -
+</code></pre>
+<h2>Usage from a CommonJS module</h2>
+<p>You can generate parsers programatically from JavaScript as well. Assuming Jison is in your commonjs environment's load path (see file <a href="examples/mygenerator.cjs">/examples/mygenerator.cjs</a>):</p>
+<pre class="prettyprint source lang-javascript"><code>var Jison = require(&quot;@ull-esit-pl/jison&quot;);
+
+// a grammar in JSON
+var grammar = {
+    &quot;lex&quot;: {
+        &quot;rules&quot;: [
+           [&quot;\\s+&quot;, &quot;/* skip whitespace */&quot;],
+           [&quot;[a-f0-9]+&quot;, &quot;return 'HEX';&quot;]
+        ]
+    },
+
+    &quot;bnf&quot;: {
+        &quot;hex_strings&quot; :[ &quot;hex_strings HEX&quot;,
+                         &quot;HEX&quot; ]
+    }
+};
+
+// `grammar` can also be a string that uses jison's grammar format
+var parser;
+try {
+    parser = new Jison.Parser(grammar);
+} catch (error) {
+    console.error(error.message); // &quot;Failed to apply error recovery transformation&quot;
+    console.error(error.cause);   // Original Espree, Escodegen or transformation error
+    process.exitCode = 1;
+}
+
+if (parser) {
+    // generate source, ready to be written to disk
+    var parserSource = parser.generate();
+
+    // you can also use the parser directly from memory
+
+    // returns true
+    parser.parse(&quot;adfe34bc e82a&quot;);
+
+    // throws lexical error
+    parser.parse(&quot;adfe34bc zxg&quot;);
+}
+</code></pre>
+<p>If an internal parser-code transformation fails, parser creation or source
+generation throws an error identifying the transformation. The original
+error is available as <code>error.cause</code>; Jison does not silently generate a
+parser without the requested transformation.</p>
+<p>Generated CommonJS parsers expose <code>main(args)</code>. Pass a file name to parse
+that file, or pass <code>-</code> to read the input from standard input:</p>
+<pre class="prettyprint source lang-sh"><code>echo &quot;x&quot; | node parser.cjs -
+</code></pre>
+<p>Calling <code>main</code> without a file argument retains the existing usage error.</p>
+<h2>TypeScript API</h2>
+<p>The package includes declarations for its CommonJS generator API. They have
+been tested with TypeScript 5.0.4 and 7.0.2. Use a package version containing
+these declarations; older published versions may not include them.</p>
+<p>In a CommonJS TypeScript file (<code>.cts</code>), use:</p>
+<pre class="prettyprint source lang-typescript"><code>import Jison = require(&quot;@ull-esit-pl/jison&quot;);
+</code></pre>
+<p>In an ESM TypeScript file (<code>.mts</code>), use the default import:</p>
+<pre class="prettyprint source lang-typescript"><code>import Jison from &quot;@ull-esit-pl/jison&quot;;
+
+const parser = new Jison.Parser&lt;string, { prefix: string }, [suffix: string]>({
+    lex: { rules: [[&quot;x&quot;, &quot;return 'x';&quot;]] },
+    bnf: { S: [[&quot;x&quot;, &quot;return yy.prefix + suffix;&quot;]] },
+    parseParams: [&quot;suffix&quot;]
+});
+parser.yy.prefix = &quot;hello&quot;;
+const result: string | boolean = parser.parse(&quot;x&quot;, &quot;!&quot;);
+</code></pre>
+<p>The package itself remains CommonJS. Node does not expose <code>Parser</code> and
+<code>Generator</code> as named ESM exports; use <code>Jison.Parser</code> and <code>Jison.Generator</code>
+through the default import, even if TypeScript accepts a named import.
+The first parser type parameter describes a semantic-action result, the
+second describes <code>yy</code>, and the third is the tuple of extra <code>parse</code> arguments.
+These are assertions by the caller: Jison does not infer or check types
+inside action strings. By default, <code>parse</code> returns <code>unknown</code>; even with an
+explicit result type, acceptance and <code>YYABORT</code> can return booleans. A lexer
+can be supplied in the grammar or assigned to <code>parser.lexer</code>; an external
+lexer only needs the structural interface, not a <code>jison-lex</code> instance.
+Its optional <code>options</code> may contain custom properties; <code>ranges</code>, when
+present, is a boolean. This also applies to generated parser declarations.
+The package declarations cover the API, not generated parser files.</p>
+<p><code>parser.yy</code> may be only partially initialized when the parser passes a copy
+to the lexer. A custom lexer's <code>setInput</code> must accept that partial context.
+For a typed <code>jison-lex</code> instance, use a partial context as well, for example
+<code>new RegExpLexer&lt;string, Partial&lt;{ prefix: string }&gt;&gt;(lexGrammar)</code>.
+The caller must initialize any properties required by its lexer or actions.
+In <code>parser.yy.parseError</code>, a <code>null</code> token identifies a built-in lexical
+error, which has no <code>expected</code> or <code>recoverable</code> fields. Syntactic errors
+provide <code>expected</code>, but <code>recoverable</code> may be absent.</p>
+<p>For a grammar stored in a variable, <code>satisfies</code> provides contextual typing
+for production and lexer-rule tuples without widening its options:</p>
+<pre class="prettyprint source lang-typescript"><code>const grammar = {
+    lex: { rules: [[&quot;x&quot;, &quot;return 'x';&quot;]] },
+    bnf: { S: [[&quot;x&quot;, &quot;return $1;&quot;]] }
+} satisfies Jison.Grammar;
+const generator = new Jison.Generator(grammar);
+const source = generator.generate();
+</code></pre>
+<p>An unannotated variable can infer these tuples as <code>string[][]</code>. If a variable
+is instead annotated as <code>Jison.Grammar</code>, its options may select LL, which
+does not implement <code>generate()</code>. Check <code>&quot;generate&quot; in generator</code> before
+calling it, or pass an explicit LR option such as <code>{ type: &quot;lalr&quot; }</code> when
+that override is intended.</p>
+<h2>Generating an ES module parser</h2>
+<p>The generated parser can also be an ES module. From the <code>examples</code> directory:</p>
+<pre class="prettyprint source lang-sh"><code>npx jison calculator.jison -m es6 -o calculator.mjs
+</code></pre>
+<p>The option <code>esm</code> is an alias for <code>es6</code>.
+CommonJS is the default option. The <code>-o</code> option
+explicitly gives the output an <code>.mjs</code> extension; otherwise the CLI uses
+<code>.js</code>. In Node.js, use <code>.mjs</code> or a <code>.js</code> file in a package configured with
+<code>&quot;type&quot;: &quot;module&quot;</code>.</p>
+<p>Create a module alongside <code>calculator.mjs</code>:</p>
+<pre class="prettyprint source lang-javascript"><code>// use-calculator.mjs
+import { parser } from './calculator.mjs';
+
+parser.parse('2 + 3'); // The calculator grammar prints 5 and returns 5.
+</code></pre>
+<p>Run it with <code>node use-calculator.mjs</code>. The generated module exports only
+<code>parser</code>: its <code>parse()</code> method parses input, <code>parser.Parser</code> constructs another
+parser instance, and <code>parser.lexer</code> provides the lexer when the grammar
+includes one. It has no default export or CommonJS-style <code>main</code> for direct
+execution; import it from an application instead.</p>
+<p>To generate the same module programmatically from CommonJS, run the following
+in the <code>examples</code> directory:</p>
+<pre class="prettyprint source lang-javascript"><code>// generate-calculator.cjs
+const fs = require('fs');
+const { Parser } = require('../lib/jison');
+// With Jison installed: require('@ull-esit-pl/jison')
+
+const grammar = fs.readFileSync('calculator.jison', 'utf8');
+const parser = new Parser(grammar);
+const source = parser.generateESModule();
+// Alternatively: parser.generate({ moduleType: 'es6' }); // or 'esm'
+
+fs.writeFileSync('calculator.mjs', source);
+</code></pre>
+<p>The generator package itself remains CommonJS. Grammar <code>moduleInclude</code> code
+retains its existing scope inside the generated parser; it is not a place for
+top-level ESM <code>import</code> declarations.</p>
+<h2>TypeScript declarations for generated parsers</h2>
+<p>Use <code>--types</code> with <code>-o</code> to generate a standalone declaration alongside a
+CommonJS or ESM parser:</p>
+<pre class="prettyprint source lang-sh"><code>npx jison grammar.jison -m esm -o parser.mjs --types
+# Produces parser.mjs and parser.d.mts
+npx jison grammar.jison -m commonjs -o parser.cjs --types
+# Produces parser.cjs and parser.d.cts
+</code></pre>
+<p><code>.js</code> produces <code>.d.ts</code> and is validated against the nearest <code>package.json</code>:
+ESM requires <code>&quot;type&quot;: &quot;module&quot;</code>; CommonJS requires <code>&quot;type&quot;: &quot;commonjs&quot;</code> or
+no <code>type</code>. With no package scope, <code>.js</code> is treated as CommonJS for this
+validation. This also keeps NodeNext's interpretation of the declaration
+aligned with the selected format. The filename never selects the format.
+The existing grammar option <code>moduleType</code>, when present, takes precedence over
+the CLI <code>-m</code> option. AMD and IIFE output do not support declarations.</p>
+<p>Grammar input may come from stdin; <code>-</code> allows an external lexer file:</p>
+<pre class="prettyprint source lang-sh"><code>npx jison - lexer.l -m commonjs -o parser.cjs --types &lt; grammar.jison
+</code></pre>
+<p>Without a lexer file, omit <code>- lexer.l</code>. Use <code>--json</code> for JSON grammar input
+on stdin. Output paths and module names are validated before writing. If a
+write fails, the command reports the failure and warns that either output may
+be incomplete; it does not roll back overwritten files.</p>
+<p>For CommonJS output with <code>--types</code>, the CLI uses <code>parser</code> as the internal
+module identifier regardless of the output filename. This prevents filenames
+such as <code>exports.cjs</code> or <code>Object.cjs</code> from shadowing runtime variables.
+Custom actions, <code>moduleInclude</code>, and <code>moduleMain</code> must not depend on the
+former filename-derived identifier. Generation without <code>--types</code> and the
+programmatic API are unchanged.</p>
+<p>The programmatic API also provides <code>generateTypes()</code> on LR generators and
+parsers created by the API:</p>
+<pre class="prettyprint source lang-javascript"><code>const { Generator } = require('@ull-esit-pl/jison');
+const generator = new Generator(grammar);
+const javascript = generator.generateESModule();
+const typescript = generator.generateTypes('esm');
+</code></pre>
+<p>Without an argument, <code>generateTypes()</code> uses the generator's <code>moduleType</code>
+option, or CommonJS if none was specified. Pass <code>commonjs</code>, <code>es6</code>, or <code>esm</code>
+explicitly when pairing it with a format-specific generation method such as
+<code>generateESModule()</code>. It returns a string and does not change <code>generate()</code>.</p>
+<p>Declarations export a generic <code>Parser</code> <em>type</em>. For example, an ESM consumer
+can explicitly assert the types appropriate to its grammar:</p>
+<pre class="prettyprint source lang-typescript"><code>import { parser, type Parser } from './parser.mjs';
+
+const typed = parser as Parser&lt;string, { prefix: string }, [suffix: string]>;
+typed.yy.prefix = 'hello';
+const result: string | boolean = typed.parse('x', '!');
+</code></pre>
+<p>The default result is <code>unknown</code>; acceptance and <code>YYABORT</code> may return booleans.
+The generic parameters describe the action result, <code>yy</code>, and extra <code>parse</code>
+arguments. They are assertions by the consumer, not inferred or checked from
+the grammar. The generated <code>parser.lexer</code> may be undefined and accepts a
+structural external lexer. ESM exports only <code>parser</code> at runtime; CommonJS
+exports <code>parser</code>, <code>Parser</code>, <code>parse</code>, and <code>main</code>. The default CommonJS <code>main</code>
+takes an argument array containing the input filename; it is not <code>parse</code>.
+Custom <code>moduleMain</code> and exports added by <code>moduleInclude</code> cannot be inferred.</p>
+<h2>More Documentation</h2>
+<p><a href="https://github.com/gerhobbelt">Ger Hobbelt</a> has a documentation site for Jison at <a href="https://gerhobbelt.github.io/jison/docs/">https://gerhobbelt.github.io/jison/docs/</a>. Be aware that the documented API  refers to <a href="https://github.com/GerHobbelt/jison">gerhobbelt's fork of Jison</a>, which is not the same as this fork. The documentation is still useful, but some details differ.</p>
+<p>See also the <a href="https://github.com/zaach/jison/wiki">Jison Wiki</a> at https://github.com/zaach/jison/wiki</p>
+<h2>Deviations From Flex Bison</h2>
+<p>See <a href="https://github.com/zaach/jison/wiki/Deviations-From-Flex-Bison#lex-patterns">Deviations From Flex Bison</a> for a list of differences between zaach/Jison and the original <a href="https://ftp.gnu.org/old-gnu/Manuals/flex-2.5.4/html_mono/flex.html">Flex</a>/<a href="https://www.gnu.org/software/bison/manual/bison.html">Bison</a> tools. Most of the differences also apply to this fork.</p>
+<h2>How to contribute</h2>
+<p>See <a href="CONTRIBUTING.md">CONTRIBUTING.md</a> for contribution guidelines.</p>
+<h2>Projects using Jison</h2>
+<p>View them on the zaach/jison <a href="https://github.com/zaach/jison/wiki/ProjectsUsingJison">wiki</a>, or add your own.</p>
+<h2>Contributors</h2>
+<p>See https://github.com/ULL-ESIT-PL/jison/graphs/contributors?all=1</p>
+<p>Special thanks to Jarred Ligatti, Manuel E. Bermúdez</p>
+<h2>See also</h2>
+<ul>
+<li><a href="https://github.com/ULL-ESIT-PL/jison-lex">@ull-esit-pl/jison-lex</a> - A lexer generator with Lex's API, used by Jison for lexical analysis.</li>
+<li>https://github.com/zaach/ebnf-parser (EBNF grammaar written in Jison)</li>
+<li>https://github.com/zaach/lex-parser (Contains the Zaach lexer used by ebnf-parser)</li>
+<li>https://github.com/ULL-ESIT-PL/test-jison-lex (Contains examples of using @ull-esit-pl/jison-lex with @ull-esit-pl/jison)</li>
+</ul>
+<h2>License</h2>
+<blockquote>
+<p>Copyright (c) 2009-2014 Zachary Carter</p>
+<p>This fork is by Casiano Rodriguez Leon (crguezl), 2026</p>
+<p>Permission is hereby granted, free of
+charge, to any person  obtaining a
+copy of this software and associated
+documentation  files (the &quot;Software&quot;),
+to deal in the Software without
+restriction, including without
+limitation the rights to use,  copy,
+modify, merge, publish, distribute,
+sublicense, and/or sell  copies of the
+Software, and to permit persons to
+whom the  Software is furnished to do
+so, subject to the following
+conditions:</p>
+<p>The above copyright notice and this
+permission notice shall be  included
+in all copies or substantial portions
+of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED &quot;AS IS&quot;,
+WITHOUT WARRANTY OF ANY KIND,  EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES  OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT  HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY,  WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR  OTHER DEALINGS
+IN THE SOFTWARE.</p>
+</blockquote></article>
+    </section>
+
+
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Tue Dec 22 2026 09:25:56 GMT+0000 (Western European Standard Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>
