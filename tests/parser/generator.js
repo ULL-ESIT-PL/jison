@@ -277,6 +277,79 @@ exports["test parser type declaration generation"] = function () {
     assert.ok(amd.generateTypes("commonjs").includes("export declare function main"));
 };
 
+exports["test CLI grammar to JSON conversion"] = function () {
+    var cli = path.resolve(__dirname, '../../lib/cli.js');
+    var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-cli-json-'));
+    var grammarText = "%lex\n%%\n\\s+ /* skip whitespace */\n[x] return 'x';\n/lex\n%%\nS : x ;\n";
+    var grammarFile = path.join(dir, 'grammar.jison');
+    var lexicalFile = path.join(dir, 'lexer.l');
+    var outputFile = path.join(dir, 'grammar.json');
+
+    function run(args, input) {
+        var result = spawnSync(process.execPath, [cli].concat(args), {
+            cwd: dir, input: input, encoding: 'utf8'
+        });
+        if (result.error) throw result.error;
+        return result;
+    }
+
+    function succeeds(args, input) {
+        var result = run(args, input);
+        assert.strictEqual(result.status, 0, result.stderr);
+        return result;
+    }
+
+    try {
+        fs.writeFileSync(grammarFile, grammarText);
+        fs.writeFileSync(lexicalFile, "%%\n[y] return 'x';\n");
+        var expected = {
+            lex: { rules: [["\\s+", "/* skip whitespace */"], ["[x]", "return 'x';"]] },
+            bnf: { S: ["x"] }
+        };
+        var converted = succeeds(['--to-json', grammarFile]);
+        assert.deepStrictEqual(JSON.parse(converted.stdout), expected);
+        assert.strictEqual(new Jison.Parser(JSON.parse(converted.stdout)).parse('x'), true);
+        assert.ok(!fs.existsSync(path.join(dir, 'grammar.js')));
+
+        var output = succeeds(['-J', grammarFile, lexicalFile, '-o', outputFile]);
+        assert.strictEqual(output.stdout, '');
+        var external = JSON.parse(fs.readFileSync(outputFile, 'utf8'));
+        assert.deepStrictEqual(external.lex.rules, [["[y]", "return 'x';"]]);
+        assert.deepStrictEqual(external.bnf, expected.bnf);
+        assert.strictEqual(new Jison.Parser(external).parse('y'), true);
+        assert.deepStrictEqual(JSON.parse(succeeds(['-J', '-', lexicalFile], grammarText).stdout), external);
+        assert.deepStrictEqual(JSON.parse(succeeds(['--to-json'], grammarText).stdout), expected);
+        assert.deepStrictEqual(JSON.parse(succeeds(['-J', outputFile]).stdout), external);
+        assert.deepStrictEqual(JSON.parse(succeeds(['-J', '-j'], JSON.stringify(expected)).stdout), expected);
+        assert.strictEqual(succeeds(['-J', '-', lexicalFile, '-o', outputFile], grammarText).stdout, '');
+        assert.deepStrictEqual(JSON.parse(fs.readFileSync(outputFile, 'utf8')), external);
+        require('../../lib/cli').main({ file: grammarFile, toJson: true, outfile: outputFile });
+        assert.deepStrictEqual(JSON.parse(fs.readFileSync(outputFile, 'utf8')), expected);
+
+        fs.writeFileSync(outputFile, 'unchanged');
+        var conflict = run(['-J', grammarFile, '-o', outputFile, '--types']);
+        assert.notStrictEqual(conflict.status, 0);
+        assert.match(conflict.stderr, /--to-json cannot be combined with --types/);
+        assert.strictEqual(fs.readFileSync(outputFile, 'utf8'), 'unchanged');
+        var invalid = run(['-J', '-o', outputFile], 'not a grammar');
+        assert.notStrictEqual(invalid.status, 0);
+        assert.match(invalid.stderr, /Could not parse jison grammar/);
+        assert.strictEqual(fs.readFileSync(outputFile, 'utf8'), 'unchanged');
+        fs.writeFileSync(lexicalFile, 'not a lexer');
+        var invalidLexer = run(['-J', grammarFile, lexicalFile, '-o', outputFile]);
+        assert.notStrictEqual(invalidLexer.status, 0);
+        assert.match(invalidLexer.stderr, /Could not parse lex grammar/);
+        assert.strictEqual(fs.readFileSync(outputFile, 'utf8'), 'unchanged');
+        fs.writeFileSync(lexicalFile, '');
+        var emptyLexer = run(['-J', '-', lexicalFile, '-o', outputFile], grammarText);
+        assert.notStrictEqual(emptyLexer.status, 0);
+        assert.match(emptyLexer.stderr, /Could not parse lex grammar/);
+        assert.strictEqual(fs.readFileSync(outputFile, 'utf8'), 'unchanged');
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+};
+
 exports["test CLI parser type declarations"] = function () {
     var cli = path.resolve(__dirname, '../../lib/cli.js');
     var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-cli-types-'));

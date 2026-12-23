@@ -75,6 +75,17 @@ and writes a CommonJS and an ESM parser from separate generators.
 
 ### Converting a grammar string to JSON
 
+To convert a grammar file with the CLI instead of generating a parser:
+
+```sh
+node ../lib/cli.js -J calculator.jison
+node ../lib/cli.js -J classy.jison classy.jisonlex -o classy.json
+```
+
+Without `-o`, JSON is printed to stdout. A separate lexer replaces an
+embedded one. See the [CLI documentation](../README.md#converting-a-grammar-to-json)
+for stdin and JSON input.
+
 [`grammar-to-json.cjs`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/grammar-to-json.cjs)
 uses `ebnf-parser.parse()` to convert a Jison grammar string into a JavaScript
 grammar object, then prints it as JSON:

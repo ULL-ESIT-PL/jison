@@ -65,7 +65,8 @@ Then you can install `@ull-esit-pl/jison` with the usual command:
     Options:
     -V, --version             output the version number
     -j, --json                force jison to expect a grammar in JSON format
-    -o, --outfile <FILE>      Filename and base module name of the generated parser
+    -J, --to-json             output the parsed grammar as JSON instead of generating a parser
+    -o, --outfile <FILE>      output filename (also the base module name for a generated parser)
     -t, --debug               Debug mode
     -m, --module-type <TYPE>  The type of module to generate (commonjs, amd, js, es6, esm)
                                 (default: "commonjs")
@@ -115,6 +116,26 @@ Here is an example of a full pipe testing the parser generated from `calculator.
 ```sh 
 cat calculator.jison | jison - -o /tmp/calculator.cjs && echo "2+3" | node /tmp/calculator.cjs -
 ```
+
+### Converting a grammar to JSON
+
+Use `-J` or `--to-json` to parse a grammar and output its JSON representation
+instead of generating a parser:
+
+```sh
+jison --to-json calculator.jison
+jison -J calculator.jison -o calculator.json
+jison -J classy.jison classy.jisonlex -o classy.json
+cat classy.jison | jison -J - classy.jisonlex
+```
+
+Without `-o`, JSON is written to standard output, including when a grammar
+file is supplied. An external lexer is stored in the `lex` property and
+replaces any embedded lexer. Grammar comments and formatting are not
+preserved. Existing JSON/JSON5 input is also accepted: `.json` files are
+detected automatically, while `-j` selects JSON5 input explicitly, including
+for stdin. `--types` cannot be combined with `--to-json`; parser-generation
+options such as `-m` and `-p` do not affect the JSON output.
 
 ### Converting a grammar string to a JSON object
 
