@@ -116,7 +116,7 @@ Here is an example of a full pipe testing the parser generated from `calculator.
 cat calculator.jison | jison - -o /tmp/calculator.cjs && echo "2+3" | node /tmp/calculator.cjs -
 ```
 
-### Converting a grammar string to an object
+### Converting a grammar string to a JSON object
 
 To convert a grammar string to a corresponding grammar object, use `parse()` from the separate
 [`ebnf-parser`](https://github.com/zaach/ebnf-parser) package:
