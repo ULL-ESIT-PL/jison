@@ -11,6 +11,7 @@ both a CLI and a programmatic API.
 - [Executable examples](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/README.md)
 - [Calculator grammar](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/calculator.jison)
 - [Programmatic calculator example](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/generate-calculator.cjs)
+- [Convert a grammar string to JSON](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/README.md#converting-a-grammar-string-to-json)
 - [Generated parser TypeScript consumers](https://github.com/ULL-ESIT-PL/jison/tree/master/examples)
 - [Independent package-consumer test](https://github.com/ULL-ESIT-PL/jison/blob/master/tests/types/run.js)
 

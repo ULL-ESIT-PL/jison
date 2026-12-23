@@ -162,6 +162,24 @@ if (parser) {
 }
 ```
 
+### Converting a grammar string to an object
+
+Jison accepts a grammar string directly. To inspect or serialize the
+corresponding grammar object instead, use `parse()` from the separate
+[`ebnf-parser`](https://github.com/zaach/ebnf-parser) package:
+
+```javascript
+const ebnfParser = require("ebnf-parser");
+const grammar = ebnfParser.parse(grammarText);
+console.log(JSON.stringify(grammar, null, 2));
+```
+
+`parse()` returns a JavaScript object suitable for Jison; `JSON.stringify()`
+converts it to JSON text. For an executable grammar string with an embedded
+lexer, see [examples/grammar-to-json.cjs](examples/grammar-to-json.cjs).
+Applications that import `ebnf-parser` directly should declare it as their
+own dependency (`npm install ebnf-parser`); it is not an export of Jison.
+
 If an internal parser-code transformation fails, parser creation or source
 generation throws an error identifying the transformation. The original
 error is available as `error.cause`; Jison does not silently generate a

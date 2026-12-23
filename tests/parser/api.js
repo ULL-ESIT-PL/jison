@@ -9,6 +9,19 @@ var lexData = {
     ]
 };
 
+exports["test grammar to JSON example"] = function () {
+    var childProcess = require("child_process"),
+        path = require("path"),
+        example = path.join(__dirname, "../../examples/grammar-to-json.cjs"),
+        grammar = JSON.parse(childProcess.execFileSync(process.execPath, [example], { encoding: "utf8" }));
+
+    assert.deepStrictEqual(grammar, {
+        lex: { rules: [["\\s+", "/* skip whitespace */"], ["[a-f0-9]+", "return 'HEX';"]] },
+        bnf: { hex_strings: ["hex_strings HEX", "HEX"] }
+    });
+    assert.strictEqual(new Jison.Parser(grammar).parse("adfe34bc e82a"), true);
+};
+
 exports["test tokens as a string"] = function () {
 
     var grammar = {

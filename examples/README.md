@@ -73,6 +73,27 @@ node generate-calculator.cjs
 The example loads `calculator.jison`, creates an executable parser directly,
 and writes a CommonJS and an ESM parser from separate generators.
 
+### Converting a grammar string to JSON
+
+[`grammar-to-json.cjs`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/grammar-to-json.cjs)
+uses `ebnf-parser.parse()` to convert a Jison grammar string into a JavaScript
+grammar object, then prints it as JSON:
+
+```sh
+node grammar-to-json.cjs
+```
+
+The object contains `lex` and `bnf` properties and can be passed to
+`new Jison.Parser(grammar)`, as in
+[`mygenerator.cjs`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/mygenerator.cjs).
+`ebnf-parser` is a separate package, not an export of Jison. Although it is a
+Jison dependency in this checkout, applications that import it directly
+should install it as their own dependency:
+
+```sh
+npm install ebnf-parser
+```
+
 ### TypeScript declarations
 
 To keep declarations beside the generated JavaScript:
