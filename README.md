@@ -130,8 +130,7 @@ console.log(JSON.stringify(grammar, null, 2));
 `parse()` returns a JavaScript object suitable for Jison; `JSON.stringify()`
 converts it to JSON text. For an executable grammar string with an embedded
 lexer, see [examples/grammar-to-json.cjs](examples/grammar-to-json.cjs).
-Applications that import `ebnf-parser` directly should declare it as their
-own dependency (`npm install ebnf-parser`); it is not an export of Jison.
+
 
 ## Usage from a CommonJS module
 
