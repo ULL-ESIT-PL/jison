@@ -116,6 +116,38 @@ Here is an example of a full pipe testing the parser generated from `calculator.
 cat calculator.jison | jison - -o /tmp/calculator.cjs && echo "2+3" | node /tmp/calculator.cjs -
 ```
 
+## Converting a grammar string to an object
+
+Jison accepts a grammar string directly. To inspect or serialize the
+corresponding grammar object instead, use `parse()` from the separate
+[`ebnf-parser`](https://github.com/zaach/ebnf-parser) package:
+
+```javascript
+const ebnfParser = require("ebnf-parser");
+const grammar = ebnfParser.parse(grammarText);
+console.log(JSON.stringify(grammar, null, 2));
+```
+
+`parse()` returns a JavaScript object suitable for Jison; `JSON.stringify()`
+converts it to JSON text. For an executable grammar string with an embedded
+lexer, see [examples/grammar-to-json.cjs](examples/grammar-to-json.cjs).
+Applications that import `ebnf-parser` directly should declare it as their
+own dependency (`npm install ebnf-parser`); it is not an export of Jison.
+
+If an internal parser-code transformation fails, parser creation or source
+generation throws an error identifying the transformation. The original
+error is available as `error.cause`; Jison does not silently generate a
+parser without the requested transformation.
+
+Generated CommonJS parsers expose `main(args)`. Pass a file name to parse
+that file, or pass `-` to read the input from standard input:
+
+```sh
+echo "x" | node parser.cjs -
+```
+
+Calling `main` without a file argument retains the existing usage error.
+
 ## Usage from a CommonJS module
 
 You can generate parsers programatically from JavaScript as well. Assuming Jison is in your commonjs environment's load path (see file [/examples/mygenerator.cjs](examples/mygenerator.cjs)):
@@ -161,38 +193,6 @@ if (parser) {
     parser.parse("adfe34bc zxg");
 }
 ```
-
-### Converting a grammar string to an object
-
-Jison accepts a grammar string directly. To inspect or serialize the
-corresponding grammar object instead, use `parse()` from the separate
-[`ebnf-parser`](https://github.com/zaach/ebnf-parser) package:
-
-```javascript
-const ebnfParser = require("ebnf-parser");
-const grammar = ebnfParser.parse(grammarText);
-console.log(JSON.stringify(grammar, null, 2));
-```
-
-`parse()` returns a JavaScript object suitable for Jison; `JSON.stringify()`
-converts it to JSON text. For an executable grammar string with an embedded
-lexer, see [examples/grammar-to-json.cjs](examples/grammar-to-json.cjs).
-Applications that import `ebnf-parser` directly should declare it as their
-own dependency (`npm install ebnf-parser`); it is not an export of Jison.
-
-If an internal parser-code transformation fails, parser creation or source
-generation throws an error identifying the transformation. The original
-error is available as `error.cause`; Jison does not silently generate a
-parser without the requested transformation.
-
-Generated CommonJS parsers expose `main(args)`. Pass a file name to parse
-that file, or pass `-` to read the input from standard input:
-
-```sh
-echo "x" | node parser.cjs -
-```
-
-Calling `main` without a file argument retains the existing usage error.
 
 ## TypeScript API
 
