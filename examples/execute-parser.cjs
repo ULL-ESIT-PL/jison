@@ -44,7 +44,12 @@ if (!inputFile) { // If no input file is provided, read from stdin
 // Execute the parser on the input and print the result to stdout
 try {
     var result = parser.parse(input);
-    console.log(result);
+    // if result is a string or a number, print it to stdout
+    if (typeof result === "string" || typeof result === "number") {
+        console.log(result);
+    } else {
+        console.log(JSON.stringify(result, null, 2));
+    }
 } catch (error) {
     console.error(error.message);
     process.exit(1);
