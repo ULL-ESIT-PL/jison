@@ -19,6 +19,29 @@ node ../lib/cli.js precedence.jison -o precedence-parser.cjs
 node -e "console.log(JSON.stringify(require('./precedence-parser.cjs').parse('1 + 2 * 3')))"
 # [1,"+",[2,"*",3]]
 ```
+You can also use the [execute-parser.cjs](execute-parser.cjs) script to run a generated parser on an input file:
+
+```sh
+./execute-parser.cjs precedence-parser.cjs '1+2*3'
+```
+Which will output:
+
+```
+Input file does not exist: /Users/casianorodriguezleon/campus-virtual/2122/learning/jison-learning/zaach-original/jison/examples/1+2*3. Interpreting second argument 1+2*3 as input string
+[ 1, '+', [ 2, '*', 3 ] ]
+```
+Or alternatively;
+
+```sh
+./execute-parser.cjs precedence-parser.cjs
+```
+Which will output:
+
+```
+No input file provided. Reading from stdin.. (press CTRL+D to end input)
+1 + 2 * 3
+[ 1, '+', [ 2, '*', 3 ] ]
+```
 
 ### ESM parser
 
