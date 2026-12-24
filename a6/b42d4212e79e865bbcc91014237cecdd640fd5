@@ -1,0 +1,17 @@
+examples/execute-parser.cjs
+  h_a580421f60d2d7 3-7,16,28,30-33,36-37,39-41
+  h_a580421f60d2d7 34-35,38
+examples/README.md
+  h_a580421f60d2d7 22-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a6b42d4212e79e865bbcc91014237cecdd640fd5",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
