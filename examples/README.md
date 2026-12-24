@@ -223,7 +223,7 @@ documentation.
 
 ### Semantic whitespace example
 
-Compile the grammar with its separate lexer:
+Compile the grammar [semwhitespace.jison](semwhitespace.jison) with its separated lexer at [semwhitespace_lex.jison](semwhitespace_lex.jison):
 
 ```sh
 ../lib/cli.js semwhitespace.jison semwhitespace_lex.jison -o swparser.cjs
