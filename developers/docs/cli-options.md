@@ -30,7 +30,7 @@ Las opciones que preguntas hacen lo siguiente:
 - **`onDemandLookahead`**: en LALR calcula anticipaciones solo donde hacen falta. Según el código, puede acelerar la generación a cambio de tablas mayores.
 - **`token-stack`**: permite que el lexer devuelva varios tokens como un array; se consumen en orden inverso. Es útil, por ejemplo, para `INDENT` y `DEDENT`.
 
-Algunas ya pueden indicarse dentro de la gramática, como `%options token-stack` en `semwhitespace.jison` (Véase [/examples/README.md#semantic-whitespace-example](/examples/README.md#semantic-whitespace-example)). La CLI aportaría una alternativa sin editarla.
+Algunas ya pueden indicarse dentro de la gramática, como `%options token-stack` en `semwhitespace.jison` (Véase [/examples/README.md#semantic-whitespace-example](/examples/README.md#semantic-whitespace-example) y [/examples/semwhitespace_lex.jison#L21-L49](/examples/semwhitespace_lex.jison#L21-L49)). La CLI aportaría una alternativa sin editarla.
 
 Propondría `--module-name`, `--no-default-resolve`, `--on-demand-lookahead` y `--token-stack`. 
 
