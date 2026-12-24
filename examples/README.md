@@ -39,8 +39,12 @@ Which will output:
 
 ```
 No input file provided. Reading from stdin.. (press CTRL+D to end input)
+```
+The type
+
+```
 1 + 2 * 3
-[ 1, '+', [ 2, '*', 3 ] ]
+CTRL-D
 ```
 
 ### ESM parser
