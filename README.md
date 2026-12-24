@@ -70,8 +70,8 @@ Then you can install `@ull-esit-pl/jison` with the usual command:
     -t, --debug               Debug mode
     -m, --module-type <TYPE>  The type of module to generate (commonjs, amd, js, es6, esm)
                                 (default: "commonjs")
-    -p, --parser-type <TYPE>  The type of algorithm to use for the parser (lr0, slr, lalr, lr)
-                                (default: "lalr")
+    -p, --parser-type <TYPE>  The type of algorithm to use for the parser
+                                (lr0, slr, lalr, lr; default: lalr)
     --types                   Generate a TypeScript declaration alongside the parser (requires
                                 -o)
     -h, --help                display help for command
@@ -99,6 +99,9 @@ or simpler:
     echo "2^32 / 1024" | node calculator.js -
 
 This will print out `4194304`.
+
+The `-p` option overrides a parser type specified in the grammar's JSON
+`options.type`. If neither is specified, the generator defaults to LALR.
 
 The CLI reads the grammar from standard input when the file argument is
 omitted or is `-`:

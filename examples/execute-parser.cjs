@@ -8,7 +8,6 @@ Usage: node examples/execute-parser.cjs <parser-file> <input-file|string>
 */
 var fs = require("fs");
 var path = require("path");
-var spawnSync = require("child_process").spawnSync;
 
 // Let us load the parser given as first argument
 var parserFile = process.argv[2];

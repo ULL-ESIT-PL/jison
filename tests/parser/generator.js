@@ -377,6 +377,39 @@ exports["test semantic whitespace example"] = function () {
     }
 };
 
+exports["test CLI parser type precedence"] = function () {
+    var cli = path.resolve(__dirname, '../../lib/cli.js');
+    var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-cli-parser-type-'));
+    var rules = { S: ["A y"], A: ["x A", ""] };
+    var originalPrint = Jison.print;
+
+    function generate(name, grammarType, args) {
+        var grammar = { bnf: rules };
+        if (grammarType) grammar.options = { type: grammarType };
+        var output = path.join(dir, name + '.cjs');
+        var result = spawnSync(process.execPath, [cli, '--json', '-o', output].concat(args || []), {
+            cwd: dir, input: JSON.stringify(grammar), encoding: 'utf8'
+        });
+        if (result.error) throw result.error;
+        assert.strictEqual(result.status, 0, result.stderr);
+        return require(output).parser.table;
+    }
+
+    try {
+        Jison.print = function () {};
+        var lr0 = new Jison.Generator({ bnf: rules }, { type: 'lr0' }).table;
+        var lalr = new Jison.Generator({ bnf: rules }, { type: 'lalr' }).table;
+        assert.notDeepStrictEqual(lr0, lalr);
+        assert.deepStrictEqual(generate('defaultParser'), lalr);
+        assert.deepStrictEqual(generate('grammar', 'lr0'), lr0);
+        assert.deepStrictEqual(generate('short', 'lalr', ['-p', 'lr0']), lr0);
+        assert.deepStrictEqual(generate('long', 'lr0', ['--parser-type', 'lalr']), lalr);
+    } finally {
+        Jison.print = originalPrint;
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+};
+
 exports["test CLI parser type declarations"] = function () {
     var cli = path.resolve(__dirname, '../../lib/cli.js');
     var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-cli-types-'));
