@@ -9,7 +9,7 @@ Jison is installed on your `PATH`, you can use `jison` instead.
 
 ## Generating and using a parser
 
-### Default CommonJS parser
+### Testing a Default CommonJS parser
 
 For a grammar with an embedded lexer, generate a CommonJS parser and call
 its `parse` function:
