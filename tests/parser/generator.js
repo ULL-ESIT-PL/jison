@@ -350,6 +350,33 @@ exports["test CLI grammar to JSON conversion"] = function () {
     }
 };
 
+exports["test semantic whitespace example"] = function () {
+    var root = path.resolve(__dirname, '../..');
+    var examples = path.join(root, 'examples');
+    var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-whitespace-'));
+    var output = path.join(dir, 'parser.cjs');
+    try {
+        var build = spawnSync(process.execPath, [
+            path.join(root, 'lib/cli.js'),
+            path.join(examples, 'semwhitespace.jison'),
+            path.join(examples, 'semwhitespace_lex.jison'),
+            '-o', output
+        ], { encoding: 'utf8' });
+        assert.strictEqual(build.status, 0, build.stderr);
+        var parse = spawnSync(process.execPath, [
+            '-e',
+            "var fs = require('fs'); console.log(require(process.argv[1]).parse(fs.readFileSync(process.argv[2], 'utf8')));",
+            output,
+            path.join(examples, 'semwhitespace_valid.src')
+        ], { encoding: 'utf8' });
+        assert.strictEqual(parse.status, 0, parse.stderr);
+        assert.ok(parse.stdout.includes('["print","alternative"]'));
+        assert.ok(parse.stdout.endsWith('true\n'));
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+};
+
 exports["test CLI parser type declarations"] = function () {
     var cli = path.resolve(__dirname, '../../lib/cli.js');
     var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-cli-types-'));

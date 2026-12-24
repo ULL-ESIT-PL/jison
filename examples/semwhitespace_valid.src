@@ -1,0 +1,7 @@
+if (a+b):
+    print "outer"
+    if (123-b):
+        print "nested"
+    else:
+        print "alternative"
+print "done"

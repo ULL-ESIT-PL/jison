@@ -207,7 +207,7 @@ node -e "console.log(JSON.stringify(require('./classy-parser.cjs').parse('main {
 | [`dism.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/dism.jison) | Grammar for a small assembly-like instruction language, including labels and an empty instruction list. It has no lexer; supply one matching its tokens. |
 | [`dism_lr0.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/dism_lr0.jison) | Left-recursive, non-empty instruction-list variant of the DISM grammar. It also needs a lexer. |
 | [`reduce_conflict.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/reduce_conflict.jison) | Grammar illustrating a reduce/reduce conflict with LALR; LR(1) distinguishes the contexts. It has no lexer and is useful for studying parser generation and conflicts. |
-| [`semwhitespace.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace.jison) | Indentation-sensitive statements using `INDENT`/`DEDENT` and a token stack. Pass [`semwhitespace_lex.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_lex.jison) as the lexer file; the parser prints an AST. [`semwhitespace_ex.src`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_ex.src) intentionally contains indentation errors. |
+| [`semwhitespace.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace.jison) | Indentation-sensitive statements using `INDENT`/`DEDENT` and a token stack. Pass [`semwhitespace_lex.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_lex.jison) as the lexer file; the parser prints an AST. [`semwhitespace_valid.src`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_valid.src) is valid; [`semwhitespace_ex.src`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_ex.src) intentionally contains indentation errors. |
 | [`ansic.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/ansic.jison) | ANSI C syntax grammar. Generate it to study its parser, or supply a compatible C lexer to parse source code. |
 | [`jscore.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/jscore.jison) | JavaScript grammar derived from JavaScriptCore. Generate it to study the grammar, or supply a compatible lexer; it is not a standalone JavaScript parser. |
 | [`tikiwikiparser.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/tikiwikiparser.jison) | Tiki Wiki markup grammar with an embedded lexer. Its actions depend on an external `parserlib` that must be provided by the surrounding application. |
@@ -219,3 +219,43 @@ node -e "console.log(JSON.stringify(require('./classy-parser.cjs').parse('main {
 Generated parsers are ordinary files; remove them when they are no longer
 needed. See the [main README](../README.md) for the complete CLI and API
 documentation.
+
+
+### Semantic whitespace example
+
+Compile the grammar with its separate lexer:
+
+```sh
+../lib/cli.js semwhitespace.jison semwhitespace_lex.jison -o swparser.cjs
+```
+
+Run it on a valid input like [semwhitespace_valid.src](semwhitespace_valid.src) containing nested `if`/`else` statements:
+
+```sh
+node execute-parser.cjs swparser.cjs semwhitespace_valid.src
+```
+
+The grammar prints the AST and the executor prints the successful parse result:
+
+```text
+AST: [["if",["id","a",["plus",["id","b"]]],["stmt_list",["print","outer"],["if",["natlit","123",["minus",["id","b"]]],["stmt_list",["print","nested"]],["stmt_list",["print","alternative"]]]]],["print","done"]]
+true
+```
+
+The script [`execute-parser.cjs`](execute-parser.cjs) loads the generated parser and the
+input file, then calls `parse`.
+
+The other input in the examples folder [semwhitespace_ex.src](semwhitespace_ex.src) intentionally contains indentation errors:
+
+```sh
+node execute-parser.cjs swparser.cjs semwhitespace_ex.src
+```
+
+It exits with an error and reports the first unexpected indentation:
+
+```text
+Parse error on line 5:
+...e does not"  else:   print "will error un
+---------------------^
+Expecting 'INDENT', got 'PRINT'
+```
