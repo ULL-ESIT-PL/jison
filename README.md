@@ -20,9 +20,9 @@ This fork has been created as an effort to keep Jison updated to the latest JS s
 
 ### Other Projects with similar goals
 
-- https://github.com/ericprud/ts-jison There is a fork at https://github.com/ULL-ESIT-PL/ts-jison
+- https://github.com/ericprud/ts-jison. There is a fork at https://github.com/ULL-ESIT-PL/ts-jison
 
-  I have an example of usage at repo https://github.com/ULL-ESIT-PL/hello-jison-ts
+  I have an example of usage of ericprud/ts-jison at repo https://github.com/ULL-ESIT-PL/hello-jison-ts
 
 
 ## Installation
