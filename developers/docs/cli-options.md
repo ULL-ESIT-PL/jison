@@ -27,10 +27,21 @@ Sí, lo veo útil, especialmente para experimentar sin modificar la gramática.
 Las opciones que preguntas hacen lo siguiente:
 
 - **`noDefaultResolve`**: conserva los conflictos que se resolverían por defecto; un parser que encuentre una acción ambigua puede fallar. Es principalmente útil para diagnóstico.
+
+  **Casiano**: Hace mucho tiempo escribí un artículo 
+  "Solving difficult LR parsing conflicts by postponing them."
+  donde se describe una estrategia para resolver conflictos LR difíciles. La idea es que, en algunos casos, la resolución de conflictos puede ser pospuesta hasta el tiempo de parseo, lo que permite manejar situaciones complejas que no pueden resolverse estáticamente. Esta estrategia se conoce como Postponed Conflict Resolution (PPCR). Esta opción podría servirme para experimentar con esa estrategia en Jison.
+
+  Está disponible en: https://www.researchgate.net/publication/220117739_Solving_difficult_LR_parsing_conflicts_by_postponing_them
 - **`onDemandLookahead`**: en LALR calcula anticipaciones solo donde hacen falta. Según el código, puede acelerar la generación a cambio de tablas mayores.
 - **`token-stack`**: permite que el lexer devuelva varios tokens como un array; se consumen en orden inverso. Es útil, por ejemplo, para `INDENT` y `DEDENT`.
 
-Algunas ya pueden indicarse dentro de la gramática, como `%options token-stack` en `semwhitespace.jison` (Véase [/examples/README.md#semantic-whitespace-example](/examples/README.md#semantic-whitespace-example) y [/examples/semwhitespace_lex.jison#L21-L49](/examples/semwhitespace_lex.jison#L21-L49)). La CLI aportaría una alternativa sin editarla.
+Algunas ya pueden indicarse dentro de la gramática, como `%options token-stack` en `semwhitespace.jison` 
+
+**Casiano**: Véase [/examples/README.md#semantic-whitespace-example](/examples/README.md#semantic-whitespace-example) y [/examples/semwhitespace_lex.jison#L21-L49](/examples/semwhitespace_lex.jison#L21-L49)). 
+
+
+La CLI aportaría una alternativa sin editarla.
 
 Propondría `--module-name`, `--no-default-resolve`, `--on-demand-lookahead` y `--token-stack`. 
 

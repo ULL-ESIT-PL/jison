@@ -18,6 +18,13 @@ which is distributed as an npm package under the name
 https://www.npmjs.com/package/jisons. Its only and final release is over 7 years old. 
 This fork has been created as an effort to keep Jison updated to the latest JS standards and features.
 
+### Other Projects with similar goals
+
+- https://github.com/ericprud/ts-jison There is a fork at https://github.com/ULL-ESIT-PL/ts-jison
+
+  I have an example of usage at repo https://github.com/ULL-ESIT-PL/hello-jison-ts
+
+
 ## Installation
 
 @ull-esit-pl/jison requires Node.js `^20.19.0`, `^22.13.0`, or `>=24`. Node.js 24 is a
