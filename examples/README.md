@@ -286,3 +286,86 @@ Parse error on line 5:
 ---------------------^
 Expecting 'INDENT', got 'PRINT'
 ```
+
+The grammar uses two pseudo-tokens `INDENT` and `DEDENT` to represent indentation changes. The lexer returns them as a stack of tokens, which the parser consumes in reverse order. The grammar uses `%options token-stack` to enable this behavior.
+
+Here is the code of the lexer [semwhitespace_lex.jison](semwhitespace_lex.jison):
+
+```js
+/* Demonstrates semantic whitespace pseudo-tokens, INDENT/DEDENT. */
+
+id			[a-zA-Z][a-zA-Z0-9]*
+spc			[\t \u00a0\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u200b\u2028\u2029\u3000]
+
+%s EXPR
+
+%%
+"if"				return 'IF';
+"else"				return 'ELSE';
+"print"				return 'PRINT';
+":"			     	return 'COLON';
+"("				    this.begin('EXPR'); return 'LPAREN';
+")"				    this.popState(); return 'RPAREN';
+\"[^\"]*\"|\'[^\']*\'		yytext = yytext.substr(1,yyleng-2); return 'STRING';
+"+"				    return 'PLUS';
+"-"				    return 'MINUS';
+{id}				return 'ID';
+\d+				    return 'NATLITERAL';
+<<EOF>>				return "ENDOFFILE";
+<INITIAL>\s*<<EOF>>		%{
+					// remaining DEDENTs implied by EOF, regardless of tabs/spaces
+					var tokens = [];
+				
+					while (0 < _iemitstack[0]) {
+						this.popState();
+						tokens.unshift("DEDENT");
+						_iemitstack.shift();
+					}
+				    
+					if (tokens.length) return tokens;
+				%}
+[\n\r]+{spc}*/![^\n\r]		/* eat blank lines */
+<INITIAL>[\n\r]{spc}*		%{
+					var indentation = yytext.length - yytext.search(/\s/) - 1;
+					if (indentation > _iemitstack[0]) {
+						_iemitstack.unshift(indentation);
+						return 'INDENT';
+					}
+				
+					var tokens = [];
+				
+					while (indentation < _iemitstack[0]) {
+						this.popState();
+						tokens.unshift("DEDENT");
+						_iemitstack.shift();
+					}
+					if (tokens.length) return tokens;
+				%}
+{spc}+				/* ignore all other whitespace */
+
+%%
+/* initialize the pseudo-token stack with 0 indents */
+const _iemitstack = [0];
+```
+
+The lexer starts in the `INITIAL` state. When it reads `(`, `begin('EXPR')`
+pushes `EXPR` onto the lexer-state stack; when it reads `)`,
+`popState()` removes that state and resumes the previous one. Since `EXPR`
+is declared with `%s`, it is inclusive: rules without a state prefix remain
+active there too. 
+
+The newline rule `<INITIAL>[\n\r]{spc}*` (where `{spc}` matches tabs, spaces and various Unicode whitespace characters) is explicitly prefixed with `<INITIAL>`,
+so indentation changes inside parenthesized expressions do not produce
+`INDENT` or `DEDENT` tokens.
+
+The separate `_iemitstack` tracks indentation levels, starting at zero.
+After a newline in `INITIAL`, the lexer measures the leading whitespace:
+increased indentation pushes a level and returns `INDENT`; decreased
+indentation pops levels and returns one `DEDENT` for each level removed.
+
+At end of input, the EOF rule emits any remaining `DEDENT` tokens so the
+parser can close all open blocks. 
+
+These tokens work with the grammar's
+`%options token-stack` setting, which lets the lexer return multiple pending
+tokens as an array.
