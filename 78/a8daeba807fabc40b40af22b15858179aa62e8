@@ -1,0 +1,17 @@
+developers/docs/cli-options.md
+  h_a580421f60d2d7 30-35,40-43
+  h_a580421f60d2d7 39,44
+README.md
+  h_a580421f60d2d7 21-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "78a8daeba807fabc40b40af22b15858179aa62e8",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
