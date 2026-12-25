@@ -234,7 +234,7 @@ node -e "console.log(JSON.stringify(require('./classy-parser.cjs').parse('main {
 | [`dism.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/dism.jison) | Grammar for a small assembly-like instruction language, including labels and an empty instruction list. It has no lexer; supply one matching its tokens. |
 | [`dism_lr0.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/dism_lr0.jison) | Left-recursive, non-empty instruction-list variant of the DISM grammar. It also needs a lexer. |
 | [`reduce_conflict.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/reduce_conflict.jison) | Grammar illustrating a reduce/reduce conflict with LALR; LR(1) distinguishes the contexts. It has no lexer and is useful for studying parser generation and conflicts. |
-| [`semwhitespace.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace.jison) | Indentation-sensitive statements using `INDENT`/`DEDENT` and a token stack. Pass [`semwhitespace_lex.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_lex.jison) as the lexer file; the parser prints an AST. [`semwhitespace_valid.src`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_valid.src) is valid; [`semwhitespace_ex.src`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_ex.src) intentionally contains indentation errors. |
+| [`semwhitespace.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace.jison) | Indentation-sensitive statements using `INDENT`/`DEDENT` and a token stack. Pass [`semwhitespace_lex.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_lex.jison) as the lexer file; the parser prints an AST. [`semwhitespace_valid.src`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_valid.src) is valid; [`semwhitespace_ex.src`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_ex.src) has a syntax error; [`semwhitespace_bad_dedent.src`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace_bad_dedent.src) has an inconsistent dedent. |
 | [`ansic.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/ansic.jison) | ANSI C syntax grammar. Generate it to study its parser, or supply a compatible C lexer to parse source code. |
 | [`jscore.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/jscore.jison) | JavaScript grammar derived from JavaScriptCore. Generate it to study the grammar, or supply a compatible lexer; it is not a standalone JavaScript parser. |
 | [`tikiwikiparser.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/tikiwikiparser.jison) | Tiki Wiki markup grammar with an embedded lexer. Its actions depend on an external `parserlib` that must be provided by the surrounding application. |
@@ -272,7 +272,7 @@ true
 The script [`execute-parser.cjs`](execute-parser.cjs) loads the generated parser and the
 input file, then calls `parse`.
 
-The other input in the examples folder [semwhitespace_ex.src](semwhitespace_ex.src) intentionally contains indentation errors:
+The input [semwhitespace_ex.src](semwhitespace_ex.src) intentionally has a syntax error: the `else` branch is not indented as a block. The parser reports the unexpected `PRINT` token:
 
 ```sh
 node execute-parser.cjs swparser.cjs semwhitespace_ex.src
@@ -285,6 +285,21 @@ Parse error on line 5:
 ...e does not"  else:   print "will error un
 ---------------------^
 Expecting 'INDENT', got 'PRINT'
+```
+
+The lexer also rejects a dedent that does not return to a previously seen
+indentation level. For example, [semwhitespace_bad_dedent.src](semwhitespace_bad_dedent.src)
+dedents from eight spaces to two, although the enclosing block is indented by
+four:
+
+```sh
+node execute-parser.cjs swparser.cjs semwhitespace_bad_dedent.src
+```
+
+It exits with an indentation error from the lexer:
+
+```text
+Inconsistent indentation: 2 does not match an outer indentation level
 ```
 
 The grammar uses two pseudo-tokens `INDENT` and `DEDENT` to represent indentation changes. The lexer returns them as a stack of tokens, which the parser consumes in reverse order. The grammar uses `%options token-stack` to enable this behavior.
@@ -303,14 +318,14 @@ spc			[\t \u00a0\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u20
 "if"				return 'IF';
 "else"				return 'ELSE';
 "print"				return 'PRINT';
-":"			     	return 'COLON';
-"("				    this.begin('EXPR'); return 'LPAREN';
-")"				    this.popState(); return 'RPAREN';
+":"				return 'COLON';
+"("				this.begin('EXPR'); return 'LPAREN';
+")"				this.popState(); return 'RPAREN';
 \"[^\"]*\"|\'[^\']*\'		yytext = yytext.substr(1,yyleng-2); return 'STRING';
-"+"				    return 'PLUS';
-"-"				    return 'MINUS';
+"+"				return 'PLUS';
+"-"				return 'MINUS';
 {id}				return 'ID';
-\d+				    return 'NATLITERAL';
+\d+				return 'NATLITERAL';
 <<EOF>>				return "ENDOFFILE";
 <INITIAL>\s*<<EOF>>		%{
 					// remaining DEDENTs implied by EOF, regardless of tabs/spaces
@@ -332,10 +347,18 @@ spc			[\t \u00a0\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u20
 					}
 				
 					var tokens = [];
-				
-					while (indentation < _iemitstack[0]) {
+					var levelsToClose = 0;
+					while (indentation < _iemitstack[levelsToClose]) {
+						levelsToClose++;
+					}
+					if (indentation !== _iemitstack[levelsToClose]) {
+						throw new Error('Inconsistent indentation: ' + indentation +
+							' does not match an outer indentation level');
+					}
+					while (levelsToClose > 0) {
 						tokens.unshift("DEDENT");
 						_iemitstack.shift();
+						levelsToClose--;
 					}
 					if (tokens.length) return tokens;
 				%}
@@ -359,7 +382,9 @@ so indentation changes inside parenthesized expressions do not produce
 The separate `_iemitstack` tracks indentation levels, starting at zero.
 After a newline in `INITIAL`, the lexer measures the leading whitespace:
 increased indentation pushes a level and returns `INDENT`; decreased
-indentation pops levels and returns one `DEDENT` for each level removed.
+indentation must match a previously seen level. The lexer rejects an
+inconsistent dedent; otherwise it pops the closed levels and returns one
+`DEDENT` for each.
 
 At end of input, the EOF rule emits any remaining `DEDENT` tokens so the
 parser can close all open blocks. 

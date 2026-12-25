@@ -372,6 +372,14 @@ exports["test semantic whitespace example"] = function () {
         assert.strictEqual(parse.status, 0, parse.stderr);
         assert.ok(parse.stdout.includes('["print","alternative"]'));
         assert.ok(parse.stdout.endsWith('true\n'));
+        var invalidDedent = spawnSync(process.execPath, [
+            '-e',
+            "var fs = require('fs'); require(process.argv[1]).parse(fs.readFileSync(process.argv[2], 'utf8'));",
+            output,
+            path.join(examples, 'semwhitespace_bad_dedent.src')
+        ], { encoding: 'utf8' });
+        assert.notStrictEqual(invalidDedent.status, 0);
+        assert.match(invalidDedent.stderr, /Inconsistent indentation: 2 does not match an outer indentation level/);
     } finally {
         fs.rmSync(dir, { recursive: true, force: true });
     }
