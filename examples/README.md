@@ -392,3 +392,19 @@ parser can close all open blocks.
 These tokens work with the grammar's
 `%options token-stack` setting, which lets the lexer return multiple pending
 tokens as an array.
+
+The grammar uses the `INDENT` and `DEDENT` tokens to recognize nested blocks of statements. 
+
+```ebnf
+stmt_block
+	: INDENT stmt_list DEDENT
+	{ $$ = $stmt_list; }
+	;
+```
+
+Whe using `%options token-stack`, **the parser consumes the array in reverse order**, because `tokenStackLex` uses `pop()` both to remove the first token and to extract them from the returned array (jison.js).
+
+Because of that, when there are multiple levels to close, `unshift()` leaves the array in reverse order from what is desired. For example, when closing the inner block first and then the outer block, the array conceptually becomes `[DEDENT_exterior, DEDENT_interior]`; the parser extracts the last element first: `DEDENT_interior`, and then `DEDENT_exterior`.
+
+Although here all tokens are `DEDENT`, the order is not distinguished by their names, but it does matter when combining different tokens.
+
