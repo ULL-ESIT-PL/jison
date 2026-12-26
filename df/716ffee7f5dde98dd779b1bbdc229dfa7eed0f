@@ -1,0 +1,16 @@
+examples/semwhitespace_lex.jison
+  h_a580421f60d2d7 51
+examples/README.md
+  h_a580421f60d2d7 304
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "df716ffee7f5dde98dd779b1bbdc229dfa7eed0f",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
