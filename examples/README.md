@@ -308,7 +308,7 @@ Inconsistent indentation: 2 does not match an outer indentation level
 
 The grammar uses two pseudo-tokens `INDENT` and `DEDENT` to represent indentation changes. The lexer returns them as a stack of tokens, which the parser consumes in reverse order. The grammar uses `%options token-stack` to enable this behavior.
 
-Here is the code of the lexer [semwhitespace_lex.jison](semwhitespace_lex.jison):
+Here is the code of the lexer in file [semwhitespace_lex.jison](semwhitespace_lex.jison):
 
 ```js
 /* Demonstrates semantic whitespace pseudo-tokens, INDENT/DEDENT. */
