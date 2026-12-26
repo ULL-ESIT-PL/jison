@@ -250,6 +250,8 @@ documentation.
 
 ### Semantic whitespace example
 
+#### Running the example
+
 Compile the grammar [semwhitespace.jison](semwhitespace.jison) with its separated lexer at [semwhitespace_lex.jison](semwhitespace_lex.jison):
 
 ```sh
@@ -301,6 +303,8 @@ It exits with an indentation error from the lexer:
 ```text
 Inconsistent indentation: 2 does not match an outer indentation level
 ```
+
+#### The way it works
 
 The grammar uses two pseudo-tokens `INDENT` and `DEDENT` to represent indentation changes. The lexer returns them as a stack of tokens, which the parser consumes in reverse order. The grammar uses `%options token-stack` to enable this behavior.
 
