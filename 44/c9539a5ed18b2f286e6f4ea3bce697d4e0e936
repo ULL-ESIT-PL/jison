@@ -1,0 +1,27 @@
+examples/README.md
+  h_a580421f60d2d7 395-410
+  h_a580421f60d2d7 394
+docs/examples_calculator-example.js.html
+  h_a580421f60d2d7 117
+docs/index.html
+  h_a580421f60d2d7 92
+docs/lib_cli.js.html
+  h_a580421f60d2d7 373
+docs/lib_jison.js.html
+  h_a580421f60d2d7 2088
+docs/module-CalculatorExample.html
+  h_a580421f60d2d7 576
+docs/module-Jison.html
+  h_a580421f60d2d7 1094
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "44c9539a5ed18b2f286e6f4ea3bce697d4e0e936",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
