@@ -1,0 +1,14 @@
+examples/README.md
+  h_a580421f60d2d7 304
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "70603a26ccca64946d563412eeb6be33f6cc34f6",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
