@@ -301,7 +301,7 @@ node execute-parser.cjs swparser.cjs semwhitespace_bad_dedent.src
 It exits with an indentation error from the lexer:
 
 ```text
-Inconsistent indentation at line 4:2: 2 does not match an outer indentation level of 0
+Inconsistent indentation at line 4:2: 2 does not match an outer indentation level
 ```
 
 #### The way it works

@@ -48,7 +48,7 @@ spc			[\t \u00a0\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u20
                         var lineCount = (yytext.match(/[\n\r]/g) || []).length + yylloc.first_line;
                         var columnCount = yytext.length - yytext.lastIndexOf('\n') - 1;
 						throw new Error(`Inconsistent indentation at line ${lineCount}:${columnCount}: ` + indentation +
-							' does not match an outer indentation level of '+ _iemitstack[levelsToClose]);
+							' does not match an outer indentation level');
 					}
 					while (levelsToClose > 0) {
 						tokens.unshift("DEDENT");
