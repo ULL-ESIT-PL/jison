@@ -406,9 +406,9 @@ stmt_block
 	;
 ```
 
-Whe using `%options token-stack`, **the parser consumes the array in reverse order**, because `tokenStackLex` uses `pop()` both to remove the first token and to extract them from the returned array (jison.js).
+Whe using `%options token-stack`, **the parser consumes the array in reverse order**, (For a more detailed explanation, look at the function `tokenStackLex` in [jison.js](/lib/jison.js). The function `tokenStackLex` uses `pop()` both to remove the first token and to extract them from the returned array).
 
-Because of that, when there are multiple levels to close, `unshift()` leaves the array in reverse order from what is desired. For example, when closing the inner block first and then the outer block, the array conceptually becomes `[DEDENT_exterior, DEDENT_interior]`; the parser extracts the last element first: `DEDENT_interior`, and then `DEDENT_exterior`.
+When there are multiple levels to close, `unshift()` leaves the array in reverse order from what is desired. For example, when closing the inner block first and then the outer block, the array conceptually becomes `[DEDENT_exterior, DEDENT_interior]`; the parser extracts the last element first: `DEDENT_interior`, and then `DEDENT_exterior`.
 
 Although here all tokens are `DEDENT`, the order is not distinguished by their names, but it does matter when combining different tokens.
 
