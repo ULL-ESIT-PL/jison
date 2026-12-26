@@ -411,15 +411,14 @@ Look at the function `tokenStackLex` in [jison.js](/lib/jison.js). The function 
 
 ```js
 function tokenStackLex() {
-    var token;
-    token = tstack.pop() || lexer.lex() || EOF;
-    // if token isn't its numeric value, convert
-    if (typeof token !== 'number') {
+    var token;  
+    token = tstack.pop() || lexer.lex() || EOF; // tstack is the parser object (self)  token stack
+    if (typeof token !== 'number') { // Token is a String or an Array. It can be numeric when, for instance, we are the EOF 
         if (token instanceof Array) {
             tstack = token;
             token = tstack.pop();
         }
-        token = self.symbols_[token] || token;
+        token = self.symbols_[token] || token; // Get the numeric internal representation of the token for the tables; self is the parser object
     }
     return token;
 }
