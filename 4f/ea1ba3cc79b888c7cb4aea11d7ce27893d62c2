@@ -1,0 +1,32 @@
+examples/semwhitespace_valid.src
+  h_a580421f60d2d7 4
+examples/semwhitespace_lex_conventional.jison
+  h_a580421f60d2d7 1-19,36
+  s_f5507eac05f2f9::t_dd20961fd00b86 20-35,37-68
+tests/parser/generator.js
+  s_f5507eac05f2f9::t_228170f28648a0 388-419,421-431
+  s_f5507eac05f2f9::t_d8f62808659b7e 420
+examples/README.md
+  s_f5507eac05f2f9::t_d8f62808659b7e 456-479
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4fea1ba3cc79b888c7cb4aea11d7ce27893d62c2",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  },
+  "sessions": {
+    "s_f5507eac05f2f9": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "849d0c18-356d-48c9-aac3-c19891b12a19",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
