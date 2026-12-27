@@ -379,7 +379,7 @@ exports["test semantic whitespace example"] = function () {
             path.join(examples, 'semwhitespace_bad_dedent.src')
         ], { encoding: 'utf8' });
         assert.notStrictEqual(invalidDedent.status, 0);
-        assert.match(invalidDedent.stderr, /Inconsistent indentation: 2 does not match an outer indentation level/);
+        assert.match(invalidDedent.stderr, /Inconsistent indentation.*: 2 does not match an outer indentation level/);
     } finally {
         fs.rmSync(dir, { recursive: true, force: true });
     }
