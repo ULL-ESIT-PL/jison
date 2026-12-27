@@ -46,7 +46,16 @@ stmt_list
 
 stmt_block
 	: INDENT stmt_list DEDENT
-	{ $$ = $stmt_list; }
+	  { 
+        console.error(`{  
+  INDENT: ${JSON.stringify($1)},
+  ILOC: ${JSON.stringify(@1)},
+  DEDENT: ${JSON.stringify($3)},
+  DLOC: ${JSON.stringify(@3)},
+  AST: ${JSON.stringify($2[1])}
+}`); 
+        $$ = $stmt_list; 
+      }
 	;
 
 atom
