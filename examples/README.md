@@ -453,3 +453,27 @@ For example, when closing the inner block first and then the outer block, the ar
 
 Although here all tokens are `DEDENT`, the order is not distinguished by their names, but it does matter when combining different tokens.
 
+### Semantic whitespace without parser token-stack
+
+[`semwhitespace_lex_conventional.jison`](semwhitespace_lex_conventional.jison)
+is an alternative lexer that returns one token per `lex()` call. It keeps
+indentation levels and pending tokens on the lexer instance. Its `setInput`
+wrapper resets both for each parse, and its `lex` wrapper delivers pending
+`DEDENT` tokens before scanning further. At EOF it queues the remaining
+`DEDENT` tokens followed by `ENDOFFILE`.
+
+The existing grammar enables parser-side token stacking, so remove that
+directive from a temporary copy when trying the conventional lexer:
+
+```sh
+tmpdir=$(mktemp -d)
+sed '/^%options token-stack$/d' semwhitespace.jison > "$tmpdir/grammar.jison"
+node ../lib/cli.js "$tmpdir/grammar.jison" semwhitespace_lex_conventional.jison -o "$tmpdir/parser.cjs"
+node execute-parser.cjs "$tmpdir/parser.cjs" semwhitespace_valid.src
+rm "$tmpdir/grammar.jison" "$tmpdir/parser.cjs"
+rmdir "$tmpdir"
+```
+
+The lexer rejects inconsistent dedents, and the parser validates block
+structure just as in the token-stack example.
+

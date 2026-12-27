@@ -385,6 +385,50 @@ exports["test semantic whitespace example"] = function () {
     }
 };
 
+exports["test conventional semantic whitespace lexer"] = function () {
+    var root = path.resolve(__dirname, '../..');
+    var examples = path.join(root, 'examples');
+    var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-whitespace-conventional-'));
+    var grammar = path.join(dir, 'grammar.jison');
+    var script = [
+        "const assert = require('node:assert/strict');",
+        "const fs = require('node:fs');",
+        "const parser = require(process.argv[1]).parser;",
+        "const valid = fs.readFileSync(process.argv[2], 'utf8');",
+        "const bad = fs.readFileSync(process.argv[3], 'utf8');",
+        "console.log = console.error = function () {};",
+        "assert.equal(parser.parse(valid), true);",
+        "assert.equal(parser.parse('if (a):\\n    if (b):\\n        print \"nested\"\\nprint \"done\"'), true);",
+        "assert.equal(parser.parse('if (a):\\n    if (b):\\n        print \"nested\"'), true);",
+        "assert.throws(() => parser.parse(bad), /Inconsistent indentation/);",
+        "assert.equal(parser.parse(valid), true);",
+        "assert.throws(() => parser.parse('if (a):\\n    unexpected'));",
+        "assert.equal(parser.parse(valid), true);"
+    ].join('\n');
+
+    try {
+        var source = fs.readFileSync(path.join(examples, 'semwhitespace.jison'), 'utf8');
+        assert.match(source, /^%options token-stack$/m);
+        fs.writeFileSync(grammar, source.replace(/^%options token-stack\s*$/m, ''));
+        var output = path.join(dir, 'parser.cjs');
+        var build = spawnSync(process.execPath, [
+            path.join(root, 'lib/cli.js'), grammar,
+            path.join(examples, 'semwhitespace_lex_conventional.jison'), '-o', output
+        ], { encoding: 'utf8' });
+        if (build.error) throw build.error;
+        assert.strictEqual(build.status, 0, build.stderr);
+        assert.ok(!fs.readFileSync(output, 'utf8').includes('tstack.pop()'));
+        var parse = spawnSync(process.execPath, [
+            '-e', script, output, path.join(examples, 'semwhitespace_valid.src'),
+            path.join(examples, 'semwhitespace_bad_dedent.src')
+        ], { encoding: 'utf8' });
+        if (parse.error) throw parse.error;
+        assert.strictEqual(parse.status, 0, parse.stderr);
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+};
+
 exports["test CLI parser type precedence"] = function () {
     var cli = path.resolve(__dirname, '../../lib/cli.js');
     var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-cli-parser-type-'));
