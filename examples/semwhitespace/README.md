@@ -216,11 +216,25 @@ wrapper resets both for each parse, and its `lex` wrapper delivers pending
 The existing grammar enables parser-side token stacking, so remove that
 directive from a temporary copy when trying the conventional lexer:
 
+First create a temporary directory, 
 ```sh
 tmpdir=$(mktemp -d)
+```
+then remove the `%options token-stack` line from the grammar 
+```sh
 sed '/^%options token-stack$/d' semwhitespace.jison > "$tmpdir/grammar.jison"
+```
+and compile it with the conventional lexer:
+```sh
 node ../lib/cli.js "$tmpdir/grammar.jison" semwhitespace_lex_conventional.jison -o "$tmpdir/parser.cjs"
+```
+Execute the parser on a valid input:
+
+```sh
 node "$tmpdir/parser.cjs" semwhitespace_valid.src
+```
+Clean up the temporary directory:
+```sh
 rm "$tmpdir/grammar.jison" "$tmpdir/parser.cjs"
 rmdir "$tmpdir"
 ```
