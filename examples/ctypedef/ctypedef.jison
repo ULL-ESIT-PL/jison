@@ -15,7 +15,7 @@ number\b         return 'number'
 [a-zA-Z_]\w*     return yy.types.has(yytext) ? 'TYPENAME' : 'ID'
 ";"              return ';'
 "="              return '='
-"+"              return '+'
+[-+*/]           return yytext
 <<EOF>>          return 'EOF'
 /lex
 
@@ -27,7 +27,7 @@ stmts    : stmt | stmts stmt ;
 stmt
   : typehead ';'
   | TYPENAME ID ';'           { yy.out.push(`${$2} : ${$1}`); yy.declared.set($2, $1); }
-  | ID '=' expr ';'           { yy.symbols.set($1, $3); }
+  | ID '=' expr ';'           { yy.isDeclared($1); yy.symbols.set($1, $3); }
   | expr ';'                  { yy.out.push($1); }
   ;
 typehead : TYPE ID '=' 'number'            { yy.types.add($2); } ;
