@@ -30,34 +30,6 @@ node precedence-parser.cjs --string '1 + 2 * 3'
 Pass a filename instead of `--string` to read that file, or use `-` for stdin.
 Grammar actions that print output will still print it independently.
 
-You can also use the [execute-parser.cjs](execute-parser.cjs) script to run a generated parser on an input file:
-
-```sh
-./execute-parser.cjs precedence-parser.cjs '1+2*3'
-```
-Which will output:
-
-```
-Input file does not exist: /Users/casianorodriguezleon/campus-virtual/2122/learning/jison-learning/zaach-original/jison/examples/1+2*3. Interpreting second argument 1+2*3 as input string
-[ 1, '+', [ 2, '*', 3 ] ]
-```
-Or alternatively;
-
-```sh
-./execute-parser.cjs precedence-parser.cjs
-```
-Which will output:
-
-```
-No input file provided. Reading from stdin.. (press CTRL+D to end input)
-```
-The type
-
-```
-1 + 2 * 3
-CTRL-D
-```
-
 ### ESM parser
 
 By default, the CLI generates CommonJS. A `.mjs` extension alone does not
@@ -96,7 +68,10 @@ or `--string` followed by a literal:
 ```sh
 echo "2 + 3 * 4" | node calculator.cjs -
 ```
-
+or
+```sh
+node calculator.cjs --string "2 + 3 * 4"
+```
 The calculator grammar prints its result as an action; direct execution also
 prints the parser's return value.
 
