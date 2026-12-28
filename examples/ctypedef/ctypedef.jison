@@ -26,7 +26,7 @@ program  : stmts EOF          { return yy.out; } ;
 stmts    : stmt | stmts stmt ;
 stmt
   : typehead ';'
-  | TYPENAME ID ';'           { yy.out.push(`${$2} : ${$1}`); }
+  | TYPENAME ID ';'           { yy.out.push(`${$2} : ${$1}`); yy.declared.set($2, $1); }
   | ID '=' expr ';'           { yy.symbols.set($1, $3); }
   | expr ';'                  { yy.out.push($1); }
   ;
