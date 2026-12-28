@@ -220,7 +220,7 @@ directive from a temporary copy when trying the conventional lexer:
 tmpdir=$(mktemp -d)
 sed '/^%options token-stack$/d' semwhitespace.jison > "$tmpdir/grammar.jison"
 node ../lib/cli.js "$tmpdir/grammar.jison" semwhitespace_lex_conventional.jison -o "$tmpdir/parser.cjs"
-node execute-parser.cjs "$tmpdir/parser.cjs" semwhitespace_valid.src
+node "$tmpdir/parser.cjs" semwhitespace_valid.src
 rm "$tmpdir/grammar.jison" "$tmpdir/parser.cjs"
 rmdir "$tmpdir"
 ```
