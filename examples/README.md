@@ -57,6 +57,13 @@ The generated ESM exports `{ parser }`; see
 result rather than printing it. The calculator grammar prints the result as
 part of its semantic action.
 
+```sh 
+➜  examples git:(master) node
+> const { parser } = await import("./calculator.mjs")
+> parser.parse("5+3")
+8
+```
+
 ### CommonJS parser with `parse`
 
 Generate the same calculator as CommonJS and use the exported `parse`
