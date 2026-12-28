@@ -247,6 +247,7 @@ node -e "console.log(JSON.stringify(require('./classy-parser.cjs').parse('main {
 | [`phraser.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/phraser.jison) | Separates HTML tags, words and other characters, with optional lexer handlers; by default it returns the reconstructed input. Generate it and parse `<b>Hello</b>`. |
 | [`classy.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/classy.jison) | ClassyLang syntax recognizer for classes, methods and expressions. Pair it with [`classy.jisonlex`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/classy.jisonlex), as above; successful recognition returns `true`. |
 | [`classy_ast.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/classy_ast.jison) | ClassyLang grammar with semantic actions that return an AST. Use it with `classy.jisonlex` as shown above. |
+| [`classy_test.src`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/classy_test.src) | is an additional ClassyLang input. |
 | [`nv_classy_ast.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/nv_classy_ast.jison) | ClassyLang AST variant demonstrating named semantic values and aliases. Use it with `classy.jisonlex`; it also prints the AST. |
 | [`dism.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/dism.jison) | Grammar for a small assembly-like instruction language, including labels and an empty instruction list. It has no lexer; supply one matching its tokens. |
 | [`dism_lr0.jison`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/dism_lr0.jison) | Left-recursive, non-empty instruction-list variant of the DISM grammar. It also needs a lexer. |
@@ -259,9 +260,10 @@ node -e "console.log(JSON.stringify(require('./classy-parser.cjs').parse('main {
 | [`json.js`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/json.js) | JavaScript definition of a JSON recognition grammar. Run `node json.js > jsoncheck.cjs`, then call `require('./jsoncheck.cjs').parse(input)`. |
 | [`json_ast.js`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/json_ast.js) | JSON grammar with actions that build JavaScript values. Run `node json_ast.js > jsonparse.cjs`, then call `require('./jsonparse.cjs').parse(input)`. |
 
-[`classy_test.src`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/classy_test.src) is an additional ClassyLang input.
 Generated parsers are ordinary files; remove them when they are no longer
-needed. See the [main README](../README.md) for the complete CLI and API
+needed. 
+
+See the [main README](../README.md) for the complete CLI and API
 documentation.
 
 ### Using the .yy attribute
