@@ -27,7 +27,18 @@ the result as formatted JSON:
 node precedence-parser.cjs --string '1 + 2 * 3'
 ```
 
-Pass a filename instead of `--string` to read that file, or use `-` for stdin.
+Pass a filename instead of `--string` to read that file, 
+
+```sh
+echo '2 + 3 * 4' > input.txt
+node precedence-parser.cjs input.txt
+```
+or use `-` for stdin:
+
+```sh
+echo '2 + 3 * 4' | node precedence-parser.cjs -
+```
+
 Grammar actions that print output will still print it independently.
 
 ### ESM parser
