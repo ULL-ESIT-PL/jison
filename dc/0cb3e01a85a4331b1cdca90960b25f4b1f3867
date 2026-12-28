@@ -1,0 +1,14 @@
+tests/parser/generator.js
+  h_a580421f60d2d7 355,390
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dc0cb3e01a85a4331b1cdca90960b25f4b1f3867",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
