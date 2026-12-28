@@ -1,0 +1,18 @@
+examples/ctypedef/README.md
+  h_a580421f60d2d7 3
+examples/ctypedef/ctypedef.jison
+  h_a580421f60d2d7 29
+examples/ctypedef/use-ctypedef.cjs
+  h_a580421f60d2d7 6,10,15-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ad1d790f16ad059f77db98d1a1d029495601c351",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
