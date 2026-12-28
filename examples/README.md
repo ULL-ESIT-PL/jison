@@ -259,10 +259,16 @@ node -e "console.log(JSON.stringify(require('./classy-parser.cjs').parse('main {
 | [`json.js`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/json.js) | JavaScript definition of a JSON recognition grammar. Run `node json.js > jsoncheck.cjs`, then call `require('./jsoncheck.cjs').parse(input)`. |
 | [`json_ast.js`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/json_ast.js) | JSON grammar with actions that build JavaScript values. Run `node json_ast.js > jsonparse.cjs`, then call `require('./jsonparse.cjs').parse(input)`. |
 
-[`classy_test.src`](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/classy_test.src) is an additional ClassyLang input.
+[`classy_test.src`](https://github.com/ULL-ESIT-PL/j
+ison/blob/master/examples/classy_test.src) is an additional ClassyLang input.
 Generated parsers are ordinary files; remove them when they are no longer
 needed. See the [main README](../README.md) for the complete CLI and API
 documentation.
+
+## Using the .yy attribute
+
+See folder [ctypedef](ctypedef) for an example of using `parser.yy` to share state between the parser and the lexer.
+It illustrates the classical C lexer hack, where the lexer needs to know which identifiers are types and which are variables. The parser maintains a set of type names in `parser.yy.types`, and the lexer checks that set to return either `TYPENAME` or `ID`. The parser also maintains a symbol table in `parser.yy.symbols` and an output array in `parser.yy.out`.
 
 ### Semantic whitespace example
 
