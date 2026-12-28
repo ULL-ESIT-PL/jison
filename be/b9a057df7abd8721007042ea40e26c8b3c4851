@@ -1,0 +1,14 @@
+examples/calculator.cjs
+  h_a580421f60d2d7 1-673
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "beb9a057df7abd8721007042ea40e26c8b3c4851",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
