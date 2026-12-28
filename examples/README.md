@@ -265,7 +265,7 @@ Generated parsers are ordinary files; remove them when they are no longer
 needed. See the [main README](../README.md) for the complete CLI and API
 documentation.
 
-## Using the .yy attribute
+### Using the .yy attribute
 
 See folder [ctypedef](ctypedef) for an example of using `parser.yy` to share state between the parser and the lexer.
 It illustrates the classical C lexer hack, where the lexer needs to know which identifiers are types and which are variables. The parser maintains a set of type names in `parser.yy.types`, and the lexer checks that set to return either `TYPENAME` or `ID`. The parser also maintains a symbol table in `parser.yy.symbols` and an output array in `parser.yy.out`.
