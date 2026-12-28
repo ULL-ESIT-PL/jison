@@ -67,7 +67,7 @@ You can test the ESM parser interactively with Node.js REPL:
 > parser.main
 undefined
 ```
-The current version of Jison does not provide a `main` method for ESM parsers; they are intended to be imported and used programmatically. You can also run a one-liner with `node --input-type=module`:
+The current version of Jison does not provide a `main` method for ESM parsers; You can run a one-liner with `node --input-type=module`:
 
 ```
 node --input-type=module -e "import {parser} from './calculator.mjs'; parser.parse('2+3');"  
