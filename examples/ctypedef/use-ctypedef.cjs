@@ -6,7 +6,6 @@ parser.yy = {
   out: [],
   lookup(name) {
     if (!this.symbols.has(name)) throw new Error(`${name} not defined`);
-    if (this.types.has(name)) throw new Error(`${name} is a type name, not a value`);
     return this.symbols.get(name);
   }
 };
