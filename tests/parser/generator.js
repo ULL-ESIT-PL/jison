@@ -462,6 +462,78 @@ exports["test CLI parser type precedence"] = function () {
     }
 };
 
+exports["test generated CommonJS main"] = function () {
+    var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-main-'));
+    var grammar = {
+        lex: { rules: [["[a-z]+", "return 'WORD';"]] },
+        bnf: { S: [["WORD", "return {word: $1};"], ["", "return 'empty';"]] }
+    };
+    var inputFile = path.join(dir, 'input.txt');
+    var output = path.join(dir, 'parser.cjs');
+
+    function run(args, input) {
+        var result = spawnSync(process.execPath, [output].concat(args), {
+            cwd: dir, input: input, encoding: 'utf8'
+        });
+        if (result.error) throw result.error;
+        return result;
+    }
+
+    try {
+        fs.writeFileSync(inputFile, 'hello');
+        fs.writeFileSync(output, new Jison.Generator(grammar).generateCommonJSModule());
+        var expected = '{\n  "word": "hello"\n}\n';
+        [
+            run([inputFile]),
+            run(['-'], 'hello'),
+            run(['--string', 'hello'])
+        ].forEach(function (result) {
+            assert.strictEqual(result.status, 0, result.stderr);
+            assert.strictEqual(result.stdout, expected);
+        });
+        var empty = run(['--string', '']);
+        assert.strictEqual(empty.status, 0, empty.stderr);
+        assert.strictEqual(empty.stdout, 'empty\n');
+
+        var generated = require(output);
+        assert.deepStrictEqual(generated.main(['parser', '--string', 'hello']), { word: 'hello' });
+        assert.strictEqual(generated.main(['parser', '--string', '']), 'empty');
+        var programmatic = execFileSync(process.execPath, [
+            '-e',
+            "process.stdout.write(JSON.stringify(require(process.argv[1]).main(['parser', '--string', 'hello'])));",
+            output
+        ], { encoding: 'utf8' });
+        assert.strictEqual(programmatic, '{"word":"hello"}');
+
+        var missingString = run(['--string']);
+        assert.notStrictEqual(missingString.status, 0);
+        assert.match(missingString.stdout, /Usage:/);
+        var missingFile = run(['missing-file']);
+        assert.notStrictEqual(missingFile.status, 0);
+        assert.match(missingFile.stderr, /ENOENT/);
+        var invalid = run(['--string', '!']);
+        assert.notStrictEqual(invalid.status, 0);
+        assert.match(invalid.stderr, /Lexical error/);
+
+        ['console', 'JSON', 'globalThis', 'result'].forEach(function (name) {
+            fs.writeFileSync(output, new Jison.Generator(grammar)
+                .generateCommonJSModule({ moduleName: name }));
+            var result = run(['--string', 'hello']);
+            assert.strictEqual(result.status, 0, name + ': ' + result.stderr);
+            assert.strictEqual(result.stdout, expected);
+        });
+
+        fs.writeFileSync(output, new Jison.Generator(grammar).generateCommonJSModule({
+            moduleMain: "function () { return 'custom'; }"
+        }));
+        var custom = run([]);
+        assert.strictEqual(custom.status, 0, custom.stderr);
+        assert.strictEqual(custom.stdout, '');
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+};
+
 exports["test CLI parser type declarations"] = function () {
     var cli = path.resolve(__dirname, '../../lib/cli.js');
     var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-cli-types-'));

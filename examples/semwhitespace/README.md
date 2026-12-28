@@ -12,7 +12,7 @@ Compile the grammar [semwhitespace.jison](semwhitespace.jison) with its separate
 Run it on a valid input like [semwhitespace_valid.src](semwhitespace_valid.src) containing nested `if`/`else` statements:
 
 ```sh
-node execute-parser.cjs swparser.cjs semwhitespace_valid.src
+node swparser.cjs semwhitespace_valid.src
 ```
 
 The grammar prints the AST and the executor prints the successful parse result:
@@ -28,7 +28,7 @@ input file, then calls `parse`.
 The input [semwhitespace_ex.src](semwhitespace_ex.src) intentionally has a syntax error: the `else` branch is not indented as a block. The parser reports the unexpected `PRINT` token:
 
 ```sh
-node execute-parser.cjs swparser.cjs semwhitespace_ex.src
+node swparser.cjs semwhitespace_ex.src
 ```
 
 It exits with an error and reports the first unexpected indentation:
@@ -181,7 +181,7 @@ function tokenStackLex() {
 
 When there are multiple levels to close, `unshift()` leaves the array in reverse order from what is desired. 
 
-````js
+```js
     var tokens = [];
     var levelsToClose = 0;
     while (indentation < _iemitstack[levelsToClose]) {

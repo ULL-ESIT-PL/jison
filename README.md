@@ -214,14 +214,25 @@ generation throws an error identifying the transformation. The original
 error is available as `error.cause`; Jison does not silently generate a
 parser without the requested transformation.
 
-Generated CommonJS parsers expose `main(args)`. Pass a file name to parse
-that file, or pass `-` to read the input from standard input:
+Generated CommonJS parsers can be run directly with a file, standard input,
+or an explicit literal string:
 
 ```sh
+node parser.cjs input.txt
 echo "x" | node parser.cjs -
+node parser.cjs --string "x"
 ```
 
-Calling `main` without a file argument retains the existing usage error.
+Direct execution prints the parse result: strings and numbers as text, and
+other results through `JSON.stringify(result, null, 2)`. Serialization errors
+are reported. Actions in the grammar can also print their own output. An
+unreadable file is an error, not a literal input string.
+
+The exported `main(args)` accepts `["parser", "input.txt"]`,
+`["parser", "-"]`, or `["parser", "--string", "x"]`. It returns the parse
+result without printing it itself. Calling it without an input retains the
+existing usage error. Custom `moduleMain` functions retain their own behavior.
+These direct-execution features do not apply to generated ESM parsers.
 
 ## TypeScript API
 

@@ -19,6 +19,17 @@ node ../lib/cli.js precedence.jison -o precedence-parser.cjs
 node -e "console.log(JSON.stringify(require('./precedence-parser.cjs').parse('1 + 2 * 3')))"
 # [1,"+",[2,"*",3]]
 ```
+
+The generated CommonJS parser can also parse a literal directly and print
+the result as formatted JSON:
+
+```sh
+node precedence-parser.cjs --string '1 + 2 * 3'
+```
+
+Pass a filename instead of `--string` to read that file, or use `-` for stdin.
+Grammar actions that print output will still print it independently.
+
 You can also use the [execute-parser.cjs](execute-parser.cjs) script to run a generated parser on an input file:
 
 ```sh
@@ -79,11 +90,15 @@ node use-calculator.cjs "2 + 3 * 4"
 CommonJS module exposes `parse`, `parser`, `Parser`, and `main`; the
 ESM module exposes only `parser`.
 
-The CommonJS `main` function accepts a file name or `-` for standard input:
+The CommonJS `main` function accepts a file name, `-` for standard input,
+or `--string` followed by a literal:
 
 ```sh
 echo "2 + 3 * 4" | node calculator.cjs -
 ```
+
+The calculator grammar prints its result as an action; direct execution also
+prints the parser's return value.
 
 ### Programmatic API
 
