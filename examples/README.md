@@ -57,11 +57,20 @@ The generated ESM exports `{ parser }`; see
 result rather than printing it. The calculator grammar prints the result as
 part of its semantic action.
 
+You can test the ESM parser interactively with Node.js REPL:
+
 ```sh 
 ➜  examples git:(master) node
 > const { parser } = await import("./calculator.mjs")
 > parser.parse("5+3")
 8
+> parser.main
+undefined
+```
+The current version of Jison does not provide a `main` method for ESM parsers; they are intended to be imported and used programmatically. You can also run a one-liner with `node --input-type=module`:
+
+```
+node --input-type=module -e "import {parser} from './calculator.mjs'; parser.parse('2+3');"  
 ```
 
 ### CommonJS parser with `parse`
