@@ -1,3 +1,5 @@
+# The use of `parser.yy`: The C Type Definition as an Example
+
 The [ctypedef.jison](./ctypedef.jison) example uses `parser.yy` so that the lexer can distinguish type names from ordinary identifiers (the classic C lexer hack).
 
 The function of the `parser.yy` attribute is to be the shared context between the host program (see [use-ctypedef.cjs](./use-ctypedef.cjs)), the parser, and the lexer. It allows you to share state between the parser and the lexer, and also to share state between the parser and the [host program](./use-ctypedef.cjs), the lexical analyzer, and the semantic actions, without resorting to global variables.
