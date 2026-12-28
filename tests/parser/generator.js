@@ -352,7 +352,7 @@ exports["test CLI grammar to JSON conversion"] = function () {
 
 exports["test semantic whitespace example"] = function () {
     var root = path.resolve(__dirname, '../..');
-    var examples = path.join(root, 'examples');
+    var examples = path.join(root, 'examples', 'semwhitespace');
     var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-whitespace-'));
     var output = path.join(dir, 'parser.cjs');
     try {
@@ -387,7 +387,7 @@ exports["test semantic whitespace example"] = function () {
 
 exports["test conventional semantic whitespace lexer"] = function () {
     var root = path.resolve(__dirname, '../..');
-    var examples = path.join(root, 'examples');
+    var examples = path.join(root, 'examples', 'semwhitespace');
     var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-whitespace-conventional-'));
     var grammar = path.join(dir, 'grammar.jison');
     var script = [
