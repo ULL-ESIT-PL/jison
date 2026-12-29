@@ -162,7 +162,8 @@ cat classy.jison | jison -J - classy.jisonlex
 
 Without `-o`, JSON is written to standard output, including when a grammar
 file is supplied. An external lexer is stored in the `lex` property and
-replaces any embedded lexer. See [examples/calculator.json](examples/calculator.json) for the result of `jison-J `[`calculator.jison`](examples/calculator.jison) `-o calculator.json -m es6 -p lr` .
+replaces any embedded lexer. 
+
 - Grammar comments and formatting are not preserved. 
 - Existing JSON/JSON5 input is also accepted: `.json` files are detected automatically, while 
 - `-j` selects JSON5 input explicitly, including for stdin. 
@@ -172,7 +173,7 @@ replaces any embedded lexer. See [examples/calculator.json](examples/calculator.
   node ./calculator.cjs --string '3+2'
   ```
 - `--types` cannot be combined with `--to-json`; 
-- parser-generation options such as `-m` and `-p` do not affect the JSON output.
+- parser-generation options such as `-m` and `-p` do not affect the JSON output. See [examples/calculator.json](examples/calculator.json) for the result of `jison-J `[`calculator.jison`](examples/calculator.jison) `-o calculator.json -m es6 -p lr` . Notice that the generated JSON does not have a field for the `options`. You can apply them later when creating a parser from the JSON object: `jison calculator.json -m es6 -p lr -o calculator.mjs`
 
 ### Converting a grammar string to a JSON object
 
