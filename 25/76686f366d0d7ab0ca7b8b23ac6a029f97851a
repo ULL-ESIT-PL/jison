@@ -1,0 +1,16 @@
+package-lock.json
+  h_a580421f60d2d7 3,9
+package.json
+  h_a580421f60d2d7 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2576686f366d0d7ab0ca7b8b23ac6a029f97851a",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
