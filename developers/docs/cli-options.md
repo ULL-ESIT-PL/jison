@@ -108,3 +108,17 @@ Aquí `flex` y `ranges` son opciones del lexer; `token-stack` es una opción del
 
 ## Implementing `--module-name` in the CLI
 
+Se ha añadido `--module-name <NAME>` para elegir explícitamente el identificador del parser generado:
+
+```sh
+jison calculator.jison -m js -o calculator.js --module-name calculatorParser
+```
+
+En este ejemplo el código declara `var calculatorParser = ...`. La opción también afecta al identificador interno de CommonJS, pero sus exportaciones siguen llamándose `parser`, `Parser`, `parse` y `main`. En AMD y ESM el generador utiliza el identificador fijo `parser`, por lo que la opción no cambia esos módulos ni sus exportaciones. Tampoco modifica el JSON producido con `--to-json`.
+
+El nombre explícito prevalece sobre el derivado del archivo de salida o entrada y sobre `options.moduleName` de una gramática JSON. Sin la opción se conserva el comportamiento anterior: si hay un archivo de salida o entrada, se deriva el nombre de él; con entrada y salida estándar, se usa el nombre de la gramática si existe o `parser` por defecto.
+
+El nombre debe ser un identificador JavaScript ASCII válido en ECMAScript 5 y no una palabra reservada; de lo contrario, la CLI informa del error antes de escribir archivos. Conviene evitar nombres que oculten variables del entorno, como `exports`, `require`, `Object` o nombres utilizados en las acciones de la gramática.
+
+Con `--types` y salida CommonJS se mantiene `parser` como identificador interno por defecto, para que el nombre del archivo no oculte variables del entorno. Si se indica `--module-name`, se usa el nombre explícito también en este caso y corresponde al usuario evitar esas colisiones. Las declaraciones TypeScript conservan los mismos nombres exportados.
+

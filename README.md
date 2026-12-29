@@ -77,6 +77,7 @@ Then you can install `@ull-esit-pl/jison` with the usual command:
     -t, --debug               Debug mode
     -m, --module-type <TYPE>  The type of module to generate (commonjs, amd, js, es6, esm)
                                 (default: "commonjs")
+    --module-name <NAME>      Identifier for the generated parser (commonjs and js)
     -p, --parser-type <TYPE>  The type of algorithm to use for the parser
                                 (lr0, slr, lalr, lr; default: lalr)
     --types                   Generate a TypeScript declaration alongside the parser (requires
@@ -109,6 +110,20 @@ This will print out `4194304`.
 
 The `-p` option overrides a parser type specified in the grammar's JSON
 `options.type`. If neither is specified, the generator defaults to LALR.
+
+Use `--module-name <NAME>` to choose the generated parser identifier for
+CommonJS or `js` output, independently of the output filename. For example:
+
+```sh
+jison calculator.jison -m js -o calculator.js --module-name calculatorParser
+```
+
+The explicit name takes precedence over the filename-derived name and a JSON
+grammar's `options.moduleName`. It must be an ASCII JavaScript identifier valid
+in ECMAScript 5, not a reserved word. Choose a name that does not shadow
+runtime globals or names used by grammar actions. AMD and ESM output use a fixed `parser` identifier;
+the option does not change their exports. Parser-generation options do not
+affect `--to-json` output.
 
 The CLI reads the grammar from standard input when the file argument is
 omitted or is `-`:
@@ -383,11 +398,11 @@ write fails, the command reports the failure and warns that either output may
 be incomplete; it does not roll back overwritten files.
 
 For CommonJS output with `--types`, the CLI uses `parser` as the internal
-module identifier regardless of the output filename. This prevents filenames
-such as `exports.cjs` or `Object.cjs` from shadowing runtime variables.
-Custom actions, `moduleInclude`, and `moduleMain` must not depend on the
-former filename-derived identifier. Generation without `--types` and the
-programmatic API are unchanged.
+module identifier unless `--module-name` is explicitly supplied. This prevents
+filenames such as `exports.cjs` or `Object.cjs` from shadowing runtime
+variables. When choosing an explicit name, avoid such collisions. Custom
+actions, `moduleInclude`, and `moduleMain` must not depend on the former
+filename-derived identifier.
 
 The programmatic API also provides `generateTypes()` on LR generators and
 parsers created by the API:

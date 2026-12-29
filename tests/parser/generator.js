@@ -462,6 +462,71 @@ exports["test CLI parser type precedence"] = function () {
     }
 };
 
+exports["test CLI module name"] = function () {
+    var cli = path.resolve(__dirname, '../../lib/cli.js');
+    var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-cli-module-name-'));
+    var grammar = JSON.stringify({
+        options: { moduleName: 'grammarName' },
+        lex: { rules: [["x", "return 'x';"]] },
+        bnf: { S: [["x", "return 'ok';"]] }
+    });
+    var grammarFile = path.join(dir, 'grammar.json');
+    var output = path.join(dir, 'output-file.cjs');
+
+    function run(args, input) {
+        var result = spawnSync(process.execPath, [cli].concat(args), {
+            cwd: dir, input: input, encoding: 'utf8'
+        });
+        if (result.error) throw result.error;
+        return result;
+    }
+
+    function succeeds(args, input) {
+        var result = run(args, input);
+        assert.strictEqual(result.status, 0, result.stderr);
+        return result;
+    }
+
+    try {
+        fs.writeFileSync(grammarFile, grammar);
+        assert.match(succeeds(['--help']).stdout, /--module-name <NAME>/);
+        succeeds([grammarFile, '-o', output, '--module-name', 'customParser']);
+        assert.match(fs.readFileSync(output, 'utf8'), /var customParser =/);
+        assert.strictEqual(require(output).parse('x'), 'ok');
+
+        var js = succeeds(['--json', '-m', 'js', '--module-name', 'browserParser'], grammar);
+        assert.match(js.stdout, /var browserParser =/);
+        assert.strictEqual(vm.runInNewContext(js.stdout + "\nbrowserParser.parse('x');"), 'ok');
+        var fromGrammar = succeeds(['--json'], grammar);
+        assert.match(fromGrammar.stdout, /var grammarName =/);
+        var defaultName = succeeds(['--json', '-o', 'default-name.cjs'], grammar);
+        assert.strictEqual(defaultName.stdout, '');
+        assert.match(fs.readFileSync(path.join(dir, 'default-name.cjs'), 'utf8'), /var defaultName =/);
+
+        succeeds([grammarFile, '-o', 'typed.cjs', '--types', '--module-name', 'typedParser']);
+        var typedPath = path.join(dir, 'typed.cjs');
+        assert.match(fs.readFileSync(typedPath, 'utf8'), /var typedParser =/);
+        assert.strictEqual(require(typedPath).parse('x'), 'ok');
+        assert.ok(fs.existsSync(path.join(dir, 'typed.d.cts')));
+        var esm = succeeds(['--json', '-m', 'esm', '--module-name', 'customParser'], grammar);
+        assert.match(esm.stdout, /var parser =/);
+        assert.match(esm.stdout, /export \{ parser \}/);
+        var amd = succeeds(['--json', '-m', 'amd', '--module-name', 'customParser'], grammar);
+        assert.match(amd.stdout, /var parser =/);
+        var json = succeeds(['--json', '--to-json', '--module-name', 'customParser'], grammar);
+        assert.deepStrictEqual(JSON.parse(json.stdout), JSON.parse(grammar));
+
+        ['class', 'invalid-name', '123', ''].forEach(function (name) {
+            var invalid = run([grammarFile, '-o', 'invalid.cjs', '--module-name=' + name]);
+            assert.notStrictEqual(invalid.status, 0);
+            assert.match(invalid.stderr, /Invalid module name for --module-name/);
+            assert.ok(!fs.existsSync(path.join(dir, 'invalid.cjs')));
+        });
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+};
+
 exports["test generated CommonJS main"] = function () {
     var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jison-main-'));
     var grammar = {
