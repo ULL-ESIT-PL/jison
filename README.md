@@ -94,17 +94,18 @@ Clone the github repository for examples:
 
 Now you're ready to generate some parsers (see [examples/calculator.jison](examples/calculator.jison)):
 
-    jison calculator.jison
+    jison calculator.jison -o calculator.cjs
 
-This will generate a CommonJS module named`calculator.js` in your current working directory containing the generated parser. Jison provides a simple `main` to test
+This will generate a CommonJS module named`calculator.js` in your current working directory containing the generated parser. 
+For CommonJS modules, Jison provides a simple `main` to test
 the parser from the command line. You can run it like this:
 
     echo "2^32 / 1024" > testcalc
-    node calculator.js testcalc
+    node calculator.cjs testcalc
 
 or simpler:
 
-    echo "2^32 / 1024" | node calculator.js -
+    echo "2^32 / 1024" | node calculator.cjs -
 
 This will print out `4194304`.
 
@@ -141,6 +142,11 @@ Here is an example of a full pipe testing the parser generated from `calculator.
 ```sh 
 cat calculator.jison | jison - -o /tmp/calculator.cjs && echo "2+3" | node /tmp/calculator.cjs -
 ```
+
+To use the parser from a Node.js script, require the generated module and call `parse()`. See
+[examples/use-calculator.cjs](examples/use-calculator.cjs) for a complete example.
+
+
 
 ### Converting a grammar to JSON
 
