@@ -51,9 +51,9 @@ Las opciones que preguntas hacen lo siguiente:
 
 Propondría 
 - `--module-name`,  **Nota de Casiano**: Esta opción si la propondría añadir a la CLI
-- `--no-default-resolve`, 
-- `--on-demand-lookahead` y 
-- `--token-stack`. 
+- `--no-default-resolve`, **Nota de Casiano**: No por ahora
+- `--on-demand-lookahead` y **Nota de Casiano**: No por ahora
+- `--token-stack`. **Nota de Casiano**:  No.
 - Para `moduleMain`, preferiría estudiar una opción que lea código de un archivo, en vez de escribir JavaScript en la línea de comandos. 
 
   **Nota de Casiano**: Me parece bien y es de las que añadiría a la CLI.
