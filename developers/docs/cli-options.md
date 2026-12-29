@@ -39,9 +39,9 @@ Las opciones que preguntas hacen lo siguiente:
 
 - **`token-stack`**: permite que el lexer devuelva varios tokens como un array; se consumen en orden inverso. Es útil, por ejemplo, para `INDENT` y `DEDENT`.
 
-Algunas ya pueden indicarse dentro de la gramática, como `%options token-stack` en `semwhitespace.jison` 
+- Algunas ya pueden indicarse dentro de la gramática, como `%options token-stack` en `semwhitespace.jison` 
 
-**Nota de Casiano**: Véase [/examples/semwhitespace/README.md#semantic-whitespace-example](/examples/semwhitespace/README.md#semantic-whitespace-example) y [/examples/semwhitespace/semwhitespace_lex.jison#L21-L49](/examples/semwhitespace/semwhitespace_lex.jison#L21-L49)). 
+  **Nota de Casiano**: Véase [/examples/semwhitespace/README.  md#semantic-whitespace-example](/examples/semwhitespace/README.  md#semantic-whitespace-example) y [/examples/semwhitespace/semwhitespace_lex.  jison#L21-L49](/examples/semwhitespace/semwhitespace_lex.jison#L21-L49)). 
 
 
 La CLI aportaría una alternativa sin editarla.
