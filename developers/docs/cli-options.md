@@ -111,7 +111,7 @@ Aquí `flex` y `ranges` son opciones del lexer; `token-stack` es una opción del
 Se ha añadido `--module-name <NAME>` para elegir explícitamente el identificador del parser generado:
 
 ```sh
-jison calculator.jison -m js -o calculator.js --module-name calculatorParser
+../lib/cli.js calculator.jison -m commonjs -o calculator.js --module-name calculatorParser
 ```
 
 En este ejemplo el código declara `var calculatorParser = ...`. La opción también afecta al identificador interno de CommonJS, pero sus exportaciones siguen llamándose `parser`, `Parser`, `parse` y `main`. En AMD y ESM el generador utiliza el identificador fijo `parser`, por lo que la opción no cambia esos módulos ni sus exportaciones. Tampoco modifica el JSON producido con `--to-json`.
