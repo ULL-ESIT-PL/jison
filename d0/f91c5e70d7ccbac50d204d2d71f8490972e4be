@@ -1,0 +1,16 @@
+lib/cli.js
+  h_a580421f60d2d7 23
+developers/docs/cli-options.md
+  h_a580421f60d2d7 114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d0f91c5e70d7ccbac50d204d2d71f8490972e4be",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
