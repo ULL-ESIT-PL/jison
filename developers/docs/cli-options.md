@@ -61,7 +61,7 @@ Propondría
 También habría que definir cómo prevalecen las opciones de la CLI frente a las de la gramática y preservar los valores actuales cuando no se indiquen.
 que 
 
-## Duda: ¿Que options están soportadas cuando la entrada es la gramática en formato String via `%option`?
+## Duda: ¿Que options están soportadas cuando la entrada es la gramática en formato String via `%options`?
 
 La directiva se escribe **`%options`**, en plural. En una gramática textual, cada nombre indicado se almacena con valor `true` en `grammar.options`. Por ejemplo:
 
