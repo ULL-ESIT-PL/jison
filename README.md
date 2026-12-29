@@ -178,7 +178,7 @@ replaces any embedded lexer.
   ```
   jison-J `[`calculator.jison`](examples/calculator.jison) `-o calculator.json -m es6 -p lr
   ``` 
-  Notice that the generated JSON does not have a field for the `options`. You can apply them later when creating a parser from the JSON object: `jison calculator.json -m es6 -p lr -o calculator.mjs`
+  Notice that [the generated JSON](examples/calculator.json) does not have a field for the `options`. You can apply them later when creating a parser from the JSON object: `jison calculator.json -m es6 -p lr -o calculator.mjs`
 
 ### Converting a grammar string to a JSON object
 
