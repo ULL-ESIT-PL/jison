@@ -34,6 +34,9 @@ Las opciones que preguntas hacen lo siguiente:
 
   Está disponible en: https://www.researchgate.net/publication/220117739_Solving_difficult_LR_parsing_conflicts_by_postponing_them
 - **`onDemandLookahead`**: pretende que LALR calcule anticipaciones solo donde hacen falta. Según el código, podría acelerar la generación a cambio de tablas mayores, pero actualmente la opción no se aplica como se espera; véase la explicación de abajo.
+
+  **Nota de Casiano**: Esta opción cuando se usa desde la gramática no se activa como debería.
+
 - **`token-stack`**: permite que el lexer devuelva varios tokens como un array; se consumen en orden inverso. Es útil, por ejemplo, para `INDENT` y `DEDENT`.
 
 Algunas ya pueden indicarse dentro de la gramática, como `%options token-stack` en `semwhitespace.jison` 
@@ -43,9 +46,14 @@ Algunas ya pueden indicarse dentro de la gramática, como `%options token-stack`
 
 La CLI aportaría una alternativa sin editarla.
 
-Propondría `--module-name`, `--no-default-resolve`, `--on-demand-lookahead` y `--token-stack`. 
+Propondría 
+- `--module-name`,  **Nota de Casiano**: Esta opción si la propondría añadir a la CLI
+- `--no-default-resolve`, 
+- `--on-demand-lookahead` y 
+- `--token-stack`. 
+- Para `moduleMain`, preferiría estudiar una opción que lea código de un archivo, en vez de escribir JavaScript en la línea de comandos. 
 
-Para `moduleMain`, preferiría estudiar una opción que lea código de un archivo, en vez de escribir JavaScript en la línea de comandos. 
+  **Nota de Casiano**: Me parece bien y es de las que añadiría a la CLI.
 
 También habría que definir cómo prevalecen las opciones de la CLI frente a las de la gramática y preservar los valores actuales cuando no se indiquen.
 que 
