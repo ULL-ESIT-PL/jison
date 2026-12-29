@@ -45,8 +45,3 @@ Expecting 'ID', 'NUM', got 'TYPENAME'
 ```
 Since the lexer sees `T` as a type name.
 
-
-
-## References
-
-- [A Simple, Possibly Correct LR Parser for C11](https://hal.science/hal-01633123/file/jourdan2017simple.pdf) Jourdan and Pottier. TOPLAS, 2017
