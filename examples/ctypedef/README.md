@@ -49,5 +49,4 @@ Since the lexer sees `T` as a type name.
 
 ## References
 
-- [The C Typedef Problem](https://www.cs.utexas.edu/users/mckinley/ut-parsing/typedef.html)
 - [A Simple, Possibly Correct LR Parser for C11](https://hal.science/hal-01633123/file/jourdan2017simple.pdf) Jourdan and Pottier. TOPLAS, 2017
