@@ -162,11 +162,12 @@ cat classy.jison | jison -J - classy.jisonlex
 
 Without `-o`, JSON is written to standard output, including when a grammar
 file is supplied. An external lexer is stored in the `lex` property and
-replaces any embedded lexer. Grammar comments and formatting are not
-preserved. Existing JSON/JSON5 input is also accepted: `.json` files are
-detected automatically, while `-j` selects JSON5 input explicitly, including
-for stdin. `--types` cannot be combined with `--to-json`; parser-generation
-options such as `-m` and `-p` do not affect the JSON output.
+replaces any embedded lexer. 
+- Grammar comments and formatting are not preserved. 
+- Existing JSON/JSON5 input is also accepted: `.json` files are detected automatically, while 
+- `-j` selects JSON5 input explicitly, including for stdin. 
+- `--types` cannot be combined with `--to-json`; 
+- parser-generation options such as `-m` and `-p` do not affect the JSON output.
 
 ### Converting a grammar string to a JSON object
 
