@@ -1,0 +1,35 @@
+tests/parser/generator.js
+  s_f5507eac05f2f9::t_77ce0b55779983 465-515,518-529
+  s_f5507eac05f2f9::t_4d0261d5d998e4 516-517
+developers/docs/cli-options.md
+  s_f5507eac05f2f9::t_9cf51c17cda4e1 111-120,122-124
+  s_f5507eac05f2f9::t_4d0261d5d998e4 121
+lib/cli.js
+  s_f5507eac05f2f9::t_a0f029a5657bf1 23,51,60,68-70,198-199,265-267,274
+  s_f5507eac05f2f9::t_a05c1918c35d10 269
+README.md
+  s_f5507eac05f2f9::t_4d0261d5d998e4 122
+  s_f5507eac05f2f9::t_9cf51c17cda4e1 80,114-121,125-127,401-405
+  s_f5507eac05f2f9::t_53717454d15452 123-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0bfe08e029dd5e6bab967d774dccd7b2758d804c",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  },
+  "sessions": {
+    "s_f5507eac05f2f9": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "849d0c18-356d-48c9-aac3-c19891b12a19",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
