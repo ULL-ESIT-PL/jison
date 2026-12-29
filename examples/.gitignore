@@ -2,3 +2,4 @@ typed-parser.d.*ts
 typed-parser.*js
 calculator.*js
 swparser.cjs
+ctypedef/ctypedef.cjs

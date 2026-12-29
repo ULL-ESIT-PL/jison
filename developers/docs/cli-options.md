@@ -38,7 +38,7 @@ Las opciones que preguntas hacen lo siguiente:
 
 Algunas ya pueden indicarse dentro de la gramática, como `%options token-stack` en `semwhitespace.jison` 
 
-**Nota de Casiano**: Véase [/examples/README.md#semantic-whitespace-example](/examples/README.md#semantic-whitespace-example) y [/examples/semwhitespace_lex.jison#L21-L49](/examples/semwhitespace_lex.jison#L21-L49)). 
+**Nota de Casiano**: Véase [/examples/semwhitespace/README.md#semantic-whitespace-example](/examples/semwhitespace/README.md#semantic-whitespace-example) y [/examples/semwhitespace/semwhitespace_lex.jison#L21-L49](/examples/semwhitespace/semwhitespace_lex.jison#L21-L49)). 
 
 
 La CLI aportaría una alternativa sin editarla.
