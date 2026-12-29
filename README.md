@@ -162,7 +162,7 @@ cat classy.jison | jison -J - classy.jisonlex
 
 Without `-o`, JSON is written to standard output, including when a grammar
 file is supplied. An external lexer is stored in the `lex` property and
-replaces any embedded lexer. 
+replaces any embedded lexer. See [examples/calculator.json](examples/calculator.jison) for the result of `jison -J` [calculator.jison](examples/calculator.jison).
 - Grammar comments and formatting are not preserved. 
 - Existing JSON/JSON5 input is also accepted: `.json` files are detected automatically, while 
 - `-j` selects JSON5 input explicitly, including for stdin. 
