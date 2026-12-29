@@ -33,7 +33,7 @@ Las opciones que preguntas hacen lo siguiente:
   donde se describe una estrategia para resolver conflictos LR difíciles. La idea es que, en algunos casos, la resolución de conflictos puede ser pospuesta hasta el tiempo de parseo, lo que permite manejar situaciones complejas que no pueden resolverse estáticamente. Esta estrategia se conoce como Postponed Conflict Resolution (PPCR). Esta opción podría servirme para experimentar con esa estrategia en Jison.
 
   Está disponible en: https://www.researchgate.net/publication/220117739_Solving_difficult_LR_parsing_conflicts_by_postponing_them
-- **`onDemandLookahead`**: en LALR calcula anticipaciones solo donde hacen falta. Según el código, puede acelerar la generación a cambio de tablas mayores.
+- **`onDemandLookahead`**: pretende que LALR calcule anticipaciones solo donde hacen falta. Según el código, podría acelerar la generación a cambio de tablas mayores, pero actualmente la opción no se aplica como se espera; véase la explicación de abajo.
 - **`token-stack`**: permite que el lexer devuelva varios tokens como un array; se consumen en orden inverso. Es útil, por ejemplo, para `INDENT` y `DEDENT`.
 
 Algunas ya pueden indicarse dentro de la gramática, como `%options token-stack` en `semwhitespace.jison` 
@@ -48,3 +48,49 @@ Propondría `--module-name`, `--no-default-resolve`, `--on-demand-lookahead` y `
 Para `moduleMain`, preferiría estudiar una opción que lea código de un archivo, en vez de escribir JavaScript en la línea de comandos. 
 
 También habría que definir cómo prevalecen las opciones de la CLI frente a las de la gramática y preservar los valores actuales cuando no se indiquen.
+que 
+
+## Duda: ¿Que options están soportadas cuando la entrada es la gramática en formato String via `%option`?
+
+La directiva se escribe **`%options`**, en plural. En una gramática textual, cada nombre indicado se almacena con valor `true` en `grammar.options`. Por ejemplo:
+
+```jison
+%options token-stack noDefaultResolve
+%%
+S : x ;
+```
+
+Al procesar esta gramática, `ebnf-parser` produce `options: { "token-stack": true, noDefaultResolve: true }`. La directiva admite varios nombres, pero no valida que sean opciones conocidas: un nombre desconocido también se guarda y, si ningún componente lo utiliza, no tiene efecto. En la versión actual, `%option` en singular se ignora, sin advertencia.
+
+De los campos de `Options`, las opciones booleanas relevantes son:
+
+| Directiva | Comportamiento actual |
+| --- | --- |
+| `%options token-stack` | Activa el soporte para que el lexer devuelva un array de tokens, que el parser consume mediante `pop()`. |
+| `%options noDefaultResolve` | Conserva las acciones en los conflictos que se resolverían por defecto, para poder examinarlos o experimentar con ellos. El parser puede fallar si llega a una celda con varias acciones. |
+| `%options debug` | Activa las trazas del generador al usar la API. **Con la CLI no se conserva**: esta sobrescribe el valor con el de `-t`/`--debug`, incluso cuando no se ha indicado ese argumento. |
+| `%options onDemandLookahead` | Se guarda, pero **actualmente no activa** el comportamiento previsto en LALR, ni mediante la API ni mediante la CLI. El constructor LALR lee la opción del objeto de gramática recibido, en lugar de las opciones combinadas. También se ha comprobado que pasarla en el argumento `options` de la API no la activa. |
+
+Esta última limitación es un defecto de la implementación actual, no una restricción de la sintaxis. Los detalles están en [`lib/jison.js`](../../lib/jison.js); la sobrescritura de `debug` está en [`lib/cli.js`](../../lib/cli.js).
+
+La directiva **no permite asignar valores**: por ejemplo, `%options type=lr0` no establece `type` a `"lr0"`, sino que produce `type: true` y `lr0: true`. Por tanto, no sirve para configurar correctamente `type`, `moduleType`, `moduleName` ni `moduleMain`, que requieren otros valores. Estos pueden indicarse en las opciones de una gramática JSON o mediante la API; la CLI ofrece `-p` para el tipo de parser y `-m` para el formato del módulo.
+
+La precedencia de la CLI depende de la opción: `-p` explícito sobrescribe `options.type` de la gramática; si no se indica, se usa el valor de la gramática o LALR por defecto. En cambio, la CLI solo establece `moduleType` si no existe ya en las opciones de la gramática. Como se ha visto, `debug` se trata de otra manera.
+
+### Opciones del lexer
+
+Una directiva `%options` **dentro de `%lex ... /lex`** configura el lexer y se almacena en `grammar.lex.options`, no en `grammar.options`. Por ejemplo:
+
+```jison
+%lex
+%options flex ranges
+%%
+[x] return 'x';
+/lex
+
+%options token-stack
+%%
+S : x ;
+```
+
+Aquí `flex` y `ranges` son opciones del lexer; `token-stack` es una opción del parser. El lexer también reconoce, entre otras, `backtrack_lexer` y `case-insensitive`.
