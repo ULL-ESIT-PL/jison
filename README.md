@@ -166,6 +166,11 @@ replaces any embedded lexer. See [examples/calculator.json](examples/calculator.
 - Grammar comments and formatting are not preserved. 
 - Existing JSON/JSON5 input is also accepted: `.json` files are detected automatically, while 
 - `-j` selects JSON5 input explicitly, including for stdin. 
+
+  ```
+  jison -j calculator.json -o calculator.cjs 
+  node ./calculator.cjs --string '3+2'
+  ```
 - `--types` cannot be combined with `--to-json`; 
 - parser-generation options such as `-m` and `-p` do not affect the JSON output.
 
