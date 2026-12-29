@@ -105,3 +105,6 @@ S : x ;
 ```
 
 Aquí `flex` y `ranges` son opciones del lexer; `token-stack` es una opción del parser. El lexer también reconoce, entre otras, `backtrack_lexer` y `case-insensitive`.
+
+## Implementing `--module-name` in the CLI
+
