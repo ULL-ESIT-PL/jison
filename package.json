@@ -2,7 +2,7 @@
   "author": "Zach Carter <zach@carter.name> (http://zaa.ch)",
   "name": "@ull-esit-pl/jison",
   "description": "Jison with native ES6 Modules (ESM) and TypeScript support",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "license": "MIT",
   "keywords": [
     "jison",
