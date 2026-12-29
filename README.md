@@ -77,7 +77,7 @@ Then you can install `@ull-esit-pl/jison` with the usual command:
     -t, --debug               Debug mode
     -m, --module-type <TYPE>  The type of module to generate (commonjs, amd, js, es6, esm)
                                 (default: "commonjs")
-    --module-name <NAME>      Identifier for the generated parser (commonjs and js)
+    --module-name <NAME>      Identifier for the generated parser (only for commonjs and js)
     -p, --parser-type <TYPE>  The type of algorithm to use for the parser
                                 (lr0, slr, lalr, lr; default: lalr)
     --types                   Generate a TypeScript declaration alongside the parser (requires
