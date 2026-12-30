@@ -1,0 +1,20 @@
+examples/parser-algorithms/README.md
+  h_a580421f60d2d7 1-13
+examples/parser-algorithms/lr-not-lalr-grammar.js
+  h_a580421f60d2d7 1-51
+examples/parser-algorithms/llgrammar.js
+  h_a580421f60d2d7 1-26
+examples/parser-algorithms/not-lalr.jison
+  h_a580421f60d2d7 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "869a2c164bc9a42b43c344a738fd371b09cd8f4e",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
