@@ -12,7 +12,7 @@ LL(1) parse table:
 Conflicts: 1
 ```
 
-You can check the tests in [tests/parser/tables.js](../../tests/parser/tables.js):
+You can also have a look at the tests in [tests/parser/tables.js](../../tests/parser/tables.js):
 
 ```
 exports["test LL parse table"] = function () {
