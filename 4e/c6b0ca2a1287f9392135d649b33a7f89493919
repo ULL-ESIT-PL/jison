@@ -1,0 +1,14 @@
+tests/parser/lalr.js
+  h_a580421f60d2d7 171-190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4ec6b0ca2a1287f9392135d649b33a7f89493919",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
