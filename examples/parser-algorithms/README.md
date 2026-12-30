@@ -14,7 +14,7 @@ Conflicts: 1
 
 You can also have a look at the tests in [tests/parser/tables.js](../../tests/parser/tables.js):
 
-```
+```js
 exports["test LL parse table"] = function () {
 
     var grammar = {
