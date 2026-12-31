@@ -41,11 +41,18 @@ B
             }
         };
 */
+        console.log(`--------------LR------------------`);
         var gen = new Jison.Generator(grammar, {type: "lr"});
         assert.equal(gen.conflicts, 0);
         console.log("No reduce-reduce conflict in a LR grammar that is not LALR(1) since we are using LR(1) algorithm.");   
         assert.equal(gen.resolutions.length, 0);
         console.log("No resolutions by precedence in a LR grammar that is not LALR(1) since we are using LR(1) algorithm.");
+
+        console.log(`-------------LALR-----------------`);
+        var lalrGen = new Jison.Generator(grammar, {type: "lalr"});
+        console.log(`------------------------------`);
+        assert.equal(lalrGen.conflicts, 2);
+        console.log("Produces a reduce-reduce conflict when using LALR(1).");   
 }
 
 main();
