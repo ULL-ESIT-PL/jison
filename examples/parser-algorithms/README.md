@@ -109,7 +109,9 @@ LALR Table:
 
 ### From the Jison CLI
 
-When compiling the same grammar from the command line, you can see that the CLI does not allow to generate an LR(1) parser even when using the `-m lr` option:
+### Default LALR(1) parser with conflicts:
+
+When compiling the [same grammar not-lalr.jison](not-lalr.jison) from the command line, you can see the conflicts when using the default LALR(1) parser:
 
 ```
 ➜  parser-algorithms git:(master) ✗ ../../lib/cli.js not-lalr.jison                       
@@ -126,12 +128,16 @@ State 6
   B -> z . #lookaheads= c d
 ```
 
+### Using the `-p lr` option
+
 When using the `-p lr` option the CLI generates an LR(1) parser without conflicts:
 
 ```
 ➜  parser-algorithms git:(master) ✗ ../../lib/cli.js -p lr not-lalr.jison
 ➜  parser-algorithms git:(master) ✗ 
 ```
+
+### Using the `-p slr` option
 
 When using the `-p slr` option the CLI generates an SLR(1) parser with the same conflicts:
 
