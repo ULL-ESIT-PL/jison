@@ -41,6 +41,8 @@ B
             }
         };
 */
+        console.log(`----------Input Grammar-----------`);
+        console.log(grammar);
         console.log(`--------------LR------------------`);
         var gen = new Jison.Generator(grammar, {type: "lr"});
         assert.equal(gen.conflicts, 0);

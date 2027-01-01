@@ -47,3 +47,56 @@ exports["test LL parse table with conflict"] = function () {
     assert.equal(gen.conflicts, 1, "should have 1 conflict");
 };
 ```
+
+## An LR(1) grammar that is not LALR(1)
+
+See [lr-not-lalr-grammar.jison](lr-not-lalr-grammar.jison) for an example of a grammar that is LR(1) but not LALR(1).
+Here is the output of an execution of the script [lr-not-lalr-grammar.js](lr-not-lalr-grammar.js):
+
+```
+➜  jison git:(master) ✗ node examples/parser-algorithms/lr-not-lalr-grammar.js
+----------Input Grammar-----------
+
+/* Produces a reduce-reduce conflict unless using LR(1). */
+%token z d b c a
+%start S
+
+%%
+
+S
+    : a A c
+    | a B d
+    | b A d
+    | b B c
+    ;
+
+A
+    : z
+    ;
+
+B
+    : z
+    ;
+
+--------------LR------------------
+No reduce-reduce conflict in a LR grammar that is not LALR(1) since we are using LR(1) algorithm.
+No resolutions by precedence in a LR grammar that is not LALR(1) since we are using LR(1) algorithm.
+LR Table:
+[{"3":1,"4":[1,2],"9":[1,3]},{"1":[3]},{"5":4,"7":5,"10":[1,6]},{"5":7,"7":8,"10":[1,9]},{"6":[1,10]},{"8":[1,11]},{"6":[2,5],"8":[2,6]},{"8":[1,12]},{"6":[1,13]},{"6":[2,6],"8":[2,5]},{"1":[2,1]},{"1":[2,2]},{"1":[2,3]},{"1":[2,4]}]
+-------------LALR-----------------
+Conflict in grammar: multiple actions possible when lookahead token is c in state 6
+- reduce by rule: B -> z
+- reduce by rule: A -> z
+Conflict in grammar: multiple actions possible when lookahead token is d in state 6
+- reduce by rule: B -> z
+- reduce by rule: A -> z
+
+States with conflicts:
+State 6
+  A -> z . #lookaheads= c d
+  B -> z . #lookaheads= c d
+------------------------------
+Produces a reduce-reduce conflict when using LALR(1).
+LALR Table:
+[{"3":1,"4":[1,2],"9":[1,3]},{"1":[3]},{"5":4,"7":5,"10":[1,6]},{"5":7,"7":8,"10":[1,6]},{"6":[1,9]},{"8":[1,10]},{"6":[2,5],"8":[2,5]},{"8":[1,11]},{"6":[1,12]},{"1":[2,1]},{"1":[2,2]},{"1":[2,3]},{"1":[2,4]}]
+```
