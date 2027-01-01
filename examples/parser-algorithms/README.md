@@ -156,6 +156,7 @@ LALR Table:
   | Symbol | Numeric representation |
   |--------|-----------------------|
   | $end   | 1                     |
+  | error  | 2                     |
   | S      | 3                     |
   | a      | 4                     | 
   | A      | 5                     |
