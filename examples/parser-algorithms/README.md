@@ -55,7 +55,7 @@ exports["test LL parse table with conflict"] = function () {
 ## An LR(1) grammar that is not LALR(1)
 
 See [lr-not-lalr-grammar.js](lr-not-lalr-grammar.js) for an example of a grammar that is LR(1) but not LALR(1).
-Here is the output of an execution of the script [lr-not-lalr-grammar.js](lr-not-lalr-grammar.js):
+Here is the output of an execution of the script [lr-not-lalr-grammar.js](lr-not-lalr-grammar.js) (The output has been edited to explaing the meaning of the table):
 
 ```
 ➜  jison git:(master) ✗ node examples/parser-algorithms/lr-not-lalr-grammar.js
@@ -92,21 +92,47 @@ LR Table:
 Produces a reduce-reduce conflict when using LALR(1).
 LALR Table:
 [
-{"3":1,"4":[1,2],"9":[1,3]},
-{"1":[3]},
-{"5":4,"7":5,"10":[1,6]},
-{"5":7,"7":8,"10":[1,6]},
-{"6":[1,9]},
-{"8":[1,10]},
-{"6":[2,5],"8":[2,5]},
-{"8":[1,11]},
-{"6":[1,12]},
-{"1":[2,1]},
-{"1":[2,2]},
-{"1":[2,3]},
-{"1":[2,4]}]
+  { // state 0
+    "3":1,  // 
+    "4":[1,2],
+    "9":[1,3]
+  },
+  { // state 1
+    "1":[3]
+  },
+  { // state 2
+    "5":4,"7":5,"10":[1,6]},
+  {"5":7,"7":8,"10":[1,6]},
+  {"6":[1,9]},
+  {"8":[1,10]},
+  {"6":[2,5],"8":[2,5]},
+  {"8":[1,11]},
+  {"6":[1,12]},
+  {"1":[2,1]},
+  {"1":[2,2]},
+  {"1":[2,3]},
+  {"1":[2,4]}
+]
 ```
 
+### The meaning of the table is as follows
+
+- The position of the object in th array corresponds to the state number. 
+- The keys of the object are the symbols (terminals and non-terminals) that can be used to transition to another state.
+- For this grammar the correspondence between the symbols and their numeric representation is as follows:
+
+  | Symbol | Numeric representation |
+  |--------|-----------------------|
+  | $end   | 1                     |
+  | S      | 3                     |
+  | a      | 4                     | 
+  | A      | 5                     |
+  | c      | 6                     |    
+  | B      | 7                     |
+  | d      | 8                     |
+  | b      | 9                     |
+  | z      | 10                    |
+ 
 ### From the Jison CLI
 
 ### Default LALR(1) parser with conflicts:
