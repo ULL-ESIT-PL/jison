@@ -1,0 +1,16 @@
+examples/parser-algorithms/lalr-parser.cjs
+  h_a580421f60d2d7 1-266
+package-lock.json
+  h_a580421f60d2d7 19,25,27-28,566-568,582-598,600-602,617-619,634-636,651-653,668-670,685-687,702-704,719-721,736-738,753-755,770-772,787-789,804-806,821-823,838-840,855-857,872-874,889-891,906-908,1405-1407,1424-1426,1436-1456
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "82bc119933040b5f3203c066c8d56dddd4075562",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
