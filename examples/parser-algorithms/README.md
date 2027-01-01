@@ -1,4 +1,4 @@
-## llgrammar.js: Support for LL(1) parse tables in JIson
+## llgrammar.js: Support for LL(1) parse tables in Jison
 
 The current version of Jison can build an LL(1) parse table, 
 but it cannot generate an executable LL(1) parser.
