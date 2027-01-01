@@ -186,7 +186,7 @@ State 6
   B -> z . #lookaheads= c d
 ```
 
-### Using the `-p lr` option
+### Specifying the parser algorithm with `--parser-type  (`-p`) option
 
 When using the `-p lr` option the CLI generates an LR(1) parser without conflicts:
 
@@ -195,7 +195,7 @@ When using the `-p lr` option the CLI generates an LR(1) parser without conflict
 ➜  parser-algorithms git:(master) ✗ 
 ```
 
-### Using the `-p slr` option
+#### Using the `-p slr` option
 
 When using the `-p slr` option the CLI generates an SLR(1) parser with the same conflicts:
 
