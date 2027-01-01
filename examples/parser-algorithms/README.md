@@ -121,7 +121,7 @@ LALR Table:
     "9":[1,3]  // When in state 0 and the next symbol is 'b' (9) shift (1) to state 3
   },
   { // state 1: the index of the object in the array corresponds to the state number
-    "1":[3] // When in state 1 and the next symbol is $end (1)goto state 3 (accept)
+    "1":[3] // When in state 1 and the next symbol is $end (1) goto state 3 (accept)
   },
   { // state 2: the index of the object in the array corresponds to the state number
     "5":4,
