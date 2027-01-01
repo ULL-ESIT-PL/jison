@@ -191,8 +191,10 @@ State 6
 When using the `-p lr` option the CLI generates an LR(1) parser without conflicts:
 
 ```
-➜  parser-algorithms git:(master) ✗ ../../lib/cli.js -p lr not-lalr.jison
-➜  parser-algorithms git:(master) ✗ 
+../../lib/cli.js -p lr not-lalr.jison
+```
+```
+$
 ```
 
 #### Using the `-p slr` option
