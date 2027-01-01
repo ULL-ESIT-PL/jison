@@ -92,20 +92,29 @@ LR Table:
 Produces a reduce-reduce conflict when using LALR(1).
 LALR Table:
 [
-  { // state 0
-    "3":1,  // 
-    "4":[1,2],
-    "9":[1,3]
+  { // state 0: the index of the object in the array corresponds to the state number
+    "3":1,     // When in state 0 and the next symbol is S (3) after reducing to S, goto state 1
+    "4":[1,2], // When in state 0 and the next symbol is 'a' (4) shift (1) to state 2
+    "9":[1,3]  // When in state 0 and the next symbol is 'b' (9) shift (1) to state 3
   },
-  { // state 1
-    "1":[3]
+  { // state 1: the index of the object in the array corresponds to the state number
+    "1":[3] // When in state 1 and the next symbol is $end (1)goto state 3 (accept)
   },
-  { // state 2
-    "5":4,"7":5,"10":[1,6]},
-  {"5":7,"7":8,"10":[1,6]},
-  {"6":[1,9]},
-  {"8":[1,10]},
-  {"6":[2,5],"8":[2,5]},
+  { // state 2: the index of the object in the array corresponds to the state number
+    "5":4,
+    "7":5,
+    "10":[1,6]
+  },
+  { // state 3
+    "5":7,"7":8,"10":[1,6]},
+  { // state 4
+    "6":[1,9]},
+  { // state 5
+    "8":[1,10]},
+  { // state 6
+    "6":[2,5], // When in state 6 and the next symbol is 'c', reduce (2) by rule 5 
+    "8":[2,5]  // When in state 6 and the next symbol is 'd', reduce (2) by rule 5
+  },
   {"8":[1,11]},
   {"6":[1,12]},
   {"1":[2,1]},
