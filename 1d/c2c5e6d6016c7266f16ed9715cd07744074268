@@ -1,0 +1,14 @@
+examples/parser-algorithms/README.md
+  h_a580421f60d2d7 168
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1dc2c5e6d6016c7266f16ed9715cd07744074268",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
