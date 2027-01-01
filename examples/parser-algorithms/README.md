@@ -55,7 +55,10 @@ exports["test LL parse table with conflict"] = function () {
 ## An LR(1) grammar that is not LALR(1)
 
 See [lr-not-lalr-grammar.js](lr-not-lalr-grammar.js) for an example of a grammar that is LR(1) but not LALR(1).
-Here is the output of an execution of the script [lr-not-lalr-grammar.js](lr-not-lalr-grammar.js) (The output has been edited to explaing the meaning of the table):
+Here is the output of an execution of the script [lr-not-lalr-grammar.js](lr-not-lalr-grammar.js) The output has been edited to explaing the meaning of the table. 
+It has three sections: the input grammar, the LR(1) parse table and the LALR(1) parse table.
+
+### The input grammar
 
 ```
 ➜  jison git:(master) ✗ node examples/parser-algorithms/lr-not-lalr-grammar.js
@@ -82,6 +85,9 @@ B
     : z
     ;
 ```
+
+### The LR(1) parse table output
+
 ```
 --------------LR------------------
 No reduce-reduce conflict in a LR grammar that is not LALR(1) since we are using LR(1) algorithm.
@@ -89,6 +95,8 @@ No resolutions by precedence in a LR grammar that is not LALR(1) since we are us
 LR Table:
 [{"3":1,"4":[1,2],"9":[1,3]},{"1":[3]},{"5":4,"7":5,"10":[1,6]},{"5":7,"7":8,"10":[1,9]},{"6":[1,10]},{"8":[1,11]},{"6":[2,5],"8":[2,6]},{"8":[1,12]},{"6":[1,13]},{"6":[2,6],"8":[2,5]},{"1":[2,1]},{"1":[2,2]},{"1":[2,3]},{"1":[2,4]}]
 ```
+
+### The LALR(1) parse table output
 
 ```
 -------------LALR-----------------
