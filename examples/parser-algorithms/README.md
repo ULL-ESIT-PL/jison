@@ -126,19 +126,26 @@ State 6
   B -> z . #lookaheads= c d
 ```
 
-It seems there is a bug in the CLI that does not allow to generate an LR(1) parser even when using the `-m lr` option:
+When using the `-p lr` option the CLI generates an LR(1) parser without conflicts:
 
 ```
-➜  parser-algorithms git:(master) ✗ ../../lib/cli.js -m lr not-lalr.jison
-Conflict in grammar: multiple actions possible when lookahead token is c in state 6
+➜  parser-algorithms git:(master) ✗ ../../lib/cli.js -p lr not-lalr.jison
+➜  parser-algorithms git:(master) ✗ 
+```
+
+When using the `-p slr` option the CLI generates an SLR(1) parser with the same conflicts:
+
+```
+➜  parser-algorithms git:(master) ✗ ../../lib/cli.js -p slr not-lalr.jison
+Conflict in grammar: multiple actions possible when lookahead token is d in state 6
 - reduce by rule: B -> z
 - reduce by rule: A -> z
-Conflict in grammar: multiple actions possible when lookahead token is d in state 6
+Conflict in grammar: multiple actions possible when lookahead token is c in state 6
 - reduce by rule: B -> z
 - reduce by rule: A -> z
 
 States with conflicts:
 State 6
-  A -> z . #lookaheads= c d
-  B -> z . #lookaheads= c d
+  A -> z .
+  B -> z .
 ```
