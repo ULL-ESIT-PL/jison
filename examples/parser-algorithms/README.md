@@ -107,7 +107,7 @@ LALR Table:
 {"1":[2,4]}]
 ```
 
-### From the cli
+### From the Jison CLI
 
 ```
 ➜  parser-algorithms git:(master) ✗ ../../lib/cli.js not-lalr.jison                       
