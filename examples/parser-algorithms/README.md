@@ -164,6 +164,8 @@ LALR Table:
   | d      | 8                     |
   | b      | 9                     |
   | z      | 10                    |
+
+  See the declaration of the `symbols_` array in the generated [lalr-parser.cjs](lalr-parser.cjs#78)
  
 ### From the Jison CLI
 
