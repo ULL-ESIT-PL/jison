@@ -81,7 +81,8 @@ A
 B
     : z
     ;
-
+```
+```
 --------------LR------------------
 No reduce-reduce conflict in a LR grammar that is not LALR(1) since we are using LR(1) algorithm.
 No resolutions by precedence in a LR grammar that is not LALR(1) since we are using LR(1) algorithm.
