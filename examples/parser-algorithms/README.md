@@ -50,7 +50,7 @@ exports["test LL parse table with conflict"] = function () {
 
 ## An LR(1) grammar that is not LALR(1)
 
-See [lr-not-lalr-grammar.jison](lr-not-lalr-grammar.jison) for an example of a grammar that is LR(1) but not LALR(1).
+See [lr-not-lalr-grammar.js](lr-not-lalr-grammar.js) for an example of a grammar that is LR(1) but not LALR(1).
 Here is the output of an execution of the script [lr-not-lalr-grammar.js](lr-not-lalr-grammar.js):
 
 ```
