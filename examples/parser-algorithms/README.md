@@ -109,6 +109,8 @@ LALR Table:
 
 ### From the Jison CLI
 
+When compiling the same grammar from the command line, you can see that the CLI does not allow to generate an LR(1) parser even when using the `-m lr` option:
+
 ```
 ➜  parser-algorithms git:(master) ✗ ../../lib/cli.js not-lalr.jison                       
 Conflict in grammar: multiple actions possible when lookahead token is c in state 6
