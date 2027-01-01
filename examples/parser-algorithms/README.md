@@ -8,7 +8,11 @@ See [llgrammar.jison](llgrammar.jison) for an example of a grammar that is LL(1)
 ```
 ➜  jison git:(master) ✗ node examples/parser-algorithms/llgrammar.js
 LL(1) parse table:
-{"$accept":{"a":[0]},"S":{"a":[1,2]},"A":{"z":[3]}}
+{
+  "$accept":      {"a":[0]},
+  "S":            {"a":[1,2]},
+  "A":            {"z":[3]}
+}
 Conflicts: 1
 ```
 
@@ -82,8 +86,31 @@ B
 No reduce-reduce conflict in a LR grammar that is not LALR(1) since we are using LR(1) algorithm.
 No resolutions by precedence in a LR grammar that is not LALR(1) since we are using LR(1) algorithm.
 LR Table:
-[{"3":1,"4":[1,2],"9":[1,3]},{"1":[3]},{"5":4,"7":5,"10":[1,6]},{"5":7,"7":8,"10":[1,9]},{"6":[1,10]},{"8":[1,11]},{"6":[2,5],"8":[2,6]},{"8":[1,12]},{"6":[1,13]},{"6":[2,6],"8":[2,5]},{"1":[2,1]},{"1":[2,2]},{"1":[2,3]},{"1":[2,4]}]
--------------LALR-----------------
+  A -> z . #lookaheads= c d
+  B -> z . #lookaheads= c d
+------------------------------
+Produces a reduce-reduce conflict when using LALR(1).
+LALR Table:
+[
+{"3":1,"4":[1,2],"9":[1,3]},
+{"1":[3]},
+{"5":4,"7":5,"10":[1,6]},
+{"5":7,"7":8,"10":[1,6]},
+{"6":[1,9]},
+{"8":[1,10]},
+{"6":[2,5],"8":[2,5]},
+{"8":[1,11]},
+{"6":[1,12]},
+{"1":[2,1]},
+{"1":[2,2]},
+{"1":[2,3]},
+{"1":[2,4]}]
+```
+
+### From the cli
+
+```
+➜  parser-algorithms git:(master) ✗ ../../lib/cli.js not-lalr.jison                       
 Conflict in grammar: multiple actions possible when lookahead token is c in state 6
 - reduce by rule: B -> z
 - reduce by rule: A -> z
@@ -95,8 +122,21 @@ States with conflicts:
 State 6
   A -> z . #lookaheads= c d
   B -> z . #lookaheads= c d
-------------------------------
-Produces a reduce-reduce conflict when using LALR(1).
-LALR Table:
-[{"3":1,"4":[1,2],"9":[1,3]},{"1":[3]},{"5":4,"7":5,"10":[1,6]},{"5":7,"7":8,"10":[1,6]},{"6":[1,9]},{"8":[1,10]},{"6":[2,5],"8":[2,5]},{"8":[1,11]},{"6":[1,12]},{"1":[2,1]},{"1":[2,2]},{"1":[2,3]},{"1":[2,4]}]
+```
+
+It seems there is a bug in the CLI that does not allow to generate an LR(1) parser even when using the `-m lr` option:
+
+```
+➜  parser-algorithms git:(master) ✗ ../../lib/cli.js -m lr not-lalr.jison
+Conflict in grammar: multiple actions possible when lookahead token is c in state 6
+- reduce by rule: B -> z
+- reduce by rule: A -> z
+Conflict in grammar: multiple actions possible when lookahead token is d in state 6
+- reduce by rule: B -> z
+- reduce by rule: A -> z
+
+States with conflicts:
+State 6
+  A -> z . #lookaheads= c d
+  B -> z . #lookaheads= c d
 ```
