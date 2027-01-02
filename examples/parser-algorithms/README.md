@@ -239,7 +239,9 @@ $
 When using the `-p slr` option the CLI generates an SLR(1) parser with the same conflicts:
 
 ```
-➜  parser-algorithms git:(master) ✗ ../../lib/cli.js -p slr not-lalr.jison
+../../lib/cli.js -p slr not-lalr.jison
+```
+```
 Conflict in grammar: multiple actions possible when lookahead token is d in state 6
 - reduce by rule: B -> z
 - reduce by rule: A -> z
