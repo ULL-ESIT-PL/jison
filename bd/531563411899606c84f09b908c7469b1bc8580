@@ -1,0 +1,26 @@
+examples/alias-brackets/arrow-minus.jison
+  h_a580421f60d2d7 1-26
+examples/alias-brackets/ebnf-minus.jison
+  h_a580421f60d2d7 1-23
+examples/alias-brackets/minus.l
+  h_a580421f60d2d7 1-8
+examples/alias-brackets/minus-location.jison
+  h_a580421f60d2d7 1-20
+examples/alias-brackets/README.md
+  h_a580421f60d2d7 1-177
+examples/alias-brackets/input.minus
+  h_a580421f60d2d7 1-4
+examples/alias-brackets/minus.jison
+  h_a580421f60d2d7 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bd531563411899606c84f09b908c7469b1bc8580",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
