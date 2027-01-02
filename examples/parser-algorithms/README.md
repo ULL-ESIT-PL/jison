@@ -138,12 +138,18 @@ LALR Table:
     "6":[2,5], // When in state 6 and the next symbol is 'c', reduce (2) by rule 5 
     "8":[2,5]  // When in state 6 and the next symbol is 'd', reduce (2) by rule 5
   },
-  {"8":[1,11]},
-  {"6":[1,12]},
-  {"1":[2,1]},
-  {"1":[2,2]},
-  {"1":[2,3]},
-  {"1":[2,4]}
+  { // state 7
+    "8":[1,11]},
+  { // state 8
+    "6":[1,12]},
+  { // state 9
+    "1":[2,1]},
+  { // state 10
+    "1":[2,2]},
+  { // state 11
+    "1":[2,3]},
+  { // state 12
+    "1":[2,4]}
 ]
 ```
 
