@@ -229,7 +229,7 @@ When using the `-p lr` option the CLI generates an LR(1) parser without conflict
 ```
 ../../lib/cli.js -p lr not-lalr.jison
 ```
-There are no conflicts in the LR(1) parse table, since the grammar is LR(1). The output is empty:
+There are no conflicts in the LR(1) parse table. The output is empty:
 ```
 $
 ```
