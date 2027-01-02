@@ -129,11 +129,16 @@ LALR Table:
     "10":[1,6]
   },
   { // state 3
-    "5":7,"7":8,"10":[1,6]},
+    "5":7, // When in state 3 and the next symbol is 'c', shift (1) to state 7
+    "7":8, // When in state 3 and the next symbol is 'd', shift (1) to state 8
+    "10":[1,6] // When in state 3 and the next symbol is 'z', shift (1) to state 6
+  },
   { // state 4
-    "6":[1,9]},
+    "6":[1,9] // When in state 4 and the next symbol is 'c', shift (1) to state 9
+  },
   { // state 5
-    "8":[1,10]},
+    "8":[1,10]  // When in state 5 and the next symbol is 'd', shift (1) to state 10
+  },
   { // state 6
     "6":[2,5], // When in state 6 and the next symbol is 'c', reduce (2) by rule 5 
     "8":[2,5]  // When in state 6 and the next symbol is 'd', reduce (2) by rule 5
