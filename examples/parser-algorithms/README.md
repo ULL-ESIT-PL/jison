@@ -124,13 +124,13 @@ LALR Table:
     "1":[3] // When in state 1 and the next symbol is $end (1) goto state 3 (accept)
   },
   { // state 2: the index of the object in the array corresponds to the state number
-    "5":4,
-    "7":5,
-    "10":[1,6]
+    "5":4,     // When in state 2 and the next symbol is 'A' (5) goto state 4
+    "7":5,     // When in state 2 and the next symbol is 'B' (7) goto state 5
+    "10":[1,6] // When in state 2 and the next symbol is 'z' (10) shift (1) to state 6
   },
   { // state 3
-    "5":7, // When in state 3 and the next symbol is 'c', shift (1) to state 7
-    "7":8, // When in state 3 and the next symbol is 'd', shift (1) to state 8
+    "5":7,     // When in state 3 and the next symbol is 'c', shift (1) to state 7
+    "7":8,     // When in state 3 and the next symbol is 'd', shift (1) to state 8
     "10":[1,6] // When in state 3 and the next symbol is 'z', shift (1) to state 6
   },
   { // state 4
