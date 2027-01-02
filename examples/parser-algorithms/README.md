@@ -139,17 +139,23 @@ LALR Table:
     "8":[2,5]  // When in state 6 and the next symbol is 'd', reduce (2) by rule 5
   },
   { // state 7
-    "8":[1,11]},
+    "8":[1,11] // When in state 7 and the next symbol is 'd', shift (1) to state 11
+  },
   { // state 8
-    "6":[1,12]},
+    "6":[1,12] // When in state 8 and the next symbol is 'c', shift (1) to state 12
+  },
   { // state 9
-    "1":[2,1]},
+    "1":[2,1]  // When in state 9 and the next symbol is $end, reduce (2) by rule 1
+  },
   { // state 10
-    "1":[2,2]},
+    "1":[2,2]  // When in state 10 and the next symbol is $end, reduce (2) by rule 2
+  },
   { // state 11
-    "1":[2,3]},
+    "1":[2,3]  // When in state 11 and the next symbol is $end, reduce (2) by rule 3
+  },
   { // state 12
-    "1":[2,4]}
+    "1":[2,4]  // When in state 12 and the next symbol is $end, reduce (2) by rule 4
+  }
 ]
 ```
 
